@@ -2,7 +2,10 @@
 // Roda fora da tela principal para a câmera não travar.
 importScripts("zxing-wasm-reader.js");
 const wasmUrl = new URL("zxing_reader.wasm", self.location.href).href;
+// Busca pesada: todos os tipos, gira, inverte cores. Usada para etiqueta difícil.
 const OPTS = {tryHarder: true, tryRotate: true, tryInvert: true, tryDownscale: true, maxNumberOfSymbols: 8};
+// Leitura rápida: só Code 128 e QR code (os das etiquetas). Leva menos da metade do tempo.
+const OPTS_FAST = {tryHarder: false, tryRotate: true, tryInvert: false, tryDownscale: true, maxNumberOfSymbols: 4, formats: ["Code128", "QRCode"]};
 ZXingWASM.prepareZXingModule({
   overrides: { locateFile: (path, prefix) => path.endsWith(".wasm") ? wasmUrl : prefix + path },
   fireImmediately: true
@@ -27,7 +30,7 @@ onmessage = async (e) => {
   if (d.type !== "decode") return;
   try {
     const img = d.sharpen ? sharpen(d.imageData) : d.imageData;
-    const res = await ZXingWASM.readBarcodes(img, OPTS);
+    const res = await ZXingWASM.readBarcodes(img, d.mode === "fast" ? OPTS_FAST : OPTS);
     postMessage({type: "result", id: d.id, texts: res.filter(r => r.isValid !== false && r.text).map(r => ({t: r.text, f: r.format}))});
   } catch (err) {
     postMessage({type: "result", id: d.id, texts: [], error: String(err)});
