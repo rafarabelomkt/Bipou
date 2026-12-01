@@ -109,7 +109,7 @@ input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 
 .status.pop{animation:pop .28s ease-out}
 @keyframes pop{0%{transform:scale(.97)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
 .recent{list-style:none;margin:0;padding:0}
-.recent li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font:500 1rem var(--f-num);font-variant-numeric:tabular-nums}
+.recent li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font:500 1rem var(--f-num);font-variant-numeric:tabular-nums}
 .recent li:first-child{border-top:0}
 .recent li span:last-child{color:var(--muted);font-size:.85rem}
 .hint{font-size:.85rem;color:var(--muted);margin:0}
@@ -134,7 +134,7 @@ input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 
 .glist li:first-child{border-top:0}
 .glist .num{font:600 1.05rem var(--f-num);font-variant-numeric:tabular-nums;flex:1;min-width:0;overflow-wrap:anywhere}
 .glist .hr{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.glist .del{border:0;background:none;color:var(--muted);width:40px;height:40px;border-radius:8px;font-size:1.2rem;cursor:pointer}
+.glist .del,.recent .del{border:0;background:var(--err-bg);color:var(--err);width:42px;height:42px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
 .glist .confirm{display:flex;gap:6px}
 .glist .confirm button{min-height:36px;padding:0 10px;border-radius:6px;border:0;font:700 .82rem var(--f-body);cursor:pointer}
 .empty{text-align:center;color:var(--muted);padding:28px 16px;display:flex;flex-direction:column;gap:12px;align-items:center}
@@ -277,6 +277,8 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 .manual-card summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:10px;background:var(--blue-soft);font-size:1rem}
 .manual-card summary::-webkit-details-marker{display:none}
 .manual-card{padding:10px}
+.st-del{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;border:0;border-radius:10px;background:#fff;color:var(--err);font:800 .95rem var(--f-body);padding:10px 12px;min-height:44px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.status .txt{flex:1}
 .inline-confirm{background:var(--err-bg);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;color:#7a1712;font-weight:700}
 </style>
 
@@ -388,6 +390,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
       </div>
       <div class="cam-tools" id="camTools" hidden>
         <div class="zoom" id="zoomBox" hidden></div>
+        <button type="button" class="tool" id="btnVib" aria-label="Testar vibração"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 8v8M20 8v8M1.5 10v4M22.5 10v4"/></svg></button>
         <button type="button" class="tool" id="btnSom" aria-pressed="false" aria-label="Som desligado">
           <svg id="somOn" hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
           <svg id="somOff" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
@@ -418,6 +421,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
     </details>
     <div class="card" id="recentCard" hidden>
       <h2 style="font-size:1rem">Últimos lidos</h2>
+      <p class="hint" style="margin-top:-8px">Leu um pacote errado? Toque na lixeira dele para apagar.</p>
       <ul class="recent" id="recent"></ul>
     </div>
     <button class="btn blue" id="btnEncerrar">Encerrar leitura e exportar</button>
@@ -437,7 +441,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 13</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 14</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
@@ -449,6 +453,21 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
       </div>
       <div style="padding:16px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--line)">
         <dl class="hdr-table" id="dHdr"></dl>
+        <div class="earn" id="dEarn" hidden><span class="earn-l">Valor estimado a receber por estes pacotes</span><span class="earn-v" id="dEarnV"></span><span class="earn-d" id="dEarnD"></span></div>
+        <p class="hint" id="dEarnNone" hidden></p>
+      </div>
+      <div class="sendbox">
+        <span class="send-lbl">Enviar relatório</span>
+        <button class="btn primary" id="dXlsx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg>Enviar Excel</button>
+        <button class="btn ghost" id="dTxt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg>Enviar TXT</button>
+        <button class="btn wa" id="dWa">Enviar CSV pelo WhatsApp</button>
+        <span class="send-hint">Abre a opção de compartilhar do celular. Escolha o WhatsApp, o e-mail ou o Drive.</span>
+        <span class="dl-row">⬇ Só baixar no celular: <button type="button" class="link-btn" id="dDlXlsx">Excel</button> · <button type="button" class="link-btn" id="dDlTxt">TXT</button> · <button type="button" class="link-btn" id="dDlCsv">CSV</button></span>
+      </div>
+      <div style="padding:12px 16px 0" id="dContWrap"><button class="btn blue" id="dCont" style="width:100%">Continuar esta leitura</button></div>
+      <div style="padding:12px 16px 0"><input type="search" id="dBusca" placeholder="Buscar número nesta leitura" inputmode="numeric"></div>
+      <ul class="glist" id="dList"></ul>
+      <div style="padding:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px">
         <button type="button" class="btn ghost" id="dEditBtn">Editar dados da leitura</button>
         <div class="card" id="dEdit" hidden style="padding:14px;border:2px solid var(--blue);box-shadow:none">
           <b style="color:var(--blue)">Editar dados da leitura</b>
@@ -460,21 +479,8 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
           <span class="err-text" id="eErr" hidden></span>
           <div class="row2"><button type="button" class="btn primary" id="eSave">Salvar</button><button type="button" class="btn ghost" id="eCancel">Cancelar</button></div>
         </div>
-        <div class="earn" id="dEarn" hidden><span class="earn-l">Valor estimado a receber por estes pacotes</span><span class="earn-v" id="dEarnV"></span><span class="earn-d" id="dEarnD"></span></div>
-        <p class="hint" id="dEarnNone" hidden></p>
       </div>
-      <div class="sendbox">
-        <span class="send-lbl">Enviar relatório</span>
-        <button class="btn primary" id="dXlsx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg>Enviar Excel</button>
-        <button class="btn ghost" id="dTxt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg>Enviar TXT</button>
-        <button class="btn wa" id="dWa">Enviar pelo WhatsApp</button>
-        <span class="send-hint">Excel e TXT abrem a opção de compartilhar do celular. O WhatsApp abre direto com a lista dos pacotes.</span>
-        <span class="dl-row">⬇ Só baixar no celular: <button type="button" class="link-btn" id="dDlXlsx">Excel</button> · <button type="button" class="link-btn" id="dDlTxt">TXT</button></span>
-      </div>
-      <div style="padding:12px 16px 0" id="dContWrap"><button class="btn blue" id="dCont" style="width:100%">Continuar esta leitura</button></div>
-      <div style="padding:12px 16px 0"><input type="search" id="dBusca" placeholder="Buscar número nesta leitura" inputmode="numeric"></div>
-      <ul class="glist" id="dList"></ul>
-      <div style="padding:16px;border-top:1px solid var(--line)" id="dDelWrap">
+      <div style="padding:0 16px 16px" id="dDelWrap">
         <button class="btn" id="dDel" style="width:100%;background:var(--bg);color:var(--err)">Apagar leitura inteira</button>
       </div>
     </div>
@@ -517,7 +523,6 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
     <div class="receipt" id="rxBox"></div>
     <div style="height:6px"></div>
     <button class="btn primary" id="rxShare">Compartilhar extrato (PDF)</button>
-    <button class="btn wa" id="rxWa">Enviar pelo WhatsApp</button>
     <span class="dl-row">⬇ Só baixar no celular: <button type="button" class="link-btn" id="rxDl">PDF</button></span>
   </section>
 
@@ -600,7 +605,7 @@ function toast(msg){ const t = $("toast"); t.textContent = msg; t.hidden = false
 /* ---------- Navegação ---------- */
 let current = "hub", detailId = null, rresFrom = "rota";
 let confirmYes = null;
-function confirmar(titulo, msg, onYes){ $("mTitle").textContent = titulo; $("mMsg").textContent = msg; confirmYes = onYes; $("modal").hidden = false; $("mNo").focus(); }
+function confirmar(titulo, msg, onYes, sim){ $("mTitle").textContent = titulo; $("mMsg").textContent = msg; $("mYes").textContent = sim || "Sim, alterar"; $("mYes").className = "btn " + (sim && /apagar/i.test(sim) ? "danger" : "primary"); confirmYes = onYes; $("modal").hidden = false; $("mNo").focus(); }
 $("mYes").addEventListener("click", () => { $("modal").hidden = true; const f = confirmYes; confirmYes = null; if (f) f(); });
 $("mNo").addEventListener("click", () => { $("modal").hidden = true; confirmYes = null; });
 const parentOf = {bemvindo:"hub", inicio:"hub", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"codigos", rota:"hub", rext:"rres", rotas:"hub"};
@@ -716,6 +721,11 @@ setTimeout(() => {
   if (/iPhone|iPad|iPod/i.test(ua)) mostrarInst("ios");
   else if (/Android/i.test(ua)) mostrarInst("android");
 }, 5000);
+$("btnVib").addEventListener("click", () => {
+  let ok = false; try { ok = !!(navigator.vibrate && navigator.vibrate([250, 120, 800])); } catch(e){}
+  if (!ok){ iosTap(); confirmar("Este celular não vibra pelo app", /iPhone|iPad/i.test(navigator.userAgent) ? "No iPhone a Apple não deixa sites vibrarem. O aviso fica pela cor da tela e pelo som (ligue no botão de som)." : "O navegador deste celular não aceita vibração. Use o Chrome atualizado, ou ligue o som no botão ao lado.", null, "Entendi"); return; }
+  toast("Vibrou? Se não vibrou, tire o celular do silencioso e do Não perturbe. O Chrome não vibra no silencioso.");
+});
 $("btnSom").addEventListener("click", () => {
   somOn = !somOn; try { localStorage.setItem("xpt-som", somOn ? "1" : "0"); } catch(e){}
   renderSom(); vib(40); if (somOn) beep(1600, 0.08, 1);
@@ -840,7 +850,7 @@ function extractCode(raw){
   return t.replace(/\s+/g, "");
 }
 let lastOk = {code:null, at:0}, lastShown = {code:null, at:0};
-function handleCode(raw, source){
+function handleCode(raw, source, fmt){
   const a = active(); if (!a) return false;
   const code = extractCode(raw);
   if (!code) return false;
@@ -856,10 +866,14 @@ function handleCode(raw, source){
     setStatus("dup", "×", "Este código já foi registrado.", code + " · " + dayLabel(prev.day) + " às " + fmtTime(prev.at) + (ps ? " (grade " + ps.grade + ")" : ""));
     feedback("dup"); return false;
   }
-  const rec = {code, at:now, day:today(), sid:a.id};
+  const rec = {code, at:now, day:today(), sid:a.id, fmt: fmt || (source === "manual" ? "Manual" : "")};
   scans.push(rec); codeMap.set(code, rec); persist();
   lastOk = {code, at:now};
   setStatus("ok", "✓", "Pacote registrado", code);
+  // Bipou o pacote errado? Apaga na hora, sem sair da leitura.
+  const ap = document.createElement("button"); ap.type = "button"; ap.className = "st-del"; ap.innerHTML = TRASH_ICON + "Apagar";
+  ap.setAttribute("aria-label", "Apagar o pacote " + code); ap.addEventListener("click", () => apagarPacote(rec));
+  $("status").appendChild(ap);
   feedback("ok"); renderScanHead();
   return true;
 }
@@ -882,9 +896,13 @@ function setStatus(kind, ic, title, sub){
 // Uma etiqueta pode ter vários códigos (QR, barras). Fica com o que tem a QTD certa de números.
 // Pela câmera, o mesmo código precisa aparecer 2 vezes seguidas: evita leitura falsa.
 const seen = new Map();
+const FMT = {code128:"Code 128", qrcode:"QR Code", ean13:"EAN-13", ean8:"EAN-8", upca:"UPC-A", upce:"UPC-E", itf:"ITF", code39:"Code 39", code93:"Code 93", codabar:"Codabar", datamatrix:"Data Matrix", pdf417:"PDF417", aztec:"Aztec"};
+const fmtNome = f => { if (!f) return ""; const k = String(f).toLowerCase().replace(/[^a-z0-9]/g, ""); return FMT[k] || String(f); };
 function handleCandidates(raws, source){
   const a = active(); if (!a) return false;
-  const codes = [...new Set(raws.map(extractCode).filter(c => c && /^[\x21-\x7E]+$/.test(c)))];
+  const fmtOf = new Map();
+  raws.forEach(x => { const o = typeof x === "string" ? {t:x, f:""} : x; const c = extractCode(o.t); if (c && !fmtOf.has(c)) fmtOf.set(c, fmtNome(o.f)); });
+  const codes = [...fmtOf.keys()].filter(c => /^[\x21-\x7E]+$/.test(c));
   if (!codes.length) return false;
   // Prefere o número do pacote (só dígitos, o mais comprido); senão, o primeiro código lido.
   const nums = codes.filter(c => /^\d{5,}$/.test(c)).sort((x, y) => y.length - x.length);
@@ -897,7 +915,7 @@ function handleCandidates(raws, source){
     prev.n++; prev.at = now;
     if (prev.n < 2) return false;
   }
-  return handleCode(pick, source);
+  return handleCode(pick, source, fmtOf.get(pick));
 }
 let actx = null;
 function beep(freq, dur, times){
@@ -926,7 +944,7 @@ function vib(p){
 }
 let somOn = false; try { somOn = localStorage.getItem("xpt-som") === "1"; } catch(e){}
 function feedback(kind){
-  if (kind === "ok"){ vib(150); if (somOn) beep(1600, 0.09, 1); }
+  if (kind === "ok"){ vib(250); if (somOn) beep(1600, 0.09, 1); }
   else if (kind === "dup"){ vib(800); if (somOn) beep(320, 0.18, 2); }
   else { vib([200,100,200]); if (somOn) beep(600, 0.15, 1); }
 }
@@ -939,7 +957,14 @@ function renderScanHead(){
   $("cntSess").textContent = mine.length;
   $("cntLbl").textContent = mine.length === 1 ? "pacote" : "pacotes";
   const rc = $("recent"); rc.textContent = "";
-  mine.slice(-5).reverse().forEach(s => { const li = document.createElement("li"); const x = document.createElement("span"); x.textContent = s.code; const y = document.createElement("span"); y.textContent = fmtTime(s.at); li.append(x, y); rc.appendChild(li); });
+  mine.slice(-10).reverse().forEach(s => {
+    const li = document.createElement("li");
+    const x = document.createElement("span"); x.textContent = s.code; x.style.flex = "1";
+    const y = document.createElement("span"); y.textContent = fmtTime(s.at);
+    const d = document.createElement("button"); d.type = "button"; d.className = "del"; d.innerHTML = TRASH_ICON; d.setAttribute("aria-label", "Apagar " + s.code);
+    d.addEventListener("click", () => apagarPacote(s));
+    li.append(x, y, d); rc.appendChild(li);
+  });
   $("recentCard").hidden = !mine.length;
 }
 $("manualForm").addEventListener("submit", e => { e.preventDefault(); const v = $("manualIn").value; if (!v.trim()) return; if (handleCode(v, "manual") !== false) $("manualIn").value = ""; });
@@ -981,7 +1006,8 @@ function zxingFromCanvas(c, tryHarder){
   if (!r) return null;
   try {
     const bb = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(c)));
-    return r.decode(bb).getText();
+    const res = r.decode(bb);
+    return {t:res.getText(), f:ZXing.BarcodeFormat[res.getBarcodeFormat()]};
   } catch(e){ return null; }
 }
 
@@ -1107,7 +1133,7 @@ async function tick(){
   try {
     if (video.readyState >= 2 && video.videoWidth){
       if (detector){
-        try { (await detector.detect(video)).forEach(r => r.rawValue && texts.push(r.rawValue)); } catch(e){}
+        try { (await detector.detect(video)).forEach(r => r.rawValue && texts.push({t:r.rawValue, f:r.format})); } catch(e){}
       }
       if (!texts.length && (workerReady || window.ZXing)){
         // 4 tentativas alternadas: centro, centro realçado, imagem inteira, centro girado 45°
@@ -1149,7 +1175,7 @@ $("photoIn").addEventListener("change", async () => {
   try {
     const img = new Image(); img.src = url; await img.decode();
     let texts = [];
-    if (detector){ try { (await detector.detect(img)).forEach(r => r.rawValue && texts.push(r.rawValue)); } catch(e){} }
+    if (detector){ try { (await detector.detect(img)).forEach(r => r.rawValue && texts.push({t:r.rawValue, f:r.format})); } catch(e){} }
     if (!texts.length){
       const scale = Math.min(1, 2200 / Math.max(img.naturalWidth, img.naturalHeight));
       workCanvas.width = Math.round(img.naturalWidth*scale); workCanvas.height = Math.round(img.naturalHeight*scale);
@@ -1240,19 +1266,21 @@ function renderDetailList(){
   if (!items.length){ const li = document.createElement("li"); li.className = "hr"; li.textContent = q ? "Nenhum número encontrado." : "Nenhum pacote lido nesta leitura."; ul.appendChild(li); }
   items.forEach(x => ul.appendChild(itemRow(x)));
 }
+const TRASH_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+function apagarPacote(x){
+  confirmar("Apagar este pacote?", "O pacote " + x.code + " será apagado desta leitura. Depois ele pode ser lido de novo.", () => {
+    scans = scans.filter(z => z !== x); rebuild(); persist();
+    if (current === "detalhe") renderDetail(); renderScanHead();
+    if (current === "escanear") setStatus("", "•", "Pacote " + x.code + " apagado.", "Pode continuar lendo.");
+    toast("Pacote " + x.code + " apagado.");
+  }, "Sim, apagar");
+}
 function itemRow(x){
   const li = document.createElement("li");
   const num = document.createElement("span"); num.className = "num"; num.textContent = x.code;
   const hr = document.createElement("span"); hr.className = "hr"; hr.textContent = fmtTime(x.at);
-  const del = document.createElement("button"); del.className = "del"; del.textContent = "🗑"; del.setAttribute("aria-label", "Apagar " + x.code);
-  del.addEventListener("click", () => {
-    const c = document.createElement("span"); c.className = "confirm";
-    const y = document.createElement("button"); y.textContent = "Apagar"; y.style.background = "var(--err)"; y.style.color = "#fff";
-    const n = document.createElement("button"); n.textContent = "Cancelar"; n.style.background = "var(--bg)"; n.style.color = "var(--ink)";
-    y.addEventListener("click", () => { scans = scans.filter(z => z !== x); rebuild(); persist(); renderDetail(); toast("Pacote " + x.code + " apagado."); });
-    n.addEventListener("click", () => { c.replaceWith(del); hr.hidden = false; });
-    c.append(y, n); hr.hidden = true; del.replaceWith(c);
-  });
+  const del = document.createElement("button"); del.type = "button"; del.className = "del"; del.innerHTML = TRASH_ICON; del.setAttribute("aria-label", "Apagar " + x.code);
+  del.addEventListener("click", () => apagarPacote(x));
   li.append(num, hr, del); return li;
 }
 $("dCont").addEventListener("click", () => {
@@ -1534,17 +1562,7 @@ function enviarExtrato(mode){
 }
 $("rxShare").addEventListener("click", () => enviarExtrato("share"));
 $("rxDl").addEventListener("click", () => enviarExtrato("download"));
-$("rxWa").addEventListener("click", () => {
-  const r = rotaById(rotaId); if (!r) return;
-  const c = calcRota(r);
-  const L = ["*Bipou · Extrato da rota*"];
-  if (r.viagem) L.push("ID da viagem: " + r.viagem);
-  L.push("Data: " + fmtDay(r.day));
-  extratoLinhas(r, c).forEach(([k, v]) => L.push(k + ": " + String(v).replace(/\n/g, ", ")));
-  L.push("*TOTAL ESTIMADO: " + brl(c.totalGeral) + "*");
-  if (c.pac == null) L.push("Valor somente da rota. Pacotes não incluídos.");
-  abrirWhats(L.join("\n"));
-});
+
 
 /* Minhas rotas */
 let rFiltro = "todas";
@@ -1609,13 +1627,25 @@ function exportTxt(s, mode){
   deliver(fileBase(s) + ".txt", new Blob(["﻿" + txt], {type:"text/plain;charset=utf-8"}), mode, shareText(s));
 }
 const podeCompartilhar = (nome, tipo) => { try { return !!(navigator.canShare && navigator.canShare({files:[new File(["x"], nome, {type:tipo})]})); } catch(e){ return false; } };
-function exportCsv(s, mode){
+// CSV no padrão usado pela empresa (mesmas colunas do arquivo de exemplo).
+function csvPadrao(s){
   const items = scansOf(s.id);
-  const q = v => { v = String(v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  const L = [APP].concat(headerPairs(s, items.length).map(([k, v]) => q(k) + ";" + q(v)));
-  L.push("", "Pacotes");
-  items.forEach(x => L.push(/^0/.test(x.code) ? '="' + x.code + '"' : x.code));
-  deliver(fileBase(s) + ".csv", new Blob(["\ufeff" + L.join("\r\n") + "\r\n"], {type:"text/csv"}), mode, shareText(s));
+  const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const p2 = n => String(n).padStart(2, "0");
+  const loc = d => d.getFullYear() + "-" + p2(d.getMonth()+1) + "-" + p2(d.getDate());
+  const utc = d => d.getUTCFullYear() + "-" + p2(d.getUTCMonth()+1) + "-" + p2(d.getUTCDate());
+  const nota = ["Bipou", "Motorista: " + s.motorista, "Veículo: " + s.veiculo, "Grade: " + s.grade, (s.cidades.length > 1 ? "Cidades: " : "Cidade: ") + s.cidades.join(", ")].join(" | ");
+  const L = [["date","time","time_zone","format","text","notes","favorite","date_utc","time_utc","metadata"].map(q).join(",")];
+  items.forEach(x => {
+    const d = new Date(x.at);
+    L.push([loc(d), p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds()), "Horário Padrão de Brasília", x.fmt || "", x.code, nota, "0",
+      utc(d), p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()) + ":" + p2(d.getUTCSeconds()), ""].map(q).join(","));
+  });
+  return L.join("\n") + "\n";
+}
+const csvNome = () => { const d = new Date(), p2 = n => String(n).padStart(2, "0"); return "codes_" + d.getFullYear() + p2(d.getMonth()+1) + p2(d.getDate()) + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds()) + String(d.getMilliseconds()).padStart(3, "0").slice(0, 1) + ".csv"; };
+function exportCsv(s, mode){
+  deliver(csvNome(), new Blob([csvPadrao(s)], {type:"text/csv"}), mode, shareText(s));
 }
 function textoWhats(s){
   const items = scansOf(s.id);
@@ -1647,7 +1677,8 @@ function exportXlsx(s, mode){
 $("dXlsx").addEventListener("click", () => { const s = sessById(detailId); if (s) exportXlsx(s, "share"); });
 $("dTxt").addEventListener("click", () => { const s = sessById(detailId); if (s) exportTxt(s, "share"); });
 $("dDlXlsx").addEventListener("click", () => { const s = sessById(detailId); if (s) exportXlsx(s, "download"); });
-$("dWa").addEventListener("click", () => { const s = sessById(detailId); if (s) abrirWhats(textoWhats(s)); });
+$("dWa").addEventListener("click", () => { const s = sessById(detailId); if (s) exportCsv(s, "share"); });
+$("dDlCsv").addEventListener("click", () => { const s = sessById(detailId); if (s) exportCsv(s, "download"); });
 $("dDlTxt").addEventListener("click", () => { const s = sessById(detailId); if (s) exportTxt(s, "download"); });
 let downloadsCap = null;
 if (window.claude && typeof window.claude.use === "function") window.claude.use("downloads").then(d => { downloadsCap = d; }).catch(() => {});

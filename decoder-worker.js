@@ -28,7 +28,7 @@ onmessage = async (e) => {
   try {
     const img = d.sharpen ? sharpen(d.imageData) : d.imageData;
     const res = await ZXingWASM.readBarcodes(img, OPTS);
-    postMessage({type: "result", id: d.id, texts: res.filter(r => r.isValid !== false && r.text).map(r => r.text)});
+    postMessage({type: "result", id: d.id, texts: res.filter(r => r.isValid !== false && r.text).map(r => ({t: r.text, f: r.format}))});
   } catch (err) {
     postMessage({type: "result", id: d.id, texts: [], error: String(err)});
   }
