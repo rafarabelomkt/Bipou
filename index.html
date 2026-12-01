@@ -67,7 +67,7 @@ input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 
 .counter{font-size:.9rem;color:var(--muted);font-weight:700}
 .counter b{font:600 1.6rem var(--f-num);color:var(--blue);font-variant-numeric:tabular-nums;vertical-align:-2px}
 /* Câmera grande: ocupa quase toda a altura entre o topo e a barra de baixo */
-.cam{position:relative;width:100%;max-width:100%;height:calc(100svh - 56px - var(--nav-h) - 130px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:360px;background:#111;border-radius:14px;overflow:hidden;outline:4px solid transparent;transition:outline-color .15s}
+.cam{position:relative;width:100%;max-width:100%;height:calc(100svh - 64px - var(--nav-h) - 236px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:250px;background:#111;border-radius:14px;overflow:hidden;outline:4px solid transparent;transition:outline-color .15s}
 /* Sinal na câmera: borda grossa + símbolo grande, aparece e some */
 .cam .flash{position:absolute;inset:0;border-radius:14px;pointer-events:none;opacity:0;display:flex;align-items:center;justify-content:center;z-index:3}
 .cam .flash span{width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:64px;font-weight:900;line-height:1;transform:scale(.6)}
@@ -262,6 +262,21 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 .rlist .a{font-weight:800;font-size:1.02rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rlist .b{font-size:.85rem;color:var(--muted);grid-column:1}
 .rlist .v{grid-row:1/3;grid-column:2;font:600 1.1rem var(--f-num);color:var(--ok);white-space:nowrap}
+
+.hback{width:40px;height:40px;margin-left:-6px;border:0;border-radius:10px;background:rgba(255,255,255,.6);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.hback:focus-visible{outline:3px solid var(--blue)}
+/* Janela de confirmação */
+.modal{position:fixed;inset:0;z-index:90;background:rgba(20,22,40,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.mbox{background:var(--surface);border-radius:16px;padding:22px 20px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.mbox b{font-size:1.2rem;font-weight:900;color:var(--ink)}
+.mbox p{margin:0;font-size:1rem;font-weight:600;color:#4a4f5e;line-height:1.45}
+.ecities{display:flex;flex-direction:column;gap:8px}
+.ecity{display:flex;gap:8px}.ecity select{flex:1;min-width:0}
+.ecity button{flex:none;width:44px;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;font-size:1.2rem;color:var(--muted);cursor:pointer}
+.btn.wa{background:#25D366;color:#fff}
+.manual-card summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:10px;background:var(--blue-soft);font-size:1rem}
+.manual-card summary::-webkit-details-marker{display:none}
+.manual-card{padding:10px}
 .inline-confirm{background:var(--err-bg);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;color:#7a1712;font-weight:700}
 </style>
 
@@ -276,6 +291,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 </div>
 
 <header class="top">
+  <button type="button" class="hback" id="hBack" hidden aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <span class="hicon" id="hIcon" aria-hidden="true"></span>
   <h1 id="hTitle">Bipou</h1>
   <span class="sub" id="topSub" hidden></span>
@@ -288,6 +304,12 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
     <p class="hub-tag">O aplicativo auxiliar do motorista</p>
     <button type="button" class="mod y" id="goContagem"><span class="ico"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span><span class="t"><b>Contagem de pacotes</b><span class="s">Ler os códigos de cada pacote</span></span></button>
     <button type="button" class="mod b" id="goRota"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><span class="t"><b>Cálculo de rota</b><span class="s">Quanto você vai receber</span></span></button>
+    <div class="card" id="instCard" hidden style="gap:10px;border:2px solid var(--blue)">
+      <b style="font-size:1.05rem;color:var(--blue)">Coloque o Bipou na tela do celular</b>
+      <button class="btn blue" id="instBtn" hidden>Instalar o Bipou no celular</button>
+      <p class="hint" id="instHelp" style="font-size:.95rem;color:var(--ink);font-weight:600" hidden></p>
+      <button type="button" class="link-btn" id="instHide" style="font-size:.9rem;color:var(--muted)">Agora não</button>
+    </div>
     <p class="hub-credit">Aplicativo desenvolvido por Rafael Rabelo</p>
   </section>
 
@@ -333,7 +355,6 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 
   <!-- NOVA LEITURA -->
   <section class="view" id="v-nova" hidden>
-    <button class="back" data-back="inicio">‹ Voltar</button>
     <div class="card">
       <h2>Nova leitura</h2>
       <label class="field"><span>Motorista</span><input type="text" id="fMotorista" autocomplete="name"></label>
@@ -341,7 +362,6 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
         <select id="fVeiculo"><option>Passeio</option><option>Fiorino</option><option>Van</option><option>VUC</option><option>HR</option></select>
       </label>
       <label class="field"><span>Número da grade</span><input type="text" id="fGrade" placeholder="Ex.: B5" autocapitalize="characters"></label>
-      <label class="field"><span>QTD de números do código de barras</span><input type="number" id="fQtd" inputmode="numeric" min="1" max="60" placeholder="Ex.: 8"></label>
       <div class="field">
         <span>Cidade de entrega</span>
         <div class="seg" role="group" aria-label="Quantidade de cidades">
@@ -368,6 +388,10 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
       </div>
       <div class="cam-tools" id="camTools" hidden>
         <div class="zoom" id="zoomBox" hidden></div>
+        <button type="button" class="tool" id="btnSom" aria-pressed="false" aria-label="Som desligado">
+          <svg id="somOn" hidden width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          <svg id="somOff" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+        </button>
         <button type="button" class="tool" id="btnTorch" hidden aria-pressed="false" aria-label="Lanterna">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l-1 6H9z"/><path d="M9 8v4l-1 2v8h8v-8l-1-2V8"/><path d="M12 15v2"/></svg>
         </button>
@@ -384,7 +408,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
       <span class="ic">•</span><span class="txt">Aponte a câmera para o código do pacote.</span>
     </div>
     <details class="card manual-card">
-      <summary>Digitar código à mão</summary>
+      <summary>Digitar código manualmente</summary>
       <form class="manual" id="manualForm">
         <input type="text" id="manualIn" inputmode="numeric" placeholder="Se a etiqueta não ler" autocomplete="off">
         <button class="btn blue" type="submit">Registrar</button>
@@ -404,21 +428,20 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
     <div class="card" style="gap:12px">
       <h2>Meus códigos</h2>
       <div class="chips" role="group" aria-label="Filtrar por data">
-        <button class="chip" data-f="hoje" aria-pressed="true">Hoje</button>
+        <button class="chip" data-f="hoje" aria-pressed="false">Hoje</button>
         <button class="chip" data-f="ontem" aria-pressed="false">Ontem</button>
         <button class="chip" data-f="data" aria-pressed="false">Escolher data</button>
-        <button class="chip" data-f="todos" aria-pressed="false">Todos</button>
+        <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
       </div>
       <div class="datepick" id="datePick" hidden><input type="date" id="fData"></div>
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 9</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 13</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
   <section class="view" id="v-detalhe" hidden>
-    <button class="back" data-back="codigos">‹ Meus códigos</button>
     <div class="group">
       <div class="ghead">
         <div class="l1"><span id="dTitle"></span><span class="n" id="dCount"></span></div>
@@ -426,6 +449,17 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
       </div>
       <div style="padding:16px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--line)">
         <dl class="hdr-table" id="dHdr"></dl>
+        <button type="button" class="btn ghost" id="dEditBtn">Editar dados da leitura</button>
+        <div class="card" id="dEdit" hidden style="padding:14px;border:2px solid var(--blue);box-shadow:none">
+          <b style="color:var(--blue)">Editar dados da leitura</b>
+          <label class="field"><span>Motorista</span><input type="text" id="eMot"></label>
+          <label class="field"><span>Veículo</span><select id="eVeic"><option>Passeio</option><option>Fiorino</option><option>Van</option><option>VUC</option><option>HR</option></select></label>
+          <label class="field"><span>Número da grade</span><input type="text" id="eGrade" autocapitalize="characters"></label>
+          <div class="field"><span>Cidade(s) de entrega</span><div class="ecities" id="eCities"></div><button type="button" class="link-btn" id="eAddCity">+ Adicionar cidade</button></div>
+          <p class="hint">Os códigos lidos não podem ser alterados. Para tirar um código errado, use a lixeira na lista.</p>
+          <span class="err-text" id="eErr" hidden></span>
+          <div class="row2"><button type="button" class="btn primary" id="eSave">Salvar</button><button type="button" class="btn ghost" id="eCancel">Cancelar</button></div>
+        </div>
         <div class="earn" id="dEarn" hidden><span class="earn-l">Valor estimado a receber por estes pacotes</span><span class="earn-v" id="dEarnV"></span><span class="earn-d" id="dEarnD"></span></div>
         <p class="hint" id="dEarnNone" hidden></p>
       </div>
@@ -433,7 +467,8 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
         <span class="send-lbl">Enviar relatório</span>
         <button class="btn primary" id="dXlsx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg>Enviar Excel</button>
         <button class="btn ghost" id="dTxt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg>Enviar TXT</button>
-        <span class="send-hint">Abre a opção de compartilhar do celular: WhatsApp, e-mail, Drive.</span>
+        <button class="btn wa" id="dWa">Enviar pelo WhatsApp</button>
+        <span class="send-hint">Excel e TXT abrem a opção de compartilhar do celular. O WhatsApp abre direto com a lista dos pacotes.</span>
         <span class="dl-row">⬇ Só baixar no celular: <button type="button" class="link-btn" id="dDlXlsx">Excel</button> · <button type="button" class="link-btn" id="dDlTxt">TXT</button></span>
       </div>
       <div style="padding:12px 16px 0" id="dContWrap"><button class="btn blue" id="dCont" style="width:100%">Continuar esta leitura</button></div>
@@ -479,10 +514,10 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 
   <!-- CÁLCULO DE ROTA: extrato -->
   <section class="view" id="v-rext" hidden>
-    <button class="back" data-back="rres">‹ Voltar</button>
     <div class="receipt" id="rxBox"></div>
     <div style="height:6px"></div>
     <button class="btn primary" id="rxShare">Compartilhar extrato (PDF)</button>
+    <button class="btn wa" id="rxWa">Enviar pelo WhatsApp</button>
     <span class="dl-row">⬇ Só baixar no celular: <button type="button" class="link-btn" id="rxDl">PDF</button></span>
   </section>
 
@@ -491,10 +526,10 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
     <div class="card" style="gap:12px">
       <h2>Minhas rotas</h2>
       <div class="chips" role="group" aria-label="Filtrar rotas por data">
-        <button class="chip" data-rf="hoje" aria-pressed="true">Hoje</button>
+        <button class="chip" data-rf="hoje" aria-pressed="false">Hoje</button>
         <button class="chip" data-rf="ontem" aria-pressed="false">Ontem</button>
         <button class="chip" data-rf="data" aria-pressed="false">Escolher data</button>
-        <button class="chip" data-rf="todas" aria-pressed="false">Todas</button>
+        <button class="chip" data-rf="todas" aria-pressed="true">Todas</button>
       </div>
       <div class="datepick" id="rDatePick" hidden><input type="date" id="rfData"></div>
     </div>
@@ -514,6 +549,11 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 </nav>
 
 <div class="toast" id="toast" hidden></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox"><b id="mTitle"></b><p id="mMsg"></p>
+    <div class="row2"><button type="button" class="btn primary" id="mYes">Sim, alterar</button><button type="button" class="btn ghost" id="mNo">Não</button></div>
+  </div>
+</div>
 
 <script src="zxing.min.js"></script>
 <script src="xlsx.mini.min.js"></script>
@@ -558,7 +598,24 @@ let toastT;
 function toast(msg){ const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
 
 /* ---------- Navegação ---------- */
-let current = "hub", detailId = null;
+let current = "hub", detailId = null, rresFrom = "rota";
+let confirmYes = null;
+function confirmar(titulo, msg, onYes){ $("mTitle").textContent = titulo; $("mMsg").textContent = msg; confirmYes = onYes; $("modal").hidden = false; $("mNo").focus(); }
+$("mYes").addEventListener("click", () => { $("modal").hidden = true; const f = confirmYes; confirmYes = null; if (f) f(); });
+$("mNo").addEventListener("click", () => { $("modal").hidden = true; confirmYes = null; });
+const parentOf = {bemvindo:"hub", inicio:"hub", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"codigos", rota:"hub", rext:"rres", rotas:"hub"};
+function voltar(){
+  if (!$("modal").hidden){ $("modal").hidden = true; confirmYes = null; return; }
+  const alvo = current === "rres" ? rresFrom : (parentOf[current] || "hub");
+  if (current === "rota") editId = null;
+  go(alvo);
+}
+let histPushed = false;
+try { history.replaceState({bipou:"base"}, ""); } catch(e){}
+window.addEventListener("popstate", () => {
+  histPushed = false;
+  if (current !== "hub"){ voltar(); if (current !== "hub"){ try { history.pushState({bipou:"app"}, ""); histPushed = true; } catch(e){} } }
+});
 const views = ["hub","bemvindo","inicio","nova","escanear","codigos","detalhe","rota","rres","rext","rotas"];
 const navOf = {escanear:"escanear", codigos:"codigos", detalhe:"codigos", rota:"rota", rres:"rota", rext:"rota", rotas:"rotas"};
 const modOf = {inicio:"C", nova:"C", escanear:"C", codigos:"C", detalhe:"C", rota:"R", rres:"R", rext:"R", rotas:"R"};
@@ -569,9 +626,12 @@ function go(v){
     v = "nova"; setTimeout(() => showFormErr("Para escanear, comece uma nova leitura."), 0);
   }
   if (!lastCfg.motorista && v !== "bemvindo") v = "bemvindo";
+  if (v === "rres" && current !== "rext" && current !== "rres") rresFrom = (current === "rotas") ? "rotas" : "rota";
   current = v;
   if (v === "bemvindo"){ $("wNome").value = lastCfg.motorista || ""; $("wVeiculo").value = lastCfg.veiculo || "Passeio"; $("wErr").hidden = true; $("wTitle").textContent = lastCfg.motorista ? "Seus dados" : "Bem-vindo, motorista!"; $("wSalvar").textContent = lastCfg.motorista ? "Salvar" : "Começar"; }
+  if (v !== "hub" && !histPushed){ try { history.pushState({bipou:"app"}, ""); histPushed = true; } catch(e){} }
   views.forEach(x => $("v-" + x).hidden = x !== v);
+  $("hBack").hidden = v === "hub" || (v === "bemvindo" && !lastCfg.motorista);
   $("navC").hidden = modOf[v] !== "C"; $("navR").hidden = modOf[v] !== "R";
   document.querySelectorAll(".navbtn").forEach(b => b.dataset.v === navOf[v] ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   const isR = modOf[v] === "R";
@@ -592,6 +652,7 @@ function go(v){
 }
 document.querySelectorAll(".navbtn").forEach(b => b.addEventListener("click", () => go(b.dataset.v)));
 document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => go(b.dataset.back)));
+$("hBack").addEventListener("click", voltar);
 function renderTopSub(){ const s = $("topSub"), a = active(); if (a && modOf[current] === "C"){ s.textContent = "Grade " + a.grade; s.hidden = false; } else s.hidden = true; }
 
 /* ---------- Início ---------- */
@@ -627,6 +688,67 @@ function renderHub(){
   const h = new Date().getHours();
   $("hubHello").textContent = (h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite") + (lastCfg.motorista ? ", " + lastCfg.motorista.split(" ")[0] : "") + ".";
 }
+/* Instalar o app pelo próprio botão (Android). No iPhone, mostra o caminho do Compartilhar. */
+let instEvt = null;
+const instalado = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch(e){ return false; } };
+const instEscondido = () => { try { return localStorage.getItem("xpt-inst-off") === "1"; } catch(e){ return false; } };
+function mostrarInst(modo){
+  if (instalado() || instEscondido() || window.claude) return;
+  $("instCard").hidden = false;
+  $("instBtn").hidden = modo !== "botao";
+  const h = $("instHelp");
+  if (modo === "ios"){ h.hidden = false; h.textContent = "No iPhone: toque no botão Compartilhar (quadrado com seta para cima) e depois em “Adicionar à Tela de Início”."; }
+  else if (modo === "android"){ h.hidden = false; h.textContent = "Toque nos 3 pontinhos ⋮ do Chrome e procure “Adicionar à tela inicial” ou “Instalar app”. Se não achar, feche o Chrome, abra o link de novo e espere a página carregar."; }
+  else h.hidden = true;
+}
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); instEvt = e; mostrarInst("botao"); });
+window.addEventListener("appinstalled", () => { $("instCard").hidden = true; toast("Bipou instalado na tela do celular."); });
+$("instBtn").addEventListener("click", async () => {
+  if (!instEvt) return;
+  instEvt.prompt();
+  try { const r = await instEvt.userChoice; if (r && r.outcome === "accepted") $("instCard").hidden = true; } catch(e){}
+  instEvt = null; $("instBtn").hidden = true;
+});
+$("instHide").addEventListener("click", () => { $("instCard").hidden = true; try { localStorage.setItem("xpt-inst-off", "1"); } catch(e){} });
+setTimeout(() => {
+  if (instEvt || instalado()) return;
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/i.test(ua)) mostrarInst("ios");
+  else if (/Android/i.test(ua)) mostrarInst("android");
+}, 5000);
+$("btnSom").addEventListener("click", () => {
+  somOn = !somOn; try { localStorage.setItem("xpt-som", somOn ? "1" : "0"); } catch(e){}
+  renderSom(); vib(40); if (somOn) beep(1600, 0.08, 1);
+  toast(somOn ? "Som ligado" : "Som desligado");
+});
+/* Editar dados de uma leitura (não mexe nos códigos) */
+$("dEditBtn").addEventListener("click", () => {
+  const s = sessById(detailId); if (!s) return;
+  $("eMot").value = s.motorista || ""; $("eVeic").value = s.veiculo || "Passeio"; $("eGrade").value = s.grade || ""; renderECities(s.cidades || []);
+  $("eErr").hidden = true; $("dEdit").hidden = false; $("dEditBtn").hidden = true; $("eVeic").focus();
+});
+function renderECities(list){
+  const box = $("eCities"); box.textContent = "";
+  (list.length ? list : [""]).forEach((v, i, arr) => {
+    const row = document.createElement("div"); row.className = "ecity";
+    row.appendChild(citySelect(v, "eCityIn"));
+    if (arr.length > 1){ const x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", "Tirar esta cidade");
+      x.addEventListener("click", () => { const cur = [...document.querySelectorAll(".eCityIn")].map(e => e.value); cur.splice(i, 1); renderECities(cur); }); row.appendChild(x); }
+    box.appendChild(row);
+  });
+}
+$("eAddCity").addEventListener("click", () => { const cur = [...document.querySelectorAll(".eCityIn")].map(e => e.value); cur.push(""); renderECities(cur); });
+$("eCancel").addEventListener("click", () => { $("dEdit").hidden = true; $("dEditBtn").hidden = false; });
+$("eSave").addEventListener("click", () => {
+  const s = sessById(detailId); if (!s) return;
+  const mot = $("eMot").value.trim(), grade = $("eGrade").value.trim().toUpperCase();
+  const cid = [...document.querySelectorAll(".eCityIn")].map(e => e.value).filter(Boolean);
+  const err = !mot ? "Preencha o nome do motorista." : !grade ? "Preencha o número da grade." : !cid.length ? "Escolha a cidade de entrega." : "";
+  if (err){ $("eErr").textContent = err; $("eErr").hidden = false; return; }
+  const salvar = () => { s.motorista = mot; s.veiculo = $("eVeic").value; s.grade = grade; s.cidades = cid; persist(); renderDetail(); renderTopSub(); toast("Dados da leitura alterados."); };
+  if (s.done) confirmar("Tem certeza que deseja alterar?", "Você está alterando uma contagem de pacotes que já foi finalizada.", salvar);
+  else salvar();
+});
 $("goContagem").addEventListener("click", () => go("inicio"));
 $("goRota").addEventListener("click", () => go("rota"));
 $("btnEditNome").addEventListener("click", () => go("bemvindo"));
@@ -646,9 +768,17 @@ $("wNome").addEventListener("keydown", e => { if (e.key === "Enter") $("wSalvar"
 
 /* ---------- Nova leitura ---------- */
 let multi = false;
+function citySelect(val, cls){
+  const s = document.createElement("select"); s.className = cls;
+  const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Escolha a cidade"; s.appendChild(o0);
+  const nomes = CIDADES.map(c => c.n);
+  if (val && !nomes.includes(val)) nomes.unshift(val);
+  nomes.forEach(n => { const o = document.createElement("option"); o.value = n; o.textContent = n; s.appendChild(o); });
+  s.value = val || ""; return s;
+}
 function cityRow(val){
   const row = document.createElement("div"); row.className = "city-row";
-  const inp = document.createElement("input"); inp.type = "text"; inp.className = "cityIn"; inp.placeholder = "Nome da cidade"; inp.value = val || "";
+  const inp = citySelect(val, "cityIn");
   row.appendChild(inp);
   if (multi){
     const x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label","Remover cidade");
@@ -667,36 +797,36 @@ function renderCities(list){
   $("segVarias").setAttribute("aria-pressed", String(multi));
 }
 const currentCities = () => [...document.querySelectorAll(".cityIn")].map(i => i.value.trim()).filter(Boolean);
+const currentCitiesAll = () => [...document.querySelectorAll(".cityIn")].map(i => i.value.trim());
 $("segUma").addEventListener("click", () => { multi = false; renderCities(currentCities()); });
-$("segVarias").addEventListener("click", () => { multi = true; renderCities(currentCities()); });
-$("addCity").addEventListener("click", () => { const r = cityRow(""); $("cities").appendChild(r); r.querySelector("input").focus(); });
+$("segVarias").addEventListener("click", () => { multi = true; renderCities(currentCitiesAll()); });
+$("addCity").addEventListener("click", () => { const r = cityRow(""); $("cities").appendChild(r); r.querySelector("select").focus(); });
 function showFormErr(t){ $("formErr").hidden = !t; $("formErrText").textContent = t || ""; }
 function fillForm(){
   const c = lastCfg;
-  $("fMotorista").value = c.motorista || ""; $("fVeiculo").value = c.veiculo || "Passeio"; $("fGrade").value = ""; $("fQtd").value = c.qtd || "";
+  $("fMotorista").value = c.motorista || ""; $("fVeiculo").value = c.veiculo || "Passeio"; $("fGrade").value = "";
   multi = (c.cidades || []).length > 1; renderCities(c.cidades);
   showFormErr("");
   const a = active();
-  $("novaHint").textContent = a ? "A leitura em andamento (grade " + a.grade + ") será encerrada e continuará salva no histórico." : "Motorista, veículo, QTD e cidade vêm da última leitura. Confira antes de salvar.";
+  $("novaHint").textContent = a ? "A leitura em andamento (grade " + a.grade + ") será encerrada e continuará salva no histórico." : "Motorista, veículo e cidade vêm da última leitura. Confira antes de salvar.";
   setTimeout(() => $("fGrade").focus(), 50);
 }
 $("btnSalvar").addEventListener("click", () => {
   const c = {
     motorista: $("fMotorista").value.trim(), veiculo: $("fVeiculo").value,
-    grade: $("fGrade").value.trim().toUpperCase(), qtd: parseInt($("fQtd").value, 10),
+    grade: $("fGrade").value.trim().toUpperCase(),
     cidades: currentCities()
   };
   if (!c.motorista) return showFormErr("Preencha o nome do motorista.");
   if (!c.grade) return showFormErr("Preencha o número da grade.");
-  if (!(c.qtd >= 1 && c.qtd <= 60)) return showFormErr("Preencha a QTD de números do código de barras.");
-  if (!c.cidades.length) return showFormErr("Preencha a cidade de entrega.");
-  if (multi && c.cidades.length < 2) return showFormErr("Preencha pelo menos duas cidades, ou escolha \"Uma cidade\".");
+  if (!c.cidades.length) return showFormErr("Escolha a cidade de entrega.");
+  if (multi && c.cidades.length < 2) return showFormErr("Escolha pelo menos duas cidades, ou toque em \"Uma cidade\".");
   showFormErr("");
   const a = active(); if (a) a.done = true;
   const now = Date.now();
   const s = Object.assign({id: "L" + now.toString(36), createdAt: now, day: today(), done: false}, c);
   sessions.push(s); activeId = s.id;
-  lastCfg = {motorista:c.motorista, veiculo:c.veiculo, grade:c.grade, qtd:c.qtd, cidades:c.cidades};
+  lastCfg = {motorista:c.motorista, veiculo:c.veiculo, grade:c.grade, cidades:c.cidades};
   store.set("xpt-lastcfg", lastCfg); persist();
   lastOk = {code:null, at:0}; lastShown = {code:null, at:0};
   setStatus("", "•", "Aponte a câmera para o código do pacote.", "");
@@ -721,11 +851,6 @@ function handleCode(raw, source){
     if (code === lastShown.code && now - lastShown.at < 2500) return;
   }
   lastShown = {code, at:now};
-  if (code.length !== a.qtd){
-    const less = code.length < a.qtd;
-    setStatus("warn", "!", less ? "Código incompleto. Leia de novo." : "Código com números a mais.", code + " · " + code.length + " de " + a.qtd + " números");
-    feedback("warn"); return false;
-  }
   if (codeMap.has(code)){
     const prev = codeMap.get(code), ps = sessById(prev.sid);
     setStatus("dup", "×", "Este código já foi registrado.", code + " · " + dayLabel(prev.day) + " às " + fmtTime(prev.at) + (ps ? " (grade " + ps.grade + ")" : ""));
@@ -761,7 +886,10 @@ function handleCandidates(raws, source){
   const a = active(); if (!a) return false;
   const codes = [...new Set(raws.map(extractCode).filter(c => c && /^[\x21-\x7E]+$/.test(c)))];
   if (!codes.length) return false;
-  const pick = codes.find(c => c.length === a.qtd) || codes[0];
+  // Prefere o número do pacote (só dígitos, o mais comprido); senão, o primeiro código lido.
+  const nums = codes.filter(c => /^\d{5,}$/.test(c)).sort((x, y) => y.length - x.length);
+  const pick = nums[0] || codes[0];
+  if (source === "cam" && pick.length < 5) return false;
   if (source === "cam"){
     const now = Date.now(), prev = seen.get(pick);
     for (const [k, v] of seen) if (now - v.at > 2000) seen.delete(k);
@@ -783,12 +911,26 @@ function beep(freq, dur, times){
     }
   } catch(e){}
 }
-function vib(p){ try { navigator.vibrate && navigator.vibrate(p); } catch(e){} }
-// Sem som. Leitura certa: só a borda verde. Vibra apenas quando dá errado.
-function feedback(kind){
-  if (kind === "dup") vib([200,80,200]);
-  else if (kind === "warn") vib([120,60,120]);
+// Vibração em TODA leitura (obrigatória). No iPhone, usa o toque do sistema quando o aparelho permite.
+let hapLabel = null;
+function iosTap(){
+  try {
+    if (!hapLabel){ hapLabel = document.createElement("label"); hapLabel.style.cssText = "position:fixed;left:-99px;top:0;opacity:0"; const i = document.createElement("input"); i.type = "checkbox"; i.setAttribute("switch", ""); hapLabel.appendChild(i); document.body.appendChild(hapLabel); }
+    hapLabel.click();
+  } catch(e){}
 }
+function vib(p){
+  let ok = false;
+  try { ok = !!(navigator.vibrate && navigator.vibrate(p)); } catch(e){}
+  if (!ok) iosTap();
+}
+let somOn = false; try { somOn = localStorage.getItem("xpt-som") === "1"; } catch(e){}
+function feedback(kind){
+  if (kind === "ok"){ vib(150); if (somOn) beep(1600, 0.09, 1); }
+  else if (kind === "dup"){ vib(800); if (somOn) beep(320, 0.18, 2); }
+  else { vib([200,100,200]); if (somOn) beep(600, 0.15, 1); }
+}
+function renderSom(){ const b = $("btnSom"); if (!b) return; b.setAttribute("aria-pressed", String(somOn)); b.setAttribute("aria-label", somOn ? "Som ligado" : "Som desligado"); $("somOn").hidden = !somOn; $("somOff").hidden = somOn; }
 function renderScanHead(){
   const a = active(); if (!a) return;
   const info = $("scanInfo"); info.textContent = "";
@@ -940,7 +1082,7 @@ async function setupTools(){
     }
   }
   $("btnTorch").hidden = !caps.torch; torchOn = false; $("btnTorch").setAttribute("aria-pressed", "false");
-  $("camTools").hidden = zb.hidden && !caps.torch;
+  $("camTools").hidden = false; renderSom();
 }
 async function setZoom(z){
   try { await track.applyConstraints({advanced:[{zoom:z}]}); } catch(e){}
@@ -1026,7 +1168,7 @@ $("photoIn").addEventListener("change", async () => {
 });
 
 /* ---------- Meus códigos (histórico) ---------- */
-let filtro = "hoje";
+let filtro = "todos";
 document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
   filtro = c.dataset.f;
   document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
@@ -1084,6 +1226,7 @@ function renderDetail(){
   $("dEarn").hidden = !e; $("dEarnNone").hidden = !!e;
   if (e){ $("dEarnV").textContent = brl(e.total); $("dEarnD").textContent = e.parts.join(" + "); }
   else $("dEarnNone").textContent = "O veículo " + s.veiculo + " não tem valor por pacote na tabela.";
+  $("dEdit").hidden = true; $("dEditBtn").hidden = false;
   $("dContWrap").hidden = s.id === activeId && !s.done ? false : s.day !== today();
   $("dCont").textContent = s.id === activeId && !s.done ? "Voltar a escanear" : "Continuar esta leitura";
   $("dBusca").value = ""; delArmed = false; renderDelete();
@@ -1257,8 +1400,14 @@ $("rCalc").addEventListener("click", () => {
   const now = Date.now();
   const base = {cidades, veiculo:$("rVeic").value, grade:$("rGrade").value.trim().toUpperCase(), day:$("rData").value || today(),
     viagem:$("rViagem").value.trim(), pacotes: pacRaw ? Math.round(Number(pacRaw)) : null, motorista:lastCfg.motorista};
-  if (editId){ const r = rotaById(editId); Object.assign(r, base); rotaId = r.id; }
-  else { const r = Object.assign({id:"R" + now.toString(36), createdAt:now}, base); rotas.push(r); rotaId = r.id; }
+  if (editId){
+    const r = rotaById(editId);
+    confirmar("Tem certeza que deseja alterar?", "Você está alterando um cálculo de rota que já foi finalizado.", () => {
+      Object.assign(r, base); rotaId = r.id; editId = null; saveRotas(); go("rres"); toast("Rota alterada.");
+    });
+    return;
+  }
+  const r = Object.assign({id:"R" + now.toString(36), createdAt:now}, base); rotas.push(r); rotaId = r.id;
   editId = null; saveRotas(); go("rres");
 });
 function kvRows(box, pairs){
@@ -1385,9 +1534,20 @@ function enviarExtrato(mode){
 }
 $("rxShare").addEventListener("click", () => enviarExtrato("share"));
 $("rxDl").addEventListener("click", () => enviarExtrato("download"));
+$("rxWa").addEventListener("click", () => {
+  const r = rotaById(rotaId); if (!r) return;
+  const c = calcRota(r);
+  const L = ["*Bipou · Extrato da rota*"];
+  if (r.viagem) L.push("ID da viagem: " + r.viagem);
+  L.push("Data: " + fmtDay(r.day));
+  extratoLinhas(r, c).forEach(([k, v]) => L.push(k + ": " + String(v).replace(/\n/g, ", ")));
+  L.push("*TOTAL ESTIMADO: " + brl(c.totalGeral) + "*");
+  if (c.pac == null) L.push("Valor somente da rota. Pacotes não incluídos.");
+  abrirWhats(L.join("\n"));
+});
 
 /* Minhas rotas */
-let rFiltro = "hoje";
+let rFiltro = "todas";
 document.querySelectorAll("[data-rf]").forEach(c => c.addEventListener("click", () => {
   rFiltro = c.dataset.rf;
   document.querySelectorAll("[data-rf]").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
@@ -1448,7 +1608,29 @@ function exportTxt(s, mode){
   const txt = lines.join("\r\n") + "\r\n------------------------\r\n" + items.map(x => x.code).join("\r\n") + "\r\n";
   deliver(fileBase(s) + ".txt", new Blob(["﻿" + txt], {type:"text/plain;charset=utf-8"}), mode, shareText(s));
 }
+const podeCompartilhar = (nome, tipo) => { try { return !!(navigator.canShare && navigator.canShare({files:[new File(["x"], nome, {type:tipo})]})); } catch(e){ return false; } };
+function exportCsv(s, mode){
+  const items = scansOf(s.id);
+  const q = v => { v = String(v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const L = [APP].concat(headerPairs(s, items.length).map(([k, v]) => q(k) + ";" + q(v)));
+  L.push("", "Pacotes");
+  items.forEach(x => L.push(/^0/.test(x.code) ? '="' + x.code + '"' : x.code));
+  deliver(fileBase(s) + ".csv", new Blob(["\ufeff" + L.join("\r\n") + "\r\n"], {type:"text/csv"}), mode, shareText(s));
+}
+function textoWhats(s){
+  const items = scansOf(s.id);
+  const lines = ["*" + APP + "*"].concat(headerPairs(s, items.length).map(([k, v]) => k + ": " + v));
+  return lines.join("\n") + "\n------------------------\n" + items.map(x => x.code).join("\n");
+}
+function abrirWhats(texto){
+  const a = document.createElement("a"); a.href = "https://wa.me/?text=" + encodeURIComponent(texto); a.target = "_blank"; a.rel = "noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+}
 function exportXlsx(s, mode){
+  if (mode === "share" && !downloadsCap && navigator.canShare && !podeCompartilhar("a.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")){
+    // Android não deixa compartilhar .xlsx: envia como planilha CSV, que abre no Excel.
+    return exportCsv(s, mode);
+  }
   if (!window.XLSX){ toast("O Excel ainda está carregando. Tente de novo."); return; }
   const items = scansOf(s.id);
   const rows = [[APP]].concat(headerPairs(s, items.length).map(([k, v]) => [k, k === "Total de pacotes" ? items.length : v]));
@@ -1465,6 +1647,7 @@ function exportXlsx(s, mode){
 $("dXlsx").addEventListener("click", () => { const s = sessById(detailId); if (s) exportXlsx(s, "share"); });
 $("dTxt").addEventListener("click", () => { const s = sessById(detailId); if (s) exportTxt(s, "share"); });
 $("dDlXlsx").addEventListener("click", () => { const s = sessById(detailId); if (s) exportXlsx(s, "download"); });
+$("dWa").addEventListener("click", () => { const s = sessById(detailId); if (s) abrirWhats(textoWhats(s)); });
 $("dDlTxt").addEventListener("click", () => { const s = sessById(detailId); if (s) exportTxt(s, "download"); });
 let downloadsCap = null;
 if (window.claude && typeof window.claude.use === "function") window.claude.use("downloads").then(d => { downloadsCap = d; }).catch(() => {});
@@ -1478,7 +1661,7 @@ async function deliver(name, blob, mode, text){
   let shareFailed = false;
   if (mode === "share"){
     try {
-      const file = new File([blob], name, {type:blob.type});
+      const file = new File([blob], name, {type:(blob.type || "").split(";")[0]});
       if (navigator.canShare && navigator.canShare({files:[file]})){
         await navigator.share({files:[file], title:name, text:text || name}); return;
       }
