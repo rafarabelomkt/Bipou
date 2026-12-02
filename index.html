@@ -466,7 +466,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 18</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 19</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
@@ -883,6 +883,9 @@ function extractCode(raw){
   return t.replace(/\s+/g, "");
 }
 let lastOk = {code:null, at:0}, lastShown = {code:null, at:0};
+// Limite do código do pacote (hoje são 11 números; 12 dá folga se mudar). Evita registrar a chave da nota fiscal.
+const MAX_NUM = 12;
+let lastLong = {code:null, at:0};
 function handleCode(raw, source, fmt){
   const a = active(); if (!a) return false;
   const code = extractCode(raw);
@@ -895,6 +898,17 @@ function handleCode(raw, source, fmt){
     if (code === lastShown.code && now - lastShown.at < 2500) return;
   }
   lastShown = {code, at:now};
+  if (code.length > MAX_NUM){
+    if (source === "cam"){
+      // Acabou de registrar o pacote e a nota ainda está na frente da câmera: ignora em silêncio.
+      if (now - lastOk.at < 5000) return false;
+      // Mesmo código longo: avisa no máximo uma vez a cada 8 segundos.
+      if (code === lastLong.code && now - lastLong.at < 8000) return false;
+      lastLong = {code, at:now};
+    }
+    setStatus("warn", "!", "Não é código de pacote", code.length + " números · o máximo é " + MAX_NUM + " (nota fiscal?)");
+    feedback("warn"); return false;
+  }
   if (codeMap.has(code)){
     const prev = codeMap.get(code), ps = sessById(prev.sid);
     setStatus("dup", "×", "Já lido", code + " · " + dayLabel(prev.day).toLowerCase() + " " + fmtTime(prev.at) + (ps ? " · grade " + ps.grade : ""));
@@ -939,8 +953,9 @@ function handleCandidates(raws, source){
   const codes = [...fmtOf.keys()].filter(c => /^[\x21-\x7E]+$/.test(c));
   if (!codes.length) return false;
   // Prefere o número do pacote (só dígitos, o mais comprido); senão, o primeiro código lido.
-  const nums = codes.filter(c => /^\d{5,}$/.test(c)).sort((x, y) => y.length - x.length);
-  const pick = nums[0] || codes[0];
+  // Código do pacote: até 12 números. Se a etiqueta também mostrar a chave da nota fiscal (44 números), fica com o do pacote.
+  const nums = codes.filter(c => /^\d{5,12}$/.test(c)).sort((x, y) => y.length - x.length);
+  const pick = nums[0] || codes.find(c => c.length <= MAX_NUM) || codes[0];
   if (source === "cam" && pick.length < 5) return false;
   // Code 128, QR code, EAN-13, Data Matrix, PDF417 e Aztec têm conferência própria: valem na primeira leitura.
   const confiavel = ["Code 128", "QR Code", "EAN-13", "Data Matrix", "PDF417", "Aztec"].includes(fmtOf.get(pick));
