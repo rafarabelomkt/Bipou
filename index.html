@@ -305,6 +305,33 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 .wa-sheet .btn.wa{min-height:58px;font-size:1.1rem}
 .wa-sheet .later{border:0;background:none;color:var(--muted);font:800 1rem var(--f-body);padding:8px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.wa-sheet{transition:none}}
+
+/* Entrar */
+.login-logo{width:84px;height:84px;border-radius:20px;background:var(--blue);display:flex;align-items:center;justify-content:center;align-self:center;margin-top:8px}
+.btn.g-btn{background:#fff;color:#1F2230;border:1.5px solid #D2D5DE;min-height:56px;font-size:1.05rem;gap:12px}
+.ou{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:700;font-size:.9rem}
+.ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--line)}
+input[type=email],input[type=password],input[type=tel]{font:600 1.05rem var(--f-body);color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:12px;width:100%;min-height:48px}
+input[type=email]:focus,input[type=password]:focus,input[type=tel]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+/* Aviso de sem internet / sem conta */
+.sync-banner{border-radius:10px;padding:10px 12px;font-size:.9rem;font-weight:800;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sync-banner.off{background:var(--warn-bg);color:#7a4900}
+.sync-banner.info{background:var(--blue-soft);color:var(--blue)}
+/* Painel do gestor */
+.mod.g{background:var(--surface);color:var(--blue);border:2px solid var(--blue)}.mod.g .ico{background:var(--blue);color:var(--yellow)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--surface);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px;box-shadow:0 1px 2px rgba(31,34,48,.06);min-width:0}
+.kpi span{font-size:.8rem;font-weight:800;color:var(--muted)}
+.kpi b{font:600 1.5rem var(--f-num);color:var(--blue);overflow-wrap:anywhere}
+.kpi b.gr{color:var(--ok);font-size:1.2rem}
+.gdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}
+.gdot.off{background:#C2C5CF}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.grow:first-child{border-top:0}
+.grow .a{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grow .b{font-size:.85rem;color:var(--muted);grid-column:1}
+.grow .v{grid-row:1/3;grid-column:2;font:600 1rem var(--f-num);color:var(--blue);white-space:nowrap;text-align:right}
+@media (min-width:900px){.kpis{grid-template-columns:repeat(4,1fr)}}
 </style>
 
 <div class="splash" id="splash" aria-hidden="true">
@@ -331,6 +358,8 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
     <p class="hub-tag">O aplicativo auxiliar do motorista</p>
     <button type="button" class="mod y" id="goContagem"><span class="ico"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span><span class="t"><b>Contagem de pacotes</b><span class="s">Ler os códigos de cada pacote</span></span></button>
     <button type="button" class="mod b" id="goRota"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><span class="t"><b>Cálculo de rota</b><span class="s">Quanto você vai receber</span></span></button>
+    <button type="button" class="mod g" id="goGestor" hidden><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="t"><b>Painel do gestor</b><span class="s">Acompanhar a equipe</span></span></button>
+    <div class="sync-banner" id="syncBanner" hidden role="status"></div>
     <div class="card" id="instCard" hidden style="gap:10px;border:2px solid var(--blue)">
       <b style="font-size:1.05rem;color:var(--blue)">Coloque o Bipou na tela do celular</b>
       <button class="btn blue" id="instBtn" hidden>Instalar o Bipou no celular</button>
@@ -375,8 +404,14 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
       <label class="field"><span>Seu veículo</span>
         <select id="wVeiculo"><option>Passeio</option><option>Fiorino</option><option>Van</option><option>VUC</option><option>HR</option></select>
       </label>
+      <label class="field"><span>Seu WhatsApp (opcional)</span><input type="tel" id="wZap" inputmode="tel" autocomplete="tel" placeholder="(63) 9 9999-0000"></label>
       <div class="field" id="wErr" hidden><span class="err-text">Digite o seu nome para continuar.</span></div>
       <button class="btn primary" id="wSalvar">Começar</button>
+    </div>
+    <div class="card" id="wConta" hidden style="gap:8px">
+      <span class="hint" style="margin:0">Conta</span>
+      <b id="wEmail" style="overflow-wrap:anywhere"></b>
+      <button type="button" class="btn ghost" id="btnSair">Sair da conta</button>
     </div>
   </section>
 
@@ -466,7 +501,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 19</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 20</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
@@ -565,12 +600,75 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
     </div>
     <div id="rotasList" class="view"></div>
   </section>
+
+  <!-- ENTRAR -->
+  <section class="view" id="v-entrar" hidden>
+    <div class="login-logo"><svg width="46" height="46" viewBox="0 0 30 30" aria-hidden="true"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9" fill="none" stroke="#FFE600" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+    <h2 style="text-align:center;font-size:1.5rem;margin:0">Entrar no Bipou</h2>
+    <p class="hint" style="text-align:center;margin-top:-8px;font-size:.95rem">Seu histórico fica salvo na nuvem e não se perde.</p>
+    <button type="button" class="btn g-btn" id="btnGoogle" hidden><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com o Google</button>
+    <div class="ou" id="eOu" hidden>ou</div>
+    <form class="card" id="eForm" novalidate>
+      <b style="font-size:1.1rem" id="eTitulo">Entrar com e-mail</b>
+      <label class="field"><span>E-mail</span><input type="email" id="eEmail" autocomplete="email" inputmode="email" placeholder="seu@email.com"></label>
+      <label class="field"><span>Senha</span><input type="password" id="eSenha" autocomplete="current-password" placeholder="Pelo menos 6 caracteres"></label>
+      <p class="err-text" id="eMsg" hidden role="status"></p>
+      <button class="btn primary" id="eBtn" type="submit">Entrar</button>
+      <button type="button" class="link-btn" id="eEsqueci" style="align-self:center">Esqueci a senha</button>
+    </form>
+    <button type="button" class="btn ghost" id="eTroca">Primeira vez? Criar conta</button>
+    <button type="button" class="link-btn" id="eSemConta" style="align-self:center;color:var(--muted);font-size:.85rem">Continuar sem entrar</button>
+  </section>
+
+  <!-- SENHA NOVA (link do e-mail "esqueci a senha") -->
+  <section class="view" id="v-senha" hidden>
+    <form class="card" id="nsForm">
+      <h2>Criar senha nova</h2>
+      <label class="field"><span>Senha nova</span><input type="password" id="nsSenha" autocomplete="new-password" placeholder="Pelo menos 6 caracteres"></label>
+      <p class="err-text" id="nsMsg" hidden></p>
+      <button class="btn primary" type="submit">Salvar senha</button>
+    </form>
+  </section>
+
+  <!-- PAINEL DO GESTOR -->
+  <section class="view" id="v-gestor" hidden>
+    <div class="chips" role="group" aria-label="Período">
+      <button class="chip" data-gp="hoje" aria-pressed="true">Hoje</button>
+      <button class="chip" data-gp="semana" aria-pressed="false">Semana</button>
+      <button class="chip" data-gp="mes" aria-pressed="false">Mês</button>
+      <button class="chip" data-gp="data" aria-pressed="false">Escolher data</button>
+    </div>
+    <div class="datepick" id="gDataBox" hidden><input type="date" id="gData"></div>
+    <div class="kpis" id="gKpis"></div>
+    <div class="card" style="padding:4px 16px"><div class="rlist" id="gLista"></div></div>
+    <p class="hint" id="gInfo"></p>
+  </section>
+
+  <!-- PAINEL: UM MOTORISTA -->
+  <section class="view" id="v-gmot" hidden>
+    <div class="card" style="gap:4px"><h2 id="gmNome"></h2><p class="hint" id="gmSub" style="margin:0"></p></div>
+    <div class="kpis" id="gmKpis"></div>
+    <div class="card" style="padding:4px 16px"><div id="gmLista"></div></div>
+    <button class="btn primary" id="gmExcel">Baixar relatório (Excel)</button>
+    <button class="btn wa" id="gmWa">Enviar pelo WhatsApp</button>
+  </section>
+
+  <!-- PAINEL: EQUIPE -->
+  <section class="view" id="v-gequipe" hidden>
+    <div class="card" style="gap:6px"><h2>Equipe</h2><p class="hint" style="margin:0">Cada motorista aparece aqui depois de entrar no Bipou pela primeira vez. Desative quem saiu da equipe.</p></div>
+    <div class="card" style="padding:4px 16px"><div id="geLista"></div></div>
+  </section>
 </main>
 
 <nav class="bottom" id="navC" aria-label="Navegação da contagem" hidden>
   <button class="navbtn" data-v="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Início</button>
   <button class="navbtn" data-v="escanear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M7 9v6M10 9v6M13 9v6M16 9v6"/></svg>Escanear</button>
   <button class="navbtn" data-v="codigos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Meus códigos</button>
+</nav>
+<nav class="bottom" id="navG" aria-label="Navegação do painel do gestor" hidden>
+  <button class="navbtn" data-v="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Início</button>
+  <button class="navbtn" data-v="gestor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button>
+  <button class="navbtn" data-v="gequipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>Equipe</button>
 </nav>
 <nav class="bottom" id="navR" aria-label="Navegação do cálculo de rota" hidden>
   <button class="navbtn" data-v="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Início</button>
@@ -595,6 +693,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 <script src="zxing.min.js"></script>
 <script src="xlsx.mini.min.js"></script>
 <script src="jspdf.umd.min.js"></script>
+<script src="supabase.js"></script>
 <script>
 (function(){
 "use strict";
@@ -616,6 +715,7 @@ let codeMap = new Map(scans.map(s => [s.code, s]));
 const persist = () => {
   const ok = store.set("xpt-sessions", sessions) && store.set("xpt-scans2", scans) && store.set("xpt-active", activeId);
   if (!ok) toast("Atenção: não foi possível salvar no aparelho.");
+  agendarSync();
 };
 const rebuild = () => { codeMap = new Map(scans.map(s => [s.code, s])); };
 const sessById = id => sessions.find(s => s.id === id) || null;
@@ -640,7 +740,7 @@ let confirmYes = null;
 function confirmar(titulo, msg, onYes, sim){ $("mTitle").textContent = titulo; $("mMsg").textContent = msg; $("mYes").textContent = sim || "Sim, alterar"; $("mYes").className = "btn " + (sim && /apagar/i.test(sim) ? "danger" : "primary"); confirmYes = onYes; $("modal").hidden = false; $("mNo").focus(); }
 $("mYes").addEventListener("click", () => { $("modal").hidden = true; const f = confirmYes; confirmYes = null; if (f) f(); });
 $("mNo").addEventListener("click", () => { $("modal").hidden = true; confirmYes = null; });
-const parentOf = {bemvindo:"hub", inicio:"hub", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"codigos", rota:"hub", rext:"rres", rotas:"hub"};
+const parentOf = {gestor:"hub", gmot:"gestor", gequipe:"hub", senha:"hub", bemvindo:"hub", inicio:"hub", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"codigos", rota:"hub", rext:"rres", rotas:"hub"};
 function voltar(){
   if (!$("modal").hidden){ $("modal").hidden = true; confirmYes = null; return; }
   const alvo = current === "rres" ? rresFrom : (parentOf[current] || "hub");
@@ -653,24 +753,28 @@ window.addEventListener("popstate", () => {
   histPushed = false;
   if (current !== "hub"){ voltar(); if (current !== "hub"){ try { history.pushState({bipou:"app"}, ""); histPushed = true; } catch(e){} } }
 });
-const views = ["hub","bemvindo","inicio","nova","escanear","codigos","detalhe","rota","rres","rext","rotas"];
-const navOf = {escanear:"escanear", codigos:"codigos", detalhe:"codigos", rota:"rota", rres:"rota", rext:"rota", rotas:"rotas"};
-const modOf = {inicio:"C", nova:"C", escanear:"C", codigos:"C", detalhe:"C", rota:"R", rres:"R", rext:"R", rotas:"R"};
+const views = ["entrar","senha","gestor","gmot","gequipe","hub","bemvindo","inicio","nova","escanear","codigos","detalhe","rota","rres","rext","rotas"];
+const navOf = {gestor:"gestor", gmot:"gestor", gequipe:"gequipe", escanear:"escanear", codigos:"codigos", detalhe:"codigos", rota:"rota", rres:"rota", rext:"rota", rotas:"rotas"};
+const modOf = {gestor:"G", gmot:"G", gequipe:"G", inicio:"C", nova:"C", escanear:"C", codigos:"C", detalhe:"C", rota:"R", rres:"R", rext:"R", rotas:"R"};
 const ICON_BOX = '<svg width="20" height="20" viewBox="0 0 30 30"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9" fill="none" stroke="#FFE600" stroke-width="2.6" stroke-linejoin="round"/></svg>';
-const titleOf = {rota:"Cálculo de rota", rres:"Cálculo de rota", rext:"Extrato", rotas:"Minhas rotas"};
+const titleOf = {entrar:"Bipou", senha:"Senha nova", gestor:"Painel do gestor", gmot:"Painel do gestor", gequipe:"Equipe", rota:"Cálculo de rota", rres:"Cálculo de rota", rext:"Extrato", rotas:"Minhas rotas"};
 function go(v){
   fecharFaixa();
   if (v === "escanear" && !active()){
     v = "nova"; setTimeout(() => showFormErr("Para escanear, comece uma nova leitura."), 0);
   }
-  if (!lastCfg.motorista && v !== "bemvindo") v = "bemvindo";
+  // Precisa entrar na conta (a não ser que tenha escolhido usar sem conta).
+  if (sb && !usuario && !semConta && v !== "entrar" && v !== "senha") v = "entrar";
+  if ((v === "gestor" || v === "gmot" || v === "gequipe") && !ehGestor()) v = "hub";
+  if (!lastCfg.motorista && v !== "bemvindo" && v !== "entrar" && v !== "senha") v = "bemvindo";
   if (v === "rres" && current !== "rext" && current !== "rres") rresFrom = (current === "rotas") ? "rotas" : "rota";
   current = v;
-  if (v === "bemvindo"){ $("wNome").value = lastCfg.motorista || ""; $("wVeiculo").value = lastCfg.veiculo || "Passeio"; $("wErr").hidden = true; $("wTitle").textContent = lastCfg.motorista ? "Seus dados" : "Bem-vindo, motorista!"; $("wSalvar").textContent = lastCfg.motorista ? "Salvar" : "Começar"; }
+  if (v === "bemvindo"){ $("wNome").value = lastCfg.motorista || ""; $("wVeiculo").value = lastCfg.veiculo || "Passeio"; $("wErr").hidden = true; $("wTitle").textContent = lastCfg.motorista ? "Seus dados" : "Bem-vindo, motorista!"; $("wSalvar").textContent = lastCfg.motorista ? "Salvar" : "Começar"; $("wZap").value = lastCfg.whatsapp || ""; $("wConta").hidden = !usuario; $("wEmail").textContent = usuario ? (usuario.email || "") : ""; }
+  if (v === "entrar") renderEntrar();
   if (v !== "hub" && !histPushed){ try { history.pushState({bipou:"app"}, ""); histPushed = true; } catch(e){} }
   views.forEach(x => $("v-" + x).hidden = x !== v);
-  $("hBack").hidden = v === "hub" || (v === "bemvindo" && !lastCfg.motorista);
-  $("navC").hidden = modOf[v] !== "C"; $("navR").hidden = modOf[v] !== "R";
+  $("hBack").hidden = v === "hub" || v === "entrar" || (v === "bemvindo" && !lastCfg.motorista);
+  $("navC").hidden = modOf[v] !== "C"; $("navR").hidden = modOf[v] !== "R"; $("navG").hidden = modOf[v] !== "G";
   document.querySelectorAll(".navbtn").forEach(b => b.dataset.v === navOf[v] ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   const isR = modOf[v] === "R";
   $("hIcon").innerHTML = isR ? "$" : ICON_BOX;
@@ -680,6 +784,9 @@ function go(v){
   if (v === "rres") renderRres();
   if (v === "rext") renderRext();
   if (v === "rotas") renderRotas();
+  if (v === "gestor"){ if (gDados) renderPainel(); carregarPainel(); }
+  if (v === "gmot") renderGMot();
+  if (v === "gequipe") renderEquipe();
   window.scrollTo(0,0);
   if (v === "escanear"){ renderScanHead(); startCamera(); } else stopCamera();
   if (v === "inicio") renderHome();
@@ -725,6 +832,8 @@ function renderHome(){
 function renderHub(){
   const h = new Date().getHours();
   $("hubHello").textContent = (h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite") + (lastCfg.motorista ? ", " + lastCfg.motorista.split(" ")[0] : "") + ".";
+  $("goGestor").hidden = !ehGestor();
+  renderSyncBanner();
 }
 /* Instalar o app pelo próprio botão (Android). No iPhone, mostra o caminho do Compartilhar. */
 let instEvt = null;
@@ -803,8 +912,9 @@ $("btnHist").addEventListener("click", () => go("codigos"));
 $("wSalvar").addEventListener("click", () => {
   const nome = $("wNome").value.trim().replace(/\s+/g, " ");
   if (!nome){ $("wErr").hidden = false; $("wNome").focus(); return; }
-  lastCfg = Object.assign({}, lastCfg, {motorista: nome, veiculo: $("wVeiculo").value});
+  lastCfg = Object.assign({}, lastCfg, {motorista: nome, veiculo: $("wVeiculo").value, whatsapp: $("wZap").value.trim()});
   store.set("xpt-lastcfg", lastCfg);
+  salvarPerfil();
   go("hub");
 });
 $("wNome").addEventListener("keydown", e => { if (e.key === "Enter") $("wSalvar").click(); });
@@ -1493,7 +1603,7 @@ function calcRota(r){
 }
 
 let rotas = store.get("xpt-rotas", []); if (!Array.isArray(rotas)) rotas = [];
-const saveRotas = () => { if (!store.set("xpt-rotas", rotas)) toast("Atenção: não foi possível salvar no aparelho."); };
+const saveRotas = () => { if (!store.set("xpt-rotas", rotas)) toast("Atenção: não foi possível salvar no aparelho."); agendarSync(); };
 let rotaId = null, editId = null;
 const rotaById = id => rotas.find(r => r.id === id) || null;
 
@@ -1823,9 +1933,464 @@ async function deliver(name, blob, mode, text){
   toast(shareFailed ? "Este aparelho não abriu o compartilhar. O arquivo foi baixado: " + name : "Arquivo baixado: " + name);
 }
 
+
+/* =====================================================================
+   NUVEM (Supabase): login, envio das leituras e rotas, histórico e painel do gestor.
+   O app continua funcionando sem internet: grava no celular e sobe quando der.
+   ===================================================================== */
+const SB_URL = "https://ddvnevafquedebgkwwol.supabase.co";
+const SB_KEY = "sb_publishable_zFtqwJz_TZt0gHwmYASobg_3SN0PLjv";
+let sb = null, usuario = null, perfil = store.get("xpt-perfil", null);
+let semConta = false; try { semConta = localStorage.getItem("xpt-semconta") === "1"; } catch(e){}
+try {
+  if (window.supabase && window.supabase.createClient && !window.claude){
+    sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, storageKey:"bipou-auth"}});
+  }
+} catch(e){ sb = null; }
+
+/* ---------- Envio para a nuvem ---------- */
+let synced = store.get("xpt-synced", null);
+if (!synced || typeof synced !== "object") synced = {l:{}, p:{}, r:{}};
+const hL = s => [s.createdAt, s.day, s.done ? 1 : 0, s.motorista || "", s.veiculo || "", s.grade || "", (s.cidades || []).join("|")].join("~");
+const hP = x => [x.sid, x.at, x.day, x.fmt || ""].join("~");
+const hR = r => [r.createdAt, r.day, (r.cidades || []).join("|"), r.veiculo || "", r.grade || "", r.viagem || "", r.pacotes == null ? "" : r.pacotes, r.motorista || ""].join("~");
+const iso = t => new Date(t).toISOString();
+function diferencas(){
+  const L = sessions.filter(s => synced.l[s.id] !== hL(s));
+  const P = scans.filter(x => synced.p[x.code] !== hP(x));
+  const R = rotas.filter(r => synced.r[r.id] !== hR(r));
+  const ls = new Set(sessions.map(s => s.id)), ps = new Set(scans.map(x => x.code)), rs = new Set(rotas.map(r => r.id));
+  return {L, P, R,
+    Ldel: Object.keys(synced.l).filter(k => !ls.has(k)),
+    Pdel: Object.keys(synced.p).filter(k => !ps.has(k)),
+    Rdel: Object.keys(synced.r).filter(k => !rs.has(k))};
+}
+const totalPendente = d => d.L.length + d.P.length + d.R.length + d.Ldel.length + d.Pdel.length + d.Rdel.length;
+const salvarSynced = () => store.set("xpt-synced", synced);
+const pedacos = (arr, n) => { const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; };
+let syncing = false, syncAgain = false, syncT = null, ultimoErroSync = "";
+function agendarSync(){ clearTimeout(syncT); syncT = setTimeout(sincronizar, 2500); renderSyncBanner(); }
+async function sincronizar(){
+  if (!sb || !usuario){ renderSyncBanner(); return; }
+  if (!navigator.onLine){ renderSyncBanner(); return; }
+  if (syncing){ syncAgain = true; return; }
+  syncing = true;
+  const uid = usuario.id, agora = new Date().toISOString();
+  try {
+    const d = diferencas();
+    for (const parte of pedacos(d.L, 300)){
+      const {error} = await sb.from("leituras").upsert(parte.map(s => ({user_id:uid, id:s.id, criado_em:iso(s.createdAt), dia:s.day, encerrada:!!s.done, motorista:s.motorista || "", veiculo:s.veiculo || "", grade:s.grade || "", cidades:s.cidades || [], apagada:false, atualizado_em:agora})), {onConflict:"user_id,id"});
+      if (error) throw error;
+      parte.forEach(s => synced.l[s.id] = hL(s)); salvarSynced();
+    }
+    for (const parte of pedacos(d.P, 500)){
+      const {error} = await sb.from("pacotes").upsert(parte.map(x => ({user_id:uid, codigo:x.code, leitura_id:x.sid, lido_em:iso(x.at), dia:x.day, formato:x.fmt || "", apagado:false, atualizado_em:agora})), {onConflict:"user_id,codigo"});
+      if (error) throw error;
+      parte.forEach(x => synced.p[x.code] = hP(x)); salvarSynced();
+    }
+    for (const parte of pedacos(d.R, 300)){
+      const {error} = await sb.from("rotas").upsert(parte.map(r => ({user_id:uid, id:r.id, criado_em:iso(r.createdAt), dia:r.day, cidades:r.cidades || [], veiculo:r.veiculo || "", grade:r.grade || "", viagem:r.viagem || "", pacotes:r.pacotes == null ? null : r.pacotes, motorista:r.motorista || "", apagada:false, atualizado_em:agora})), {onConflict:"user_id,id"});
+      if (error) throw error;
+      parte.forEach(r => synced.r[r.id] = hR(r)); salvarSynced();
+    }
+    for (const parte of pedacos(d.Pdel, 300)){
+      const {error} = await sb.from("pacotes").update({apagado:true, atualizado_em:agora}).eq("user_id", uid).in("codigo", parte);
+      if (error) throw error;
+      parte.forEach(k => delete synced.p[k]); salvarSynced();
+    }
+    for (const parte of pedacos(d.Ldel, 300)){
+      const {error} = await sb.from("leituras").update({apagada:true, atualizado_em:agora}).eq("user_id", uid).in("id", parte);
+      if (error) throw error;
+      parte.forEach(k => delete synced.l[k]); salvarSynced();
+    }
+    for (const parte of pedacos(d.Rdel, 300)){
+      const {error} = await sb.from("rotas").update({apagada:true, atualizado_em:agora}).eq("user_id", uid).in("id", parte);
+      if (error) throw error;
+      parte.forEach(k => delete synced.r[k]); salvarSynced();
+    }
+    ultimoErroSync = "";
+  } catch(e){
+    ultimoErroSync = (e && e.message) || "erro";
+  } finally {
+    syncing = false; renderSyncBanner();
+    if (syncAgain){ syncAgain = false; setTimeout(sincronizar, 800); }
+  }
+}
+function renderSyncBanner(){
+  const b = $("syncBanner"); if (!b) return;
+  b.textContent = "";
+  if (semConta && !usuario){
+    b.className = "sync-banner info"; b.hidden = false;
+    const t = document.createElement("span"); t.textContent = "Você está usando sem conta. Entre para guardar seu histórico na nuvem.";
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "link-btn"; btn.textContent = "Entrar";
+    btn.addEventListener("click", () => { semConta = false; try { localStorage.removeItem("xpt-semconta"); } catch(e){} go("entrar"); });
+    b.append(t, btn); return;
+  }
+  if (!usuario){ b.hidden = true; return; }
+  const n = totalPendente(diferencas());
+  if (n > 0 && !navigator.onLine){
+    b.className = "sync-banner off"; b.hidden = false;
+    b.textContent = "☁ Sem internet: " + n + (n === 1 ? " item esperando" : " itens esperando") + " para subir. Pode continuar usando.";
+  } else b.hidden = true;
+}
+window.addEventListener("online", () => sincronizar());
+window.addEventListener("offline", renderSyncBanner);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) sincronizar(); });
+setInterval(() => { if (usuario && navigator.onLine) sincronizar(); }, 60000);
+
+/* ---------- Histórico: busca o que está na nuvem (celular novo, app apagado) ---------- */
+async function buscarTudo(tab, colApagada){
+  let out = [], de = 0;
+  for (;;){
+    const {data, error} = await sb.from(tab).select("*").eq("user_id", usuario.id).eq(colApagada, false).range(de, de + 999);
+    if (error) throw error;
+    out = out.concat(data || []);
+    if (!data || data.length < 1000) break;
+    de += 1000;
+  }
+  return out;
+}
+async function baixarHistorico(){
+  const [ls, ps, rs] = await Promise.all([buscarTudo("leituras", "apagada"), buscarTudo("pacotes", "apagado"), buscarTudo("rotas", "apagada")]);
+  const temL = new Set(sessions.map(s => s.id)), temR = new Set(rotas.map(r => r.id));
+  let nL = 0, nP = 0;
+  ls.forEach(l => {
+    if (temL.has(l.id)) return;
+    const s = {id:l.id, createdAt:Date.parse(l.criado_em), day:l.dia, done:l.encerrada, motorista:l.motorista, veiculo:l.veiculo, grade:l.grade, cidades:l.cidades || [], waOferecido:true};
+    sessions.push(s); synced.l[s.id] = hL(s); nL++;
+  });
+  ps.forEach(p => {
+    if (codeMap.has(p.codigo)) return;
+    const x = {code:p.codigo, at:Date.parse(p.lido_em), day:p.dia, sid:p.leitura_id, fmt:p.formato || ""};
+    scans.push(x); codeMap.set(x.code, x); synced.p[x.code] = hP(x); nP++;
+  });
+  rs.forEach(r => {
+    if (temR.has(r.id)) return;
+    const o = {id:r.id, createdAt:Date.parse(r.criado_em), day:r.dia, cidades:r.cidades || [], veiculo:r.veiculo, grade:r.grade, viagem:r.viagem, pacotes:r.pacotes, motorista:r.motorista};
+    rotas.push(o); synced.r[o.id] = hR(o);
+  });
+  rebuild(); store.set("xpt-sessions", sessions); store.set("xpt-scans2", scans); store.set("xpt-rotas", rotas); salvarSynced();
+  if (nL || nP) toast("Histórico recuperado: " + nL + (nL === 1 ? " leitura" : " leituras") + " e " + nP + (nP === 1 ? " pacote" : " pacotes") + ".");
+}
+
+/* ---------- Perfil ---------- */
+async function carregarPerfil(){
+  const {data, error} = await sb.from("perfis").select("*").eq("user_id", usuario.id).maybeSingle();
+  if (error) throw error;
+  if (data){
+    perfil = data;
+    if (!lastCfg.motorista && data.nome){ lastCfg.motorista = data.nome; lastCfg.veiculo = data.veiculo || lastCfg.veiculo; lastCfg.whatsapp = data.whatsapp || ""; store.set("xpt-lastcfg", lastCfg); }
+  } else {
+    const md = usuario.user_metadata || {};
+    if (!lastCfg.motorista && (md.full_name || md.name)){ lastCfg.motorista = md.full_name || md.name; store.set("xpt-lastcfg", lastCfg); }
+    const r = await sb.from("perfis").insert({user_id:usuario.id, nome:lastCfg.motorista || "", veiculo:lastCfg.veiculo || "Passeio", whatsapp:lastCfg.whatsapp || ""}).select().single();
+    if (r.error) throw r.error;
+    perfil = r.data;
+  }
+  store.set("xpt-perfil", perfil);
+}
+async function salvarPerfil(){
+  if (!sb || !usuario) return;
+  try {
+    const {data, error} = await sb.from("perfis").update({nome:lastCfg.motorista || "", veiculo:lastCfg.veiculo || "Passeio", whatsapp:lastCfg.whatsapp || ""}).eq("user_id", usuario.id).select().single();
+    if (!error && data){ perfil = data; store.set("xpt-perfil", perfil); }
+  } catch(e){}
+}
+const ehGestor = () => !!(usuario && perfil && perfil.papel === "gestor" && perfil.ativo);
+
+/* ---------- Entrar / sair ---------- */
+function limparLocal(){
+  sessions = []; scans = []; rotas = []; activeId = null; synced = {l:{}, p:{}, r:{}};
+  rebuild(); store.set("xpt-sessions", sessions); store.set("xpt-scans2", scans); store.set("xpt-active", null); store.set("xpt-rotas", rotas); salvarSynced();
+  lastCfg = {motorista:"", veiculo:"Passeio", grade:"", cidades:["Porto Nacional"]}; store.set("xpt-lastcfg", lastCfg);
+  perfil = null; store.set("xpt-perfil", null); store.set("xpt-hist-ok", null);
+}
+// Parte rápida: só o que está no celular (não espera a internet).
+function entrarLocal(user){
+  usuario = user;
+  const dono = store.get("xpt-owner", null);
+  if (dono && dono !== user.id) limparLocal();   // celular de outra pessoa: começa limpo
+  store.set("xpt-owner", user.id);
+  semConta = false; try { localStorage.removeItem("xpt-semconta"); } catch(e){}
+}
+async function aoEntrar(user){
+  entrarLocal(user);
+  await aoEntrarNuvem(user);
+}
+// Parte da nuvem: perfil, histórico (só na primeira vez no celular) e envio do que falta.
+async function aoEntrarNuvem(user){
+  try { await carregarPerfil(); } catch(e){}
+  if (store.get("xpt-hist-ok", null) !== user.id){
+    try { await baixarHistorico(); store.set("xpt-hist-ok", user.id); } catch(e){}
+  }
+  sincronizar();
+}
+const msgErro = e => {
+  const m = String((e && e.message) || e || "");
+  if (/Invalid login credentials/i.test(m)) return "E-mail ou senha errados.";
+  if (/already registered|already been registered|User already/i.test(m)) return "Este e-mail já tem conta. Toque em \"Entrar\".";
+  if (/at least 6|Password should/i.test(m)) return "A senha precisa ter pelo menos 6 caracteres.";
+  if (/Email not confirmed/i.test(m)) return "Confirme o seu e-mail antes de entrar (veja a caixa de entrada).";
+  if (/valid email|invalid format|Unable to validate email/i.test(m)) return "Digite um e-mail válido.";
+  if (/rate limit|too many/i.test(m)) return "Muitas tentativas. Espere um minuto e tente de novo.";
+  if (/Failed to fetch|NetworkError|network/i.test(m)) return "Sem internet. Confira a conexão e tente de novo.";
+  return "Não deu certo: " + m;
+};
+let modoEntrar = "entrar";
+function renderEntrar(){
+  const criar = modoEntrar === "criar";
+  $("eTitulo").textContent = criar ? "Criar conta" : "Entrar com e-mail";
+  $("eBtn").textContent = criar ? "Criar conta" : "Entrar";
+  $("eTroca").textContent = criar ? "Já tenho conta: entrar" : "Primeira vez? Criar conta";
+  $("eEsqueci").hidden = criar;
+  $("eMsg").hidden = true;
+}
+function eMsg(t, ok){ const m = $("eMsg"); m.textContent = t; m.hidden = !t; m.style.color = ok ? "var(--ok)" : "var(--err)"; }
+async function checarGoogle(){
+  if (!sb) return;
+  try {
+    const r = await fetch(SB_URL + "/auth/v1/settings", {headers:{apikey:SB_KEY}});
+    const d = await r.json();
+    const on = !!(d.external && d.external.google);
+    $("btnGoogle").hidden = !on; $("eOu").hidden = !on;
+  } catch(e){}
+}
+$("btnGoogle").addEventListener("click", async () => {
+  try {
+    const {error} = await sb.auth.signInWithOAuth({provider:"google", options:{redirectTo: location.origin + location.pathname}});
+    if (error) eMsg(msgErro(error));
+  } catch(e){ eMsg(msgErro(e)); }
+});
+$("eTroca").addEventListener("click", () => { modoEntrar = modoEntrar === "criar" ? "entrar" : "criar"; renderEntrar(); });
+$("eForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const email = $("eEmail").value.trim(), senha = $("eSenha").value;
+  if (!email || !senha){ eMsg("Preencha o e-mail e a senha."); return; }
+  if (!sb){ eMsg("Não foi possível ligar com a nuvem agora. Tente de novo mais tarde."); return; }
+  $("eBtn").disabled = true; eMsg("");
+  try {
+    if (modoEntrar === "criar"){
+      const {data, error} = await sb.auth.signUp({email, password:senha, options:{emailRedirectTo: location.origin + location.pathname}});
+      if (error) throw error;
+      if (!data.session){ eMsg("Conta criada. Abra o e-mail que enviamos para confirmar e depois toque em Entrar.", true); modoEntrar = "entrar"; renderEntrar(); eMsg("Conta criada. Confirme pelo e-mail e depois entre.", true); return; }
+      await aoEntrar(data.session.user);
+    } else {
+      const {data, error} = await sb.auth.signInWithPassword({email, password:senha});
+      if (error) throw error;
+      await aoEntrar(data.user);
+    }
+    $("eSenha").value = "";
+    go(lastCfg.motorista ? "hub" : "bemvindo");
+  } catch(e){ eMsg(msgErro(e)); }
+  finally { $("eBtn").disabled = false; }
+});
+$("eEsqueci").addEventListener("click", async () => {
+  const email = $("eEmail").value.trim();
+  if (!email){ eMsg("Digite o seu e-mail acima e toque de novo em \"Esqueci a senha\"."); return; }
+  try {
+    const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname});
+    if (error) throw error;
+    eMsg("Se este e-mail tiver conta, enviamos um link para criar uma senha nova.", true);
+  } catch(e){ eMsg(msgErro(e)); }
+});
+$("eSemConta").addEventListener("click", () => {
+  semConta = true; try { localStorage.setItem("xpt-semconta", "1"); } catch(e){}
+  go(lastCfg.motorista ? "hub" : "bemvindo");
+});
+$("nsForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const s1 = $("nsSenha").value;
+  if (s1.length < 6){ $("nsMsg").textContent = "A senha precisa ter pelo menos 6 caracteres."; $("nsMsg").hidden = false; return; }
+  try {
+    const {error} = await sb.auth.updateUser({password:s1});
+    if (error) throw error;
+    $("nsSenha").value = ""; toast("Senha nova salva."); go(lastCfg.motorista ? "hub" : "bemvindo");
+  } catch(e){ $("nsMsg").textContent = msgErro(e); $("nsMsg").hidden = false; }
+});
+$("btnSair").addEventListener("click", () => {
+  const n = totalPendente(diferencas());
+  confirmar("Sair da conta?", n > 0
+      ? "Ainda há " + n + (n === 1 ? " item" : " itens") + " que não subiram para a nuvem (sem internet). Se sair agora, eles serão apagados deste celular."
+      : "Seu histórico continua salvo na nuvem. Para voltar, é só entrar de novo.",
+    async () => {
+      try { await sincronizar(); } catch(e){}
+      try { await sb.auth.signOut(); } catch(e){}
+      usuario = null; limparLocal(); store.set("xpt-owner", null);
+      go("entrar");
+    }, "Sim, sair");
+});
+
+/* =====================================================================
+   PAINEL DO GESTOR
+   ===================================================================== */
+let gPeriodo = "hoje", gDados = null, gMot = null;
+function periodo(){
+  const d = new Date(), hoje = today();
+  if (gPeriodo === "hoje") return [hoje, hoje, "Hoje"];
+  if (gPeriodo === "semana"){ const a = new Date(); a.setDate(a.getDate() - 6); return [dayKey(a), hoje, "Últimos 7 dias"]; }
+  if (gPeriodo === "mes"){ const a = new Date(d.getFullYear(), d.getMonth(), 1); return [dayKey(a), hoje, d.toLocaleDateString("pt-BR", {month:"long", year:"numeric"})]; }
+  const v = $("gData").value || hoje; return [v, v, fmtDay(v)];
+}
+document.querySelectorAll("[data-gp]").forEach(c => c.addEventListener("click", () => {
+  gPeriodo = c.dataset.gp;
+  document.querySelectorAll("[data-gp]").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+  $("gDataBox").hidden = gPeriodo !== "data";
+  if (gPeriodo === "data" && !$("gData").value) $("gData").value = today();
+  carregarPainel();
+}));
+$("gData").addEventListener("input", carregarPainel);
+async function buscarPeriodo(tab, de, ate, extra){
+  let out = [], i = 0;
+  for (;;){
+    let q = sb.from(tab).select("*").gte("dia", de).lte("dia", ate).range(i, i + 999);
+    if (extra) q = extra(q);
+    const {data, error} = await q;
+    if (error) throw error;
+    out = out.concat(data || []);
+    if (!data || data.length < 1000) break;
+    i += 1000;
+  }
+  return out;
+}
+const rotaObj = r => ({id:r.id, createdAt:Date.parse(r.criado_em), day:r.dia, cidades:r.cidades || [], veiculo:r.veiculo, grade:r.grade, viagem:r.viagem, pacotes:r.pacotes, motorista:r.motorista});
+async function carregarPainel(){
+  if (!sb || !usuario){ return; }
+  const [de, ate, nome] = periodo();
+  $("gInfo").textContent = "Carregando…";
+  try {
+    const [ps, ls, rs] = await Promise.all([
+      sb.from("perfis").select("*").order("nome").then(r => { if (r.error) throw r.error; return r.data; }),
+      buscarPeriodo("resumo_leituras", de, ate),
+      buscarPeriodo("rotas", de, ate, q => q.eq("apagada", false))
+    ]);
+    gDados = {perfis:ps, leituras:ls, rotas:rs, de, ate, nome};
+    renderPainel();
+  } catch(e){ $("gInfo").textContent = msgErro(e); }
+}
+function porMotorista(){
+  const m = new Map();
+  (gDados.perfis || []).forEach(p => m.set(p.user_id, {p, pacotes:0, leituras:[], rotas:[], valor:0, hoje:false}));
+  gDados.leituras.forEach(l => { const x = m.get(l.user_id); if (!x) return; x.leituras.push(l); x.pacotes += l.total_pacotes || 0; if (l.dia === today()) x.hoje = true; });
+  gDados.rotas.forEach(r => { const x = m.get(r.user_id); if (!x) return; const o = rotaObj(r); x.rotas.push(o); x.valor += calcRota(o).totalGeral; if (r.dia === today()) x.hoje = true; });
+  return [...m.values()];
+}
+const iniciais = n => (String(n || "?").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("") || "?").toUpperCase();
+function kpi(rotulo, valor, verde){ const d = document.createElement("div"); d.className = "kpi"; const s = document.createElement("span"); s.textContent = rotulo; const b = document.createElement("b"); b.textContent = valor; if (verde) b.className = "gr"; d.append(s, b); return d; }
+function renderPainel(){
+  if (!gDados) return;
+  const lista = porMotorista();
+  const ativos = lista.filter(x => x.leituras.length || x.rotas.length);
+  const k = $("gKpis"); k.textContent = "";
+  k.append(kpi("Motoristas ativos", String(ativos.length)), kpi("Pacotes lidos", ativos.reduce((t, x) => t + x.pacotes, 0).toLocaleString("pt-BR")),
+           kpi("Rotas calculadas", String(gDados.rotas.length)), kpi("Valor das rotas", brl(ativos.reduce((t, x) => t + x.valor, 0)), true));
+  const box = $("gLista"); box.textContent = "";
+  lista.filter(x => x.p.ativo).sort((a, b) => b.pacotes - a.pacotes || b.valor - a.valor || String(a.p.nome).localeCompare(String(b.p.nome))).forEach(x => {
+    const bt = document.createElement("button"); bt.type = "button";
+    const a = document.createElement("span"); a.className = "a";
+    const dot = document.createElement("i"); dot.className = "gdot" + (x.hoje ? "" : " off"); a.append(dot, document.createTextNode(x.p.nome || "Sem nome"));
+    const s2 = document.createElement("span"); s2.className = "b";
+    s2.textContent = [x.p.veiculo, x.leituras.length ? x.leituras.length + (x.leituras.length === 1 ? " leitura" : " leituras") : "sem leitura", x.rotas.length ? x.rotas.length + (x.rotas.length === 1 ? " rota" : " rotas") : ""].filter(Boolean).join(" · ");
+    const v = document.createElement("span"); v.className = "v"; v.textContent = x.pacotes + " · " + brl(x.valor);
+    bt.append(a, s2, v);
+    bt.addEventListener("click", () => { gMot = x.p.user_id; go("gmot"); });
+    box.appendChild(bt);
+  });
+  if (!box.children.length){ const p = document.createElement("p"); p.className = "hint"; p.textContent = "Nenhum motorista cadastrado ainda."; box.appendChild(p); }
+  $("gInfo").textContent = gDados.nome + " · valores das rotas pela tabela; pacotes contados nas leituras.";
+}
+function renderGMot(){
+  if (!gDados){ go("gestor"); return; }
+  const x = porMotorista().find(y => y.p.user_id === gMot); if (!x){ go("gestor"); return; }
+  $("gmNome").textContent = x.p.nome || "Sem nome";
+  $("gmSub").textContent = x.p.veiculo + (x.p.whatsapp ? " · " + x.p.whatsapp : "") + " · " + gDados.nome;
+  const k = $("gmKpis"); k.textContent = "";
+  k.append(kpi("Pacotes lidos", x.pacotes.toLocaleString("pt-BR")), kpi("Valor das rotas", brl(x.valor), true));
+  const box = $("gmLista"); box.textContent = "";
+  const itens = [];
+  x.leituras.forEach(l => itens.push({t:Date.parse(l.criado_em), a:fmtDay(l.dia) + " · Grade " + l.grade, b:"Leitura · " + (l.cidades || []).join(", ") + " · " + l.veiculo, v:plural(l.total_pacotes || 0)}));
+  x.rotas.forEach(r => itens.push({t:r.createdAt, a:fmtDay(r.day) + " · Rota " + (r.cidades.length > 1 ? r.cidades.join(" → ") : r.cidades[0]), b:[r.grade ? "Grade " + r.grade : "", r.viagem ? "ID " + r.viagem : "", r.veiculo].filter(Boolean).join(" · "), v:brl(calcRota(r).totalGeral)}));
+  itens.sort((p, q) => q.t - p.t).forEach(i => {
+    const d = document.createElement("div"); d.className = "grow";
+    const a = document.createElement("span"); a.className = "a"; a.textContent = i.a;
+    const b = document.createElement("span"); b.className = "b"; b.textContent = i.b;
+    const v = document.createElement("span"); v.className = "v"; v.textContent = i.v;
+    d.append(a, b, v); box.appendChild(d);
+  });
+  if (!itens.length){ const p = document.createElement("p"); p.className = "hint"; p.textContent = "Nada neste período."; box.appendChild(p); }
+}
+function planilhaMotorista(x){
+  const L = [["Bipou · " + (x.p.nome || "")], ["Período", gDados.nome], ["Pacotes lidos", x.pacotes], ["Valor das rotas", brl(x.valor)], [], ["LEITURAS"], ["Data", "Grade", "Cidades", "Veículo", "Pacotes"]];
+  x.leituras.slice().sort((a, b) => a.dia < b.dia ? -1 : 1).forEach(l => L.push([fmtDay(l.dia), l.grade, (l.cidades || []).join(", "), l.veiculo, l.total_pacotes || 0]));
+  L.push([], ["ROTAS"], ["Data", "Cidades", "Veículo", "Grade", "ID da viagem", "Pacotes", "Valor"]);
+  x.rotas.slice().sort((a, b) => a.day < b.day ? -1 : 1).forEach(r => L.push([fmtDay(r.day), r.cidades.join(" → "), r.veiculo, r.grade || "", r.viagem || "", r.pacotes == null ? "" : r.pacotes, brl(calcRota(r).totalGeral)]));
+  return L;
+}
+$("gmExcel").addEventListener("click", () => {
+  const x = porMotorista().find(y => y.p.user_id === gMot); if (!x) return;
+  if (!window.XLSX){ toast("O Excel ainda está carregando. Tente de novo."); return; }
+  const ws = XLSX.utils.aoa_to_sheet(planilhaMotorista(x)); ws["!cols"] = [{wch:14}, {wch:28}, {wch:24}, {wch:12}, {wch:14}, {wch:10}, {wch:14}];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Relatório");
+  const nome = "Bipou_" + (clean((x.p.nome || "motorista").split(" ")[0]) || "motorista") + "_" + gDados.de + "_a_" + gDados.ate + ".xlsx";
+  deliver(nome, new Blob([XLSX.write(wb, {bookType:"xlsx", type:"array"})], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}), "download");
+});
+$("gmWa").addEventListener("click", () => {
+  const x = porMotorista().find(y => y.p.user_id === gMot); if (!x) return;
+  const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const csv = planilhaMotorista(x).map(r => r.map(q).join(",")).join("\n") + "\n";
+  const nome = "Bipou_" + (clean((x.p.nome || "motorista").split(" ")[0]) || "motorista") + "_" + gDados.de + "_a_" + gDados.ate + ".csv";
+  deliver(nome, new Blob(["﻿" + csv], {type:"text/csv"}), "share", "Bipou · " + (x.p.nome || "") + " · " + gDados.nome);
+});
+async function renderEquipe(){
+  const box = $("geLista"); box.textContent = "Carregando…";
+  try {
+    const {data, error} = await sb.from("perfis").select("*").order("nome");
+    if (error) throw error;
+    box.textContent = "";
+    data.forEach(p => {
+      const d = document.createElement("div"); d.className = "grow";
+      const a = document.createElement("span"); a.className = "a"; a.textContent = (p.nome || "Sem nome") + (p.papel === "gestor" ? " · gestor" : "");
+      const b = document.createElement("span"); b.className = "b"; b.textContent = (p.ativo ? "Ativo" : "Desativado") + " · " + p.veiculo + " · desde " + fmtDay(String(p.criado_em).slice(0, 10));
+      if (!p.ativo) b.style.color = "var(--err)";
+      const v = document.createElement("span"); v.className = "v";
+      if (p.user_id !== usuario.id){
+        const bt = document.createElement("button"); bt.type = "button"; bt.className = "btn " + (p.ativo ? "ghost" : "primary"); bt.style.cssText = "min-height:40px;font-size:.85rem;padding:0 12px";
+        bt.textContent = p.ativo ? "Desativar" : "Reativar";
+        bt.addEventListener("click", () => confirmar(p.ativo ? "Desativar " + (p.nome || "motorista") + "?" : "Reativar " + (p.nome || "motorista") + "?",
+          p.ativo ? "Ele não vai conseguir mandar leituras e rotas novas para a nuvem. O histórico continua guardado." : "Ele volta a poder usar o Bipou normalmente.",
+          async () => {
+            const r = await sb.from("perfis").update({ativo:!p.ativo}).eq("user_id", p.user_id);
+            if (r.error) toast(msgErro(r.error)); else { toast(p.ativo ? "Motorista desativado." : "Motorista reativado."); renderEquipe(); }
+          }, p.ativo ? "Sim, desativar" : "Sim, reativar"));
+        v.appendChild(bt);
+      } else v.textContent = "Você";
+      d.append(a, b, v); box.appendChild(d);
+    });
+  } catch(e){ box.textContent = msgErro(e); }
+}
+$("goGestor").addEventListener("click", () => go("gestor"));
+
+/* ---------- Começo: confere se já entrou ---------- */
+async function iniciarConta(){
+  checarGoogle();
+  sb.auth.onAuthStateChange((ev, session) => {
+    if (ev === "PASSWORD_RECOVERY"){ usuario = session && session.user; setTimeout(() => go("senha"), 0); }
+    if (ev === "SIGNED_OUT"){ usuario = null; }
+  });
+  try {
+    const {data} = await sb.auth.getSession();
+    if (data && data.session){
+      entrarLocal(data.session.user);
+      go("hub");
+      aoEntrarNuvem(data.session.user).then(() => { if (current === "hub") renderHub(); if (current === "bemvindo" && !lastCfg.motorista) go("bemvindo"); else if (current === "bemvindo" && lastCfg.motorista) go("hub"); });
+      return;
+    }
+  } catch(e){}
+  go("hub");
+}
+
 /* ---------- Abertura ---------- */
 initWorker(); initDetector();
-go("hub");
+if (sb) iniciarConta(); else go("hub");
 // Abertura: some sozinha em ~1,9 s, ou com um toque.
 (function(){
   const sp = $("splash"); if (!sp) return;
