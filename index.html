@@ -317,6 +317,42 @@ input[type=email]:focus,input[type=password]:focus,input[type=tel]:focus{outline
 .sync-banner{border-radius:10px;padding:10px 12px;font-size:.9rem;font-weight:800;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .sync-banner.off{background:var(--warn-bg);color:#7a4900}
 .sync-banner.info{background:var(--blue-soft);color:var(--blue)}
+/* Perfil */
+.pf-hero{background:var(--yellow);border-radius:18px;padding:18px 16px 44px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.av{position:relative;width:96px;height:96px;border-radius:50%;background:var(--blue);color:var(--yellow);font:900 2.1rem var(--f-body);display:flex;align-items:center;justify-content:center;border:4px solid #fff;flex:none;padding:0;cursor:pointer}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.av .cam-b{position:absolute;right:-4px;bottom:-4px;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--blue);border:2px solid var(--blue);display:flex;align-items:center;justify-content:center}
+.av.sm{width:76px;height:76px;font-size:1.6rem}.av.sm .cam-b{width:30px;height:30px}
+.pf-nome{font-size:1.45rem;font-weight:900;color:var(--blue);margin:4px 0 0;overflow-wrap:anywhere}
+.pf-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.pf-badges span{background:var(--blue);color:#fff;font-size:.82rem;font-weight:800;padding:4px 12px;border-radius:999px}
+.pf-badges span.l{background:rgba(255,255,255,.75);color:var(--blue)}
+.pf-edit{margin-top:6px;border:1.5px solid var(--blue);background:rgba(255,255,255,.6);color:var(--blue);font:800 .9rem var(--f-body);border-radius:999px;padding:7px 18px;cursor:pointer}
+.pf-stats{margin:-48px 10px 0;background:var(--surface);border-radius:16px;box-shadow:0 4px 14px rgba(31,34,48,.1);display:grid;grid-template-columns:repeat(3,1fr)}
+.pf-stats div{padding:12px 4px;text-align:center;display:flex;flex-direction:column;min-width:0}.pf-stats div+div{border-left:1px solid var(--line)}
+.pf-stats b{font:600 1.3rem var(--f-num);color:var(--blue);white-space:nowrap}.pf-stats span{font-size:.76rem;font-weight:700;color:var(--muted)}
+.pf-sec{font-size:.75rem;font-weight:900;color:var(--muted);letter-spacing:.07em;margin:6px 4px -8px}
+.pf-ach{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pf-ach div{background:var(--surface);border-radius:12px;padding:10px 6px;text-align:center;font-size:.78rem;font-weight:800;color:var(--ink);box-shadow:0 1px 2px rgba(31,34,48,.06);display:flex;flex-direction:column;align-items:center;gap:4px}
+.pf-ach div.off{opacity:.45}.pf-ach i{font-style:normal;font-size:1.5rem;line-height:1}.pf-ach small{font-weight:700;color:var(--muted);font-size:.7rem}
+.plist{background:var(--surface);border-radius:14px;box-shadow:0 1px 2px rgba(31,34,48,.06);overflow:hidden}
+.pit{display:flex;align-items:center;gap:12px;padding:13px 14px;border:0;border-top:1px solid var(--line);background:none;width:100%;text-align:left;font-family:var(--f-body);color:var(--ink);cursor:pointer}
+.plist .pit:first-child{border-top:0}
+div.pit{cursor:default}
+.pit .pic{width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.pit .ptx{flex:1;min-width:0;display:flex;flex-direction:column}.pit .ptx b{font-size:1rem;font-weight:800}.pit .ptx span{font-size:.84rem;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
+.pit .chev{color:#B5B8C4;font-weight:900;font-size:1.3rem}
+.pit .sw{font-size:.82rem;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--line);color:var(--muted)}.pit .sw.on{background:var(--ok-bg);color:#006b34}
+.pit.red .ptx b{color:var(--err)}
+.tb-vig{background:var(--ok-bg);color:#006b34;border-radius:10px;padding:10px 12px;font-weight:800;font-size:.95rem}
+.tb-row{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-top:1px solid var(--line);font-weight:800}
+.tb-row:first-child{border-top:0}.tb-row b{font:600 1.05rem var(--f-num);color:var(--blue)}
+.tb-row.h{font-size:.75rem;letter-spacing:.06em;color:var(--muted);padding:9px 14px}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg3 button,.seg4 button{min-height:46px;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;font:800 .86rem var(--f-body);color:var(--muted);cursor:pointer;padding:0 4px}
+.seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg3 button[aria-pressed="true"],.seg4 button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff}
+.row2s{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.mbox p{white-space:pre-line}
 /* Painel do gestor */
 .mod.g{background:var(--surface);color:var(--blue);border:2px solid var(--blue)}.mod.g .ico{background:var(--blue);color:var(--yellow)}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -354,7 +390,7 @@ input[type=email]:focus,input[type=password]:focus,input[type=tel]:focus{outline
 <main>
   <!-- TELA INICIAL: escolher o módulo -->
   <section class="view" id="v-hub" hidden style="min-height:calc(100svh - 150px)">
-    <p class="hub-hello"><span id="hubHello">Bom dia.</span><button type="button" class="pen" id="btnEditNome" aria-label="Trocar nome"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></p>
+    <p class="hub-hello"><span id="hubHello">Bom dia.</span><button type="button" class="pen" id="btnEditNome" aria-label="Meu perfil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></p>
     <p class="hub-tag">O aplicativo auxiliar do motorista</p>
     <button type="button" class="mod y" id="goContagem"><span class="ico"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span><span class="t"><b>Contagem de pacotes</b><span class="s">Ler os códigos de cada pacote</span></span></button>
     <button type="button" class="mod b" id="goRota"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><span class="t"><b>Cálculo de rota</b><span class="s">Quanto você vai receber</span></span></button>
@@ -394,25 +430,80 @@ input[type=email]:focus,input[type=password]:focus,input[type=tel]:focus{outline
     </div>
   </section>
 
-  <!-- BOAS-VINDAS (primeiro acesso) -->
+  <!-- BOAS-VINDAS (primeiro acesso) e EDITAR PERFIL -->
   <section class="view" id="v-bemvindo" hidden>
     <div class="card">
-      <h2 style="font-size:1.5rem" id="wTitle">Bem-vindo, motorista!</h2>
-      <p style="margin:-6px 0 0;font-size:1rem;font-weight:600;color:var(--blue)"><b style="font-weight:800">Bipou</b>, o aplicativo auxiliar do motorista.</p>
-      <p class="hint" style="font-size:.95rem">Digite seu nome e escolha seu veículo.</p>
+      <div id="wTopo"><h2 style="font-size:1.5rem" id="wTitle">Bem-vindo, motorista!</h2>
+      <p style="margin:6px 0 0;font-size:1rem;font-weight:600;color:var(--blue)"><b style="font-weight:800">Bipou</b>, o aplicativo auxiliar do motorista.</p></div>
+      <button type="button" class="av sm" id="wFoto" aria-label="Trocar foto" style="align-self:center" hidden><span class="avin"></span><span class="cam-b" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></button>
       <label class="field"><span>Seu nome</span><input type="text" id="wNome" autocomplete="name" placeholder="Ex.: João Silva"></label>
-      <label class="field"><span>Seu veículo</span>
-        <select id="wVeiculo"><option>Passeio</option><option>Fiorino</option><option>Van</option><option>VUC</option><option>HR</option></select>
-      </label>
-      <label class="field"><span>Seu WhatsApp (opcional)</span><input type="tel" id="wZap" inputmode="tel" autocomplete="tel" placeholder="(63) 9 9999-0000"></label>
-      <div class="field" id="wErr" hidden><span class="err-text">Digite o seu nome para continuar.</span></div>
+      <div class="field"><span>Como você trabalha</span>
+        <div class="seg3" role="group" aria-label="Como você trabalha" id="wTrab"><button type="button" data-t="Transportadora" aria-pressed="false">Transportadora</button><button type="button" data-t="Meli Extra" aria-pressed="false">Meli Extra</button><button type="button" data-t="Envios Flex" aria-pressed="false">Envios Flex</button></div>
+      </div>
+      <label class="field" id="wTranspF" hidden><span>Nome da transportadora</span><input type="text" id="wTransp" placeholder="Ex.: DHL"></label>
+      <div class="field"><span>Começou a fazer entregas em</span>
+        <div class="row2s"><select id="wMes" aria-label="Mês"></select><select id="wAno" aria-label="Ano"></select></div>
+      </div>
+      <label class="field"><span>WhatsApp (opcional)</span><input type="tel" id="wZap" inputmode="tel" autocomplete="tel" placeholder="(63) 9 9999-0000"></label>
+      <div class="field" id="wErr" hidden><span class="err-text" id="wErrTxt">Digite o seu nome para continuar.</span></div>
       <button class="btn primary" id="wSalvar">Começar</button>
     </div>
-    <div class="card" id="wConta" hidden style="gap:8px">
-      <span class="hint" style="margin:0">Conta</span>
-      <b id="wEmail" style="overflow-wrap:anywhere"></b>
-      <button type="button" class="btn ghost" id="btnSair">Sair da conta</button>
+  </section>
+
+  <!-- PERFIL -->
+  <section class="view" id="v-perfil" hidden>
+    <div class="pf-hero">
+      <button type="button" class="av" id="pFoto" aria-label="Trocar foto"><span class="avin"></span><span class="cam-b" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></button>
+      <p class="pf-nome" id="pNome"></p>
+      <div class="pf-badges" id="pBadges"></div>
+      <button type="button" class="pf-edit" id="pEditar">Editar perfil</button>
     </div>
+    <div class="pf-stats"><div><b id="pRotas">0</b><span>rotas feitas</span></div><div><b id="pPac">0</b><span>pacotes</span></div><div><b id="pTempo">–</b><span>de entregas</span></div></div>
+    <p class="pf-sec">CONQUISTAS</p>
+    <div class="pf-ach" id="pAch"></div>
+    <div class="plist">
+      <div class="pit"><span class="pic" style="background:var(--blue-soft)">📍</span><span class="ptx"><b>Porto Nacional – TO</b><span>Base de saída</span></span></div>
+      <button type="button" class="pit" id="pTabela"><span class="pic" style="background:#FFF6B3">💰</span><span class="ptx"><b>Tabela de valores</b><span>Quanto paga cada rota e pacote</span></span><span class="chev">›</span></button>
+    </div>
+    <p class="pf-sec">CONTA</p>
+    <div class="plist">
+      <button type="button" class="pit" id="pConta"><span class="pic" style="background:var(--ok-bg)">👤</span><span class="ptx"><b>Dados da minha conta</b><span id="pContaSub">Ver e trocar e-mail e senha</span></span><span class="chev">›</span></button>
+      <button type="button" class="pit" id="pSom"><span class="pic" style="background:#FFF1E0">🔊</span><span class="ptx"><b>Som ao ler um pacote</b><span>A vibração continua sempre ligada</span></span><span class="sw" id="pSomSw">Desligado</span></button>
+    </div>
+    <p class="pf-sec">AJUDA</p>
+    <div class="plist">
+      <button type="button" class="pit" data-ajuda="contar"><span class="pic" style="background:var(--blue-soft)">📦</span><span class="ptx"><b>Como contar pacotes</b><span>Passo a passo da leitura</span></span><span class="chev">›</span></button>
+      <button type="button" class="pit" data-ajuda="valor"><span class="pic" style="background:#FFF6B3">🧮</span><span class="ptx"><b>Como o valor é calculado</b><span>Distância, veículo e pacotes</span></span><span class="chev">›</span></button>
+      <button type="button" class="pit" data-ajuda="dados"><span class="pic" style="background:var(--ok-bg)">🛡️</span><span class="ptx"><b>Privacidade e seus dados</b><span>Onde ficam e como apagar</span></span><span class="chev">›</span></button>
+      <button type="button" class="pit red" id="btnSair"><span class="pic" style="background:var(--err-bg)">🚪</span><span class="ptx"><b>Sair da conta</b></span></button>
+    </div>
+    <p class="hub-credit" style="padding-top:8px">Aplicativo desenvolvido por Rafael Rabelo</p>
+  </section>
+
+  <!-- TABELA DE VALORES -->
+  <section class="view" id="v-tabela" hidden>
+    <div class="tb-vig">✓ Tabela vigente: <span id="tbMes"></span></div>
+    <div class="seg4" role="group" aria-label="Veículo" id="tbVeic"><button type="button" data-k="Passeio">Passeio</button><button type="button" data-k="Utilitário">Utilitário</button><button type="button" data-k="Van">Van/HR</button><button type="button" data-k="VUC">VUC</button></div>
+    <div class="plist" id="tbRota"></div>
+    <div class="plist" id="tbPac"></div>
+    <p class="hint">A distância é ida e volta até a cidade mais longe da rota, em linha reta saindo de Porto Nacional.</p>
+  </section>
+
+  <!-- DADOS DA CONTA -->
+  <section class="view" id="v-conta" hidden>
+    <div class="card" style="gap:8px">
+      <span class="hint" style="margin:0" id="cTipo">E-mail da conta</span>
+      <b id="wEmail" style="overflow-wrap:anywhere;font-size:1.1rem"></b>
+      <p class="hint" id="cDica" style="margin:0">Confira se o seu e-mail está certo. É com ele que você entra no Bipou.</p>
+    </div>
+    <form class="card" id="cEmailForm">
+      <h2 style="font-size:1.05rem">Trocar e-mail</h2>
+      <label class="field"><span>E-mail novo</span><input type="email" id="cEmail" autocomplete="email" placeholder="seuemail@exemplo.com"></label>
+      <p class="err-text" id="cEmailMsg" hidden></p>
+      <button class="btn ghost" type="submit">Salvar e-mail novo</button>
+    </form>
+    <button type="button" class="btn ghost" id="cSenha">Trocar senha</button>
+    <button type="button" class="btn blue" id="cEntrar" hidden>Entrar ou criar conta</button>
   </section>
 
   <!-- NOVA LEITURA -->
@@ -421,7 +512,7 @@ input[type=email]:focus,input[type=password]:focus,input[type=tel]:focus{outline
       <h2>Nova leitura</h2>
       <label class="field"><span>Motorista</span><input type="text" id="fMotorista" autocomplete="name"></label>
       <label class="field"><span>Veículo</span>
-        <select id="fVeiculo"><option>Passeio</option><option>Fiorino</option><option>Van</option><option>VUC</option><option>HR</option></select>
+        <select id="fVeiculo"><option>Passeio</option><option>Utilitário</option><option>Van</option><option>VUC</option><option>HR</option></select>
       </label>
       <label class="field"><span>Número da grade</span><input type="text" id="fGrade" placeholder="Ex.: B5" autocapitalize="characters"></label>
       <div class="field">
@@ -501,7 +592,7 @@ input[type=email]:focus,input[type=password]:focus,input[type=tel]:focus{outline
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 20</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 21</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
@@ -532,7 +623,7 @@ input[type=email]:focus,input[type=password]:focus,input[type=tel]:focus{outline
         <div class="card" id="dEdit" hidden style="padding:14px;border:2px solid var(--blue);box-shadow:none">
           <b style="color:var(--blue)">Editar dados da leitura</b>
           <label class="field"><span>Motorista</span><input type="text" id="eMot"></label>
-          <label class="field"><span>Veículo</span><select id="eVeic"><option>Passeio</option><option>Fiorino</option><option>Van</option><option>VUC</option><option>HR</option></select></label>
+          <label class="field"><span>Veículo</span><select id="eVeic"><option>Passeio</option><option>Utilitário</option><option>Van</option><option>VUC</option><option>HR</option></select></label>
           <label class="field"><span>Número da grade</span><input type="text" id="eGrade" autocapitalize="characters"></label>
           <div class="field"><span>Cidade(s) de entrega</span><div class="ecities" id="eCities"></div><button type="button" class="link-btn" id="eAddCity">+ Adicionar cidade</button></div>
           <p class="hint">Os códigos lidos não podem ser alterados. Para tirar um código errado, use a lixeira na lista.</p>
@@ -556,7 +647,7 @@ input[type=email]:focus,input[type=password]:focus,input[type=tel]:focus{outline
       <button type="button" class="link-btn" id="rAdd" hidden style="font-size:1rem">+ Adicionar mais uma cidade</button>
     </div>
     <div class="card">
-      <label class="field"><span>Veículo</span><select id="rVeic"><option>Passeio</option><option>Fiorino</option><option>Van</option><option>VUC</option><option>HR</option></select></label>
+      <label class="field"><span>Veículo</span><select id="rVeic"><option>Passeio</option><option>Utilitário</option><option>Van</option><option>VUC</option><option>HR</option></select></label>
       <div class="row2b">
         <label class="field"><span>Grade</span><input type="text" id="rGrade" placeholder="Ex.: B5" autocapitalize="characters"></label>
         <label class="field"><span>Data</span><input type="date" id="rData"></label>
@@ -660,6 +751,12 @@ input[type=email]:focus,input[type=password]:focus,input[type=tel]:focus{outline
   </section>
 </main>
 
+<nav class="bottom" id="navH" aria-label="Navegação principal" hidden style="grid-template-columns:repeat(4,1fr)">
+  <button class="navbtn" data-v="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Início</button>
+  <button class="navbtn" data-v="inicio"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9"/></svg>Contagem</button>
+  <button class="navbtn" data-v="rota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Rota</button>
+  <button class="navbtn" data-v="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4-6.5 8-6.5s7 2.3 8 6.5"/></svg>Perfil</button>
+</nav>
 <nav class="bottom" id="navC" aria-label="Navegação da contagem" hidden>
   <button class="navbtn" data-v="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Início</button>
   <button class="navbtn" data-v="escanear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M7 9v6M10 9v6M13 9v6M16 9v6"/></svg>Escanear</button>
@@ -677,6 +774,7 @@ input[type=email]:focus,input[type=password]:focus,input[type=tel]:focus{outline
 </nav>
 
 <div class="toast" id="toast" hidden></div>
+<input type="file" id="fotoIn" accept="image/*" hidden>
 <div class="wa-sheet" id="waSheet" aria-hidden="true" role="dialog" aria-label="Enviar a relação no WhatsApp">
   <span class="grip"></span>
   <b>Enviar a relação no WhatsApp?</b>
@@ -710,7 +808,11 @@ const store = {
 let sessions = store.get("xpt-sessions", []); if (!Array.isArray(sessions)) sessions = [];
 let scans = store.get("xpt-scans2", []); if (!Array.isArray(scans)) scans = [];
 let activeId = store.get("xpt-active", null);
+/* "Fiorino" passou a se chamar "Utilitário" (mesma tabela). Dados antigos são convertidos. */
+const normV = v => v === "Fiorino" ? "Utilitário" : (v || "");
+sessions.forEach(x => { x.veiculo = normV(x.veiculo); });
 let lastCfg = store.get("xpt-lastcfg", {motorista:"", veiculo:"Passeio", grade:"", qtd:"", cidades:["Porto Nacional"]});
+lastCfg.veiculo = normV(lastCfg.veiculo) || "Passeio";
 let codeMap = new Map(scans.map(s => [s.code, s]));
 const persist = () => {
   const ok = store.set("xpt-sessions", sessions) && store.set("xpt-scans2", scans) && store.set("xpt-active", activeId);
@@ -737,10 +839,11 @@ function toast(msg){ const t = $("toast"); t.textContent = msg; t.hidden = false
 /* ---------- Navegação ---------- */
 let current = "hub", detailId = null, rresFrom = "rota";
 let confirmYes = null;
-function confirmar(titulo, msg, onYes, sim){ $("mTitle").textContent = titulo; $("mMsg").textContent = msg; $("mYes").textContent = sim || "Sim, alterar"; $("mYes").className = "btn " + (sim && /apagar/i.test(sim) ? "danger" : "primary"); confirmYes = onYes; $("modal").hidden = false; $("mNo").focus(); }
+function confirmar(titulo, msg, onYes, sim){ $("mNo").hidden = false; $("mTitle").textContent = titulo; $("mMsg").textContent = msg; $("mYes").textContent = sim || "Sim, alterar"; $("mYes").className = "btn " + (sim && /apagar/i.test(sim) ? "danger" : "primary"); confirmYes = onYes; $("modal").hidden = false; $("mNo").focus(); }
+function aviso(titulo, msg){ confirmar(titulo, msg, null, "Entendi"); $("mNo").hidden = true; }
 $("mYes").addEventListener("click", () => { $("modal").hidden = true; const f = confirmYes; confirmYes = null; if (f) f(); });
 $("mNo").addEventListener("click", () => { $("modal").hidden = true; confirmYes = null; });
-const parentOf = {gestor:"hub", gmot:"gestor", gequipe:"hub", senha:"hub", bemvindo:"hub", inicio:"hub", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"codigos", rota:"hub", rext:"rres", rotas:"hub"};
+const parentOf = {perfil:"hub", tabela:"perfil", conta:"perfil", gestor:"hub", gmot:"gestor", gequipe:"hub", senha:"conta", bemvindo:"perfil", inicio:"hub", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"codigos", rota:"hub", rext:"rres", rotas:"hub"};
 function voltar(){
   if (!$("modal").hidden){ $("modal").hidden = true; confirmYes = null; return; }
   const alvo = current === "rres" ? rresFrom : (parentOf[current] || "hub");
@@ -753,11 +856,11 @@ window.addEventListener("popstate", () => {
   histPushed = false;
   if (current !== "hub"){ voltar(); if (current !== "hub"){ try { history.pushState({bipou:"app"}, ""); histPushed = true; } catch(e){} } }
 });
-const views = ["entrar","senha","gestor","gmot","gequipe","hub","bemvindo","inicio","nova","escanear","codigos","detalhe","rota","rres","rext","rotas"];
-const navOf = {gestor:"gestor", gmot:"gestor", gequipe:"gequipe", escanear:"escanear", codigos:"codigos", detalhe:"codigos", rota:"rota", rres:"rota", rext:"rota", rotas:"rotas"};
-const modOf = {gestor:"G", gmot:"G", gequipe:"G", inicio:"C", nova:"C", escanear:"C", codigos:"C", detalhe:"C", rota:"R", rres:"R", rext:"R", rotas:"R"};
+const views = ["entrar","senha","gestor","gmot","gequipe","hub","perfil","tabela","conta","bemvindo","inicio","nova","escanear","codigos","detalhe","rota","rres","rext","rotas"];
+const navOf = {hub:"hub", perfil:"perfil", tabela:"perfil", conta:"perfil", gestor:"gestor", gmot:"gestor", gequipe:"gequipe", escanear:"escanear", codigos:"codigos", detalhe:"codigos", rota:"rota", rres:"rota", rext:"rota", rotas:"rotas"};
+const modOf = {hub:"H", perfil:"H", tabela:"H", conta:"H", gestor:"G", gmot:"G", gequipe:"G", inicio:"C", nova:"C", escanear:"C", codigos:"C", detalhe:"C", rota:"R", rres:"R", rext:"R", rotas:"R"};
 const ICON_BOX = '<svg width="20" height="20" viewBox="0 0 30 30"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9" fill="none" stroke="#FFE600" stroke-width="2.6" stroke-linejoin="round"/></svg>';
-const titleOf = {entrar:"Bipou", senha:"Senha nova", gestor:"Painel do gestor", gmot:"Painel do gestor", gequipe:"Equipe", rota:"Cálculo de rota", rres:"Cálculo de rota", rext:"Extrato", rotas:"Minhas rotas"};
+const titleOf = {perfil:"Meu perfil", tabela:"Tabela de valores", conta:"Dados da minha conta", entrar:"Bipou", senha:"Senha nova", gestor:"Painel do gestor", gmot:"Painel do gestor", gequipe:"Equipe", rota:"Cálculo de rota", rres:"Cálculo de rota", rext:"Extrato", rotas:"Minhas rotas"};
 function go(v){
   fecharFaixa();
   if (v === "escanear" && !active()){
@@ -769,17 +872,20 @@ function go(v){
   if (!lastCfg.motorista && v !== "bemvindo" && v !== "entrar" && v !== "senha") v = "bemvindo";
   if (v === "rres" && current !== "rext" && current !== "rres") rresFrom = (current === "rotas") ? "rotas" : "rota";
   current = v;
-  if (v === "bemvindo"){ $("wNome").value = lastCfg.motorista || ""; $("wVeiculo").value = lastCfg.veiculo || "Passeio"; $("wErr").hidden = true; $("wTitle").textContent = lastCfg.motorista ? "Seus dados" : "Bem-vindo, motorista!"; $("wSalvar").textContent = lastCfg.motorista ? "Salvar" : "Começar"; $("wZap").value = lastCfg.whatsapp || ""; $("wConta").hidden = !usuario; $("wEmail").textContent = usuario ? (usuario.email || "") : ""; }
+  if (v === "bemvindo") fillBemvindo();
   if (v === "entrar") renderEntrar();
   if (v !== "hub" && !histPushed){ try { history.pushState({bipou:"app"}, ""); histPushed = true; } catch(e){} }
   views.forEach(x => $("v-" + x).hidden = x !== v);
   $("hBack").hidden = v === "hub" || v === "entrar" || (v === "bemvindo" && !lastCfg.motorista);
-  $("navC").hidden = modOf[v] !== "C"; $("navR").hidden = modOf[v] !== "R"; $("navG").hidden = modOf[v] !== "G";
+  $("navH").hidden = modOf[v] !== "H"; $("navC").hidden = modOf[v] !== "C"; $("navR").hidden = modOf[v] !== "R"; $("navG").hidden = modOf[v] !== "G";
   document.querySelectorAll(".navbtn").forEach(b => b.dataset.v === navOf[v] ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   const isR = modOf[v] === "R";
   $("hIcon").innerHTML = isR ? "$" : ICON_BOX;
-  $("hTitle").textContent = titleOf[v] || "Bipou";
+  $("hTitle").textContent = v === "bemvindo" && lastCfg.motorista ? "Editar perfil" : (titleOf[v] || "Bipou");
   if (v === "hub") renderHub();
+  if (v === "perfil") renderPerfil();
+  if (v === "tabela") renderTabela();
+  if (v === "conta") renderConta();
   if (v === "rota") fillRota();
   if (v === "rres") renderRres();
   if (v === "rext") renderRext();
@@ -876,7 +982,7 @@ $("btnSom").addEventListener("click", () => {
 /* Editar dados de uma leitura (não mexe nos códigos) */
 $("dEditBtn").addEventListener("click", () => {
   const s = sessById(detailId); if (!s) return;
-  $("eMot").value = s.motorista || ""; $("eVeic").value = s.veiculo || "Passeio"; $("eGrade").value = s.grade || ""; renderECities(s.cidades || []);
+  $("eMot").value = s.motorista || ""; $("eVeic").value = normV(s.veiculo) || "Passeio"; $("eGrade").value = s.grade || ""; renderECities(s.cidades || []);
   $("eErr").hidden = true; $("dEdit").hidden = false; $("dEditBtn").hidden = true; $("eVeic").focus();
 });
 function renderECities(list){
@@ -903,7 +1009,7 @@ $("eSave").addEventListener("click", () => {
 });
 $("goContagem").addEventListener("click", () => go("inicio"));
 $("goRota").addEventListener("click", () => go("rota"));
-$("btnEditNome").addEventListener("click", () => go("bemvindo"));
+$("btnEditNome").addEventListener("click", () => go("perfil"));
 $("btnContinuar").addEventListener("click", () => go("escanear"));
 $("btnNova").addEventListener("click", () => go("nova"));
 $("btnHist").addEventListener("click", () => go("codigos"));
@@ -911,13 +1017,158 @@ $("btnHist").addEventListener("click", () => go("codigos"));
 /* ---------- Boas-vindas: nome de quem usa este celular ---------- */
 $("wSalvar").addEventListener("click", () => {
   const nome = $("wNome").value.trim().replace(/\s+/g, " ");
-  if (!nome){ $("wErr").hidden = false; $("wNome").focus(); return; }
-  lastCfg = Object.assign({}, lastCfg, {motorista: nome, veiculo: $("wVeiculo").value, whatsapp: $("wZap").value.trim()});
+  const erro = t => { $("wErrTxt").textContent = t; $("wErr").hidden = false; };
+  if (!nome){ erro("Digite o seu nome para continuar."); $("wNome").focus(); return; }
+  const transp = $("wTransp").value.trim().replace(/\s+/g, " ");
+  if (wTrab === "Transportadora" && !transp){ erro("Escreva o nome da transportadora."); $("wTransp").focus(); return; }
+  const mes = $("wMes").value, ano = $("wAno").value;
+  const primeira = !lastCfg.motorista;
+  lastCfg = Object.assign({}, lastCfg, {motorista: nome, whatsapp: $("wZap").value.trim(), trabalho: wTrab, transportadora: wTrab === "Transportadora" ? transp : "", inicio: ano ? ano + "-" + (mes || "01") : ""});
   store.set("xpt-lastcfg", lastCfg);
   salvarPerfil();
-  go("hub");
+  if (primeira) go("hub"); else { toast("Perfil salvo."); go("perfil"); }
 });
 $("wNome").addEventListener("keydown", e => { if (e.key === "Enter") $("wSalvar").click(); });
+
+/* ---------- Perfil ---------- */
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const fotoAtual = () => { try { return localStorage.getItem("xpt-foto") || ""; } catch(e){ return ""; } };
+const iniciaisPf = n => { const p = String(n || "").trim().split(/\s+/).filter(Boolean); return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length-1][0] : "")).toUpperCase(); };
+function pintarAvatar(el){
+  const box = el.querySelector(".avin"); box.textContent = "";
+  const f = fotoAtual();
+  if (f){ const im = document.createElement("img"); im.src = f; im.alt = ""; box.appendChild(im); }
+  else box.textContent = iniciaisPf(lastCfg.motorista);
+}
+/* Veículo que a pessoa mais usa nas leituras e rotas (não precisa cadastrar carro). */
+function veicMaisUsado(){
+  const c = {};
+  sessions.forEach(x => { const v = normV(x.veiculo); if (v) c[v] = (c[v] || 0) + 1; });
+  rotas.forEach(x => { const v = normV(x.veiculo); if (v) c[v] = (c[v] || 0) + 1; });
+  let best = "", n = 0; Object.keys(c).forEach(k => { if (c[k] > n){ n = c[k]; best = k; } });
+  return best || normV(lastCfg.veiculo) || "Passeio";
+}
+function mesesDeEntrega(){
+  const m = /^(\d{4})-(\d{2})$/.exec(lastCfg.inicio || ""); if (!m) return null;
+  const d = new Date(); return Math.max(0, (d.getFullYear() - Number(m[1])) * 12 + (d.getMonth() + 1 - Number(m[2])));
+}
+const fmtNum = n => n.toLocaleString("pt-BR");
+function renderPerfil(){
+  pintarAvatar($("pFoto"));
+  $("pNome").textContent = lastCfg.motorista || "";
+  const b = $("pBadges"); b.textContent = "";
+  const t = lastCfg.trabalho === "Transportadora" ? (lastCfg.transportadora || "Transportadora") : lastCfg.trabalho;
+  if (t){ const x = document.createElement("span"); x.textContent = t; b.appendChild(x); }
+  const v = document.createElement("span"); v.className = "l"; v.textContent = veicMaisUsado(); b.appendChild(v);
+  const nR = rotas.length, nP = scans.length, me = mesesDeEntrega();
+  $("pRotas").textContent = fmtNum(nR); $("pPac").textContent = fmtNum(nP);
+  $("pTempo").textContent = me == null ? "–" : me < 12 ? me + "m" : Math.floor(me / 12) + "a" + (me % 12 ? " " + (me % 12) + "m" : "");
+  // Conquistas: a maior de cada tipo, ou a próxima (apagadinha)
+  const box = $("pAch"); box.textContent = "";
+  const conq = (ic, metas, val, nome) => {
+    const feitas = metas.filter(m => val >= m); const alvo = feitas.length ? feitas[feitas.length-1] : metas[0];
+    const d = document.createElement("div"); if (!feitas.length) d.className = "off";
+    const i = document.createElement("i"); i.textContent = ic;
+    const tx = document.createElement("span"); tx.textContent = nome(alvo);
+    d.append(i, tx);
+    if (!feitas.length){ const sm = document.createElement("small"); sm.textContent = "Próxima"; d.appendChild(sm); }
+    box.appendChild(d);
+  };
+  conq("📦", [100, 500, 1000, 5000, 10000, 50000, 100000], nP, m => fmtNum(m) + " pacotes");
+  conq("🛣️", [10, 50, 100, 250, 500, 1000], nR, m => fmtNum(m) + " rotas");
+  conq("⭐", [1, 2, 3, 5, 10, 15, 20], me == null ? 0 : Math.floor(me / 12), m => m + (m === 1 ? " ano" : " anos") + " de entregas");
+  $("pContaSub").textContent = usuario ? (usuario.email || "") : "Usando sem conta";
+  $("btnSair").hidden = !usuario;
+  renderSomPerfil();
+}
+function renderSomPerfil(){ const sw = $("pSomSw"); sw.textContent = somOn ? "Ligado" : "Desligado"; sw.className = "sw" + (somOn ? " on" : ""); }
+$("pEditar").addEventListener("click", () => go("bemvindo"));
+$("pTabela").addEventListener("click", () => go("tabela"));
+$("pConta").addEventListener("click", () => go("conta"));
+$("pSom").addEventListener("click", () => { $("btnSom").click(); renderSomPerfil(); });
+const AJUDA = {
+  contar: ["Como contar pacotes", "1. Na tela inicial, toque em Contagem de pacotes.\n2. Toque em Nova leitura, escolha a cidade e escreva a grade.\n3. Aponte a câmera para o código do pacote. Verde e vibração curta: contou. Vermelho e vibração longa: esse pacote já foi lido.\n4. Ao terminar, toque em Encerrar e envie a relação pelo WhatsApp."],
+  valor: ["Como o valor é calculado", "1. A distância é em linha reta, saindo de Porto Nacional até a cidade mais longe da rota, ida e volta.\n2. Essa distância cai em uma faixa da tabela (até 100 km, até 150 km...) e cada veículo tem seu valor.\n3. Passeio e Utilitário ganham também por pacote: a quantidade total define o preço de todos os pacotes.\nVeja os valores em Perfil > Tabela de valores."],
+  dados: ["Privacidade e seus dados", "Seus pacotes, leituras e rotas ficam no celular e na sua conta do Bipou, protegidos pela sua senha.\nSó você vê os seus dados. Se você fizer parte de uma equipe, o gestor dela vê o resumo do seu trabalho.\nPara apagar tudo, fale com o Rafael Rabelo, que remove a sua conta."]
+};
+document.querySelectorAll("[data-ajuda]").forEach(b => b.addEventListener("click", () => { const a = AJUDA[b.dataset.ajuda]; aviso(a[0], a[1]); }));
+// Foto do perfil: diminui no próprio celular antes de guardar
+["pFoto", "wFoto"].forEach(id => $(id).addEventListener("click", () => $("fotoIn").click()));
+$("fotoIn").addEventListener("change", () => {
+  const f = $("fotoIn").files && $("fotoIn").files[0]; $("fotoIn").value = ""; if (!f) return;
+  const url = URL.createObjectURL(f); const im = new Image();
+  im.onload = () => {
+    const L = 256, c = document.createElement("canvas"); c.width = L; c.height = L;
+    const lado = Math.min(im.naturalWidth, im.naturalHeight), sx = (im.naturalWidth - lado) / 2, sy = (im.naturalHeight - lado) / 2;
+    c.getContext("2d").drawImage(im, sx, sy, lado, lado, 0, 0, L, L); URL.revokeObjectURL(url);
+    try { localStorage.setItem("xpt-foto", c.toDataURL("image/jpeg", 0.8)); } catch(e){ toast("Não foi possível guardar a foto."); return; }
+    pintarAvatar($("pFoto")); pintarAvatar($("wFoto")); salvarPerfil(); toast("Foto salva.");
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); toast("Não foi possível abrir essa foto."); };
+  im.src = url;
+});
+// Editar perfil (e primeiro acesso)
+let wTrab = "";
+function pintarTrab(){
+  document.querySelectorAll("#wTrab button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === wTrab)));
+  $("wTranspF").hidden = wTrab !== "Transportadora";
+}
+document.querySelectorAll("#wTrab button").forEach(b => b.addEventListener("click", () => { wTrab = wTrab === b.dataset.t ? "" : b.dataset.t; pintarTrab(); $("wErr").hidden = true; if (wTrab === "Transportadora") $("wTransp").focus(); }));
+(function(){
+  const m = $("wMes"), a = $("wAno");
+  const o = (sel, v, t) => { const x = document.createElement("option"); x.value = v; x.textContent = t; sel.appendChild(x); };
+  o(m, "", "Mês"); MESES.forEach((n, i) => o(m, pad(i + 1), n[0].toUpperCase() + n.slice(1)));
+  o(a, "", "Ano"); for (let y = new Date().getFullYear(); y >= 2010; y--) o(a, String(y), String(y));
+})();
+function fillBemvindo(){
+  const ed = !!lastCfg.motorista;
+  $("wNome").value = lastCfg.motorista || ""; $("wZap").value = lastCfg.whatsapp || ""; $("wErr").hidden = true;
+  $("wTopo").hidden = ed; $("wFoto").hidden = !ed; if (ed) pintarAvatar($("wFoto"));
+  wTrab = lastCfg.trabalho || ""; $("wTransp").value = lastCfg.transportadora || ""; pintarTrab();
+  const m = /^(\d{4})-(\d{2})$/.exec(lastCfg.inicio || "");
+  $("wAno").value = m ? m[1] : ""; $("wMes").value = m ? m[2] : "";
+  $("wSalvar").textContent = ed ? "Salvar" : "Começar";
+}
+// Tabela de valores
+let tbK = "";
+function renderTabela(){
+  if (!tbK) tbK = veicMaisUsado() === "HR" ? "Van" : veicMaisUsado();
+  if (!TAB_ROTA[tbK]) tbK = "Passeio";
+  $("tbMes").textContent = TABELA_VIGENTE;
+  document.querySelectorAll("#tbVeic button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === tbK)));
+  const linha = (a, b, h) => { const d = document.createElement("div"); d.className = "tb-row" + (h ? " h" : ""); const x = document.createElement("span"); x.textContent = a; const y = document.createElement(h ? "span" : "b"); y.textContent = b; d.append(x, y); return d; };
+  const nomes = ["até 100 km", "101 a 150 km", "151 a 200 km", "201 a 300 km", "301 a 350 km"];
+  const r = $("tbRota"); r.textContent = ""; r.appendChild(linha("DISTÂNCIA", "VALOR DA ROTA", true));
+  TAB_ROTA[tbK].forEach((v, i) => r.appendChild(linha(nomes[i], brl(v))));
+  const p = $("tbPac"); p.textContent = "";
+  const rt = RATES[tbK];
+  if (rt){ p.appendChild(linha("PACOTES NA ROTA", "POR PACOTE", true)); [["até 60", rt[0]], ["61 a 90", rt[1]], ["acima de 90", rt[2]]].forEach(x => p.appendChild(linha(x[0], brl(x[1])))); }
+  else p.appendChild(linha("Pacotes", "não paga por pacote"));
+}
+document.querySelectorAll("#tbVeic button").forEach(b => b.addEventListener("click", () => { tbK = b.dataset.k; renderTabela(); }));
+// Dados da conta
+function renderConta(){
+  const c = !!usuario;
+  $("wEmail").textContent = c ? (usuario.email || "") : "Você está usando o Bipou sem conta.";
+  $("cTipo").hidden = !c; $("cDica").textContent = c ? "Confira se o seu e-mail está certo. É com ele que você entra no Bipou." : "Entre em uma conta para guardar tudo e não perder nada se trocar de celular.";
+  $("cEmailForm").hidden = !c; $("cSenha").hidden = !c; $("cEntrar").hidden = c || !sb;
+  $("cEmail").value = ""; $("cEmailMsg").hidden = true;
+}
+let senhaDoPerfil = false;
+$("cSenha").addEventListener("click", () => { senhaDoPerfil = true; go("senha"); });
+$("cEntrar").addEventListener("click", () => { semConta = false; try { localStorage.removeItem("xpt-semconta"); } catch(e){} go("entrar"); });
+$("cEmailForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const e = $("cEmail").value.trim(), msg = t => { $("cEmailMsg").textContent = t; $("cEmailMsg").hidden = false; };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return msg("Digite um e-mail válido.");
+  try {
+    const {data, error} = await sb.auth.updateUser({email:e});
+    if (error) throw error;
+    if (data && data.user) usuario = data.user;
+    renderConta();
+    toast(usuario.email === e ? "E-mail trocado." : "Pronto. Confirme pelo link que chegou no e-mail novo.");
+  } catch(err){ msg(msgErro(err)); }
+});
 
 /* ---------- Nova leitura ---------- */
 let multi = false;
@@ -957,7 +1208,7 @@ $("addCity").addEventListener("click", () => { const r = cityRow(""); $("cities"
 function showFormErr(t){ $("formErr").hidden = !t; $("formErrText").textContent = t || ""; }
 function fillForm(){
   const c = lastCfg;
-  $("fMotorista").value = c.motorista || ""; $("fVeiculo").value = c.veiculo || "Passeio"; $("fGrade").value = "";
+  $("fMotorista").value = c.motorista || ""; $("fVeiculo").value = normV(c.veiculo) || veicMaisUsado(); $("fGrade").value = "";
   multi = (c.cidades || []).length > 1; renderCities(c.cidades);
   showFormErr("");
   const a = active();
@@ -979,7 +1230,7 @@ $("btnSalvar").addEventListener("click", () => {
   const now = Date.now();
   const s = Object.assign({id: "L" + now.toString(36), createdAt: now, day: today(), done: false}, c);
   sessions.push(s); activeId = s.id;
-  lastCfg = {motorista:c.motorista, veiculo:c.veiculo, grade:c.grade, cidades:c.cidades};
+  lastCfg = Object.assign({}, lastCfg, {motorista:c.motorista, veiculo:c.veiculo, grade:c.grade, cidades:c.cidades});
   store.set("xpt-lastcfg", lastCfg); persist();
   lastOk = {code:null, at:0}; lastShown = {code:null, at:0};
   setStatus("", "•", "Aponte a câmera para o código do pacote.", "");
@@ -1543,11 +1794,11 @@ function renderDelete(){
 /* ---------- Valor por pacote (tabela de veículos) ----------
    A quantidade TOTAL define a faixa, e todos os pacotes valem o preço dessa faixa:
    até 60 pacotes R$ 0,24 cada; de 61 a 90 R$ 0,56 cada; acima de 90 R$ 0,32 cada.
-   Só Passeio e Fiorino têm valor por pacote na tabela. */
-const RATES = {Passeio:[0.24,0.56,0.32], Fiorino:[0.24,0.56,0.32]};
+   Só Passeio e Utilitário têm valor por pacote na tabela. */
+const RATES = {Passeio:[0.24,0.56,0.32], "Utilitário":[0.24,0.56,0.32]};
 const brl = v => v.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
 function estimate(veiculo, n){
-  const r = RATES[veiculo]; if (!r) return null;
+  const r = RATES[normV(veiculo)]; if (!r) return null;
   const v = n <= 60 ? r[0] : n <= 90 ? r[1] : r[2];
   return {total: Math.round(n * v * 100) / 100, parts: [n + (n === 1 ? " pacote" : " pacotes") + " × " + brl(v)]};
 }
@@ -1575,12 +1826,13 @@ const CIDADES = [
 // Valor da rota por veículo e faixa de km (ida e volta): até 100, até 150, até 200, até 300, até 350.
 const TAB_ROTA = {
   Passeio:[223.13, 254.55, 281.82, 313.64, 313.64],
-  Fiorino:[280.21, 309.86, 349.25, 384.86, 384.86],
+  "Utilitário":[280.21, 309.86, 349.25, 384.86, 384.86],
   Van:[301.63, 348.43, 395.24, 442.04, 488.85],
   VUC:[432.68, 470.70, 515.47, 530.76, 543.97],
   HR:[301.63, 348.43, 395.24, 442.04, 488.85]
 };
 const FAIXA_MAX = [100, 150, 200, 300, 350];
+const TABELA_VIGENTE = "novembro de 2026";   // trocar quando sair tabela nova
 const FAIXA_NOME = ["0 a 100 km", "100 a 150 km", "150 a 200 km", "200 a 300 km", "300 a 350 km"];
 function linhaReta(a, b){
   const R = 6371, r = x => x * Math.PI / 180;
@@ -1595,7 +1847,7 @@ function calcRota(r){
   r.cidades.forEach(n => { const k = cidadeKm(n); if (k >= ida){ ida = k; longe = n; } });
   const total = ida * 2;
   let fx = FAIXA_MAX.findIndex(m => total <= m); const acima = fx < 0; if (acima) fx = FAIXA_MAX.length - 1;
-  const valorRota = TAB_ROTA[r.veiculo] ? TAB_ROTA[r.veiculo][fx] : 0;
+  const valorRota = TAB_ROTA[normV(r.veiculo)] ? TAB_ROTA[normV(r.veiculo)][fx] : 0;
   const pac = r.pacotes != null && r.pacotes !== "" ? Number(r.pacotes) : null;
   const ep = pac != null ? estimate(r.veiculo, pac) : null;
   const valorPac = ep ? ep.total : 0;
@@ -1603,6 +1855,7 @@ function calcRota(r){
 }
 
 let rotas = store.get("xpt-rotas", []); if (!Array.isArray(rotas)) rotas = [];
+rotas.forEach(x => { x.veiculo = normV(x.veiculo); });
 const saveRotas = () => { if (!store.set("xpt-rotas", rotas)) toast("Atenção: não foi possível salvar no aparelho."); agendarSync(); };
 let rotaId = null, editId = null;
 const rotaById = id => rotas.find(r => r.id === id) || null;
@@ -1640,7 +1893,7 @@ function fillRota(){
   const r = editId ? rotaById(editId) : null;
   $("rMulti").checked = !!(r && r.cidades.length > 1);
   renderCityRows(r ? r.cidades : []);
-  $("rVeic").value = r ? r.veiculo : (lastCfg.veiculo || "Passeio");
+  $("rVeic").value = r ? (normV(r.veiculo) || "Passeio") : (normV(lastCfg.veiculo) || veicMaisUsado());
   $("rGrade").value = r ? r.grade : "";
   $("rData").value = r ? r.day : today();
   $("rViagem").value = r ? r.viagem : "";
@@ -2056,7 +2309,7 @@ async function baixarHistorico(){
   let nL = 0, nP = 0;
   ls.forEach(l => {
     if (temL.has(l.id)) return;
-    const s = {id:l.id, createdAt:Date.parse(l.criado_em), day:l.dia, done:l.encerrada, motorista:l.motorista, veiculo:l.veiculo, grade:l.grade, cidades:l.cidades || [], waOferecido:true};
+    const s = {id:l.id, createdAt:Date.parse(l.criado_em), day:l.dia, done:l.encerrada, motorista:l.motorista, veiculo:normV(l.veiculo), grade:l.grade, cidades:l.cidades || [], waOferecido:true};
     sessions.push(s); synced.l[s.id] = hL(s); nL++;
   });
   ps.forEach(p => {
@@ -2066,7 +2319,7 @@ async function baixarHistorico(){
   });
   rs.forEach(r => {
     if (temR.has(r.id)) return;
-    const o = {id:r.id, createdAt:Date.parse(r.criado_em), day:r.dia, cidades:r.cidades || [], veiculo:r.veiculo, grade:r.grade, viagem:r.viagem, pacotes:r.pacotes, motorista:r.motorista};
+    const o = {id:r.id, createdAt:Date.parse(r.criado_em), day:r.dia, cidades:r.cidades || [], veiculo:normV(r.veiculo), grade:r.grade, viagem:r.viagem, pacotes:r.pacotes, motorista:r.motorista};
     rotas.push(o); synced.r[o.id] = hR(o);
   });
   rebuild(); store.set("xpt-sessions", sessions); store.set("xpt-scans2", scans); store.set("xpt-rotas", rotas); salvarSynced();
@@ -2074,25 +2327,38 @@ async function baixarHistorico(){
 }
 
 /* ---------- Perfil ---------- */
+const EXTRAS = ["trabalho", "transportadora", "inicio_entregas", "foto"];
+function puxarExtras(data){
+  let mudou = false;
+  if (data.trabalho && !lastCfg.trabalho){ lastCfg.trabalho = data.trabalho; lastCfg.transportadora = data.transportadora || ""; mudou = true; }
+  if (data.inicio_entregas && !lastCfg.inicio){ lastCfg.inicio = data.inicio_entregas; mudou = true; }
+  if (data.foto && !fotoAtual()){ try { localStorage.setItem("xpt-foto", data.foto); } catch(e){} }
+  if (mudou) store.set("xpt-lastcfg", lastCfg);
+}
 async function carregarPerfil(){
   const {data, error} = await sb.from("perfis").select("*").eq("user_id", usuario.id).maybeSingle();
   if (error) throw error;
   if (data){
     perfil = data;
-    if (!lastCfg.motorista && data.nome){ lastCfg.motorista = data.nome; lastCfg.veiculo = data.veiculo || lastCfg.veiculo; lastCfg.whatsapp = data.whatsapp || ""; store.set("xpt-lastcfg", lastCfg); }
+    if (!lastCfg.motorista && data.nome){ lastCfg.motorista = data.nome; lastCfg.whatsapp = data.whatsapp || ""; store.set("xpt-lastcfg", lastCfg); }
+    puxarExtras(data);
   } else {
     const md = usuario.user_metadata || {};
     if (!lastCfg.motorista && (md.full_name || md.name)){ lastCfg.motorista = md.full_name || md.name; store.set("xpt-lastcfg", lastCfg); }
-    const r = await sb.from("perfis").insert({user_id:usuario.id, nome:lastCfg.motorista || "", veiculo:lastCfg.veiculo || "Passeio", whatsapp:lastCfg.whatsapp || ""}).select().single();
+    const r = await sb.from("perfis").insert({user_id:usuario.id, nome:lastCfg.motorista || "", veiculo:veicMaisUsado(), whatsapp:lastCfg.whatsapp || ""}).select().single();
     if (r.error) throw r.error;
     perfil = r.data;
   }
   store.set("xpt-perfil", perfil);
 }
+/* Os campos novos (como trabalha, foto...) só sobem se o banco já tiver as colunas (arquivo 03). */
 async function salvarPerfil(){
   if (!sb || !usuario) return;
+  const base = {nome:lastCfg.motorista || "", veiculo:veicMaisUsado(), whatsapp:lastCfg.whatsapp || ""};
+  const extra = {trabalho:lastCfg.trabalho || "", transportadora:lastCfg.transportadora || "", inicio_entregas:lastCfg.inicio || "", foto:fotoAtual() || ""};
   try {
-    const {data, error} = await sb.from("perfis").update({nome:lastCfg.motorista || "", veiculo:lastCfg.veiculo || "Passeio", whatsapp:lastCfg.whatsapp || ""}).eq("user_id", usuario.id).select().single();
+    let {data, error} = await sb.from("perfis").update(Object.assign({}, base, extra)).eq("user_id", usuario.id).select().single();
+    if (error && EXTRAS.some(c => String(error.message || "").includes(c))) ({data, error} = await sb.from("perfis").update(base).eq("user_id", usuario.id).select().single());
     if (!error && data){ perfil = data; store.set("xpt-perfil", perfil); }
   } catch(e){}
 }
@@ -2104,6 +2370,7 @@ function limparLocal(){
   rebuild(); store.set("xpt-sessions", sessions); store.set("xpt-scans2", scans); store.set("xpt-active", null); store.set("xpt-rotas", rotas); salvarSynced();
   lastCfg = {motorista:"", veiculo:"Passeio", grade:"", cidades:["Porto Nacional"]}; store.set("xpt-lastcfg", lastCfg);
   perfil = null; store.set("xpt-perfil", null); store.set("xpt-hist-ok", null);
+  try { localStorage.removeItem("xpt-foto"); } catch(e){}
 }
 // Parte rápida: só o que está no celular (não espera a internet).
 function entrarLocal(user){
@@ -2204,7 +2471,7 @@ $("nsForm").addEventListener("submit", async ev => {
   try {
     const {error} = await sb.auth.updateUser({password:s1});
     if (error) throw error;
-    $("nsSenha").value = ""; toast("Senha nova salva."); go(lastCfg.motorista ? "hub" : "bemvindo");
+    $("nsSenha").value = ""; toast("Senha nova salva."); go(lastCfg.motorista ? (senhaDoPerfil ? "perfil" : "hub") : "bemvindo");
   } catch(e){ $("nsMsg").textContent = msgErro(e); $("nsMsg").hidden = false; }
 });
 $("btnSair").addEventListener("click", () => {
@@ -2252,7 +2519,7 @@ async function buscarPeriodo(tab, de, ate, extra){
   }
   return out;
 }
-const rotaObj = r => ({id:r.id, createdAt:Date.parse(r.criado_em), day:r.dia, cidades:r.cidades || [], veiculo:r.veiculo, grade:r.grade, viagem:r.viagem, pacotes:r.pacotes, motorista:r.motorista});
+const rotaObj = r => ({id:r.id, createdAt:Date.parse(r.criado_em), day:r.dia, cidades:r.cidades || [], veiculo:normV(r.veiculo), grade:r.grade, viagem:r.viagem, pacotes:r.pacotes, motorista:r.motorista});
 async function carregarPainel(){
   if (!sb || !usuario){ return; }
   const [de, ate, nome] = periodo();
@@ -2289,7 +2556,7 @@ function renderPainel(){
     const a = document.createElement("span"); a.className = "a";
     const dot = document.createElement("i"); dot.className = "gdot" + (x.hoje ? "" : " off"); a.append(dot, document.createTextNode(x.p.nome || "Sem nome"));
     const s2 = document.createElement("span"); s2.className = "b";
-    s2.textContent = [x.p.veiculo, x.leituras.length ? x.leituras.length + (x.leituras.length === 1 ? " leitura" : " leituras") : "sem leitura", x.rotas.length ? x.rotas.length + (x.rotas.length === 1 ? " rota" : " rotas") : ""].filter(Boolean).join(" · ");
+    s2.textContent = [normV(x.p.veiculo), x.leituras.length ? x.leituras.length + (x.leituras.length === 1 ? " leitura" : " leituras") : "sem leitura", x.rotas.length ? x.rotas.length + (x.rotas.length === 1 ? " rota" : " rotas") : ""].filter(Boolean).join(" · ");
     const v = document.createElement("span"); v.className = "v"; v.textContent = x.pacotes + " · " + brl(x.valor);
     bt.append(a, s2, v);
     bt.addEventListener("click", () => { gMot = x.p.user_id; go("gmot"); });
@@ -2302,12 +2569,12 @@ function renderGMot(){
   if (!gDados){ go("gestor"); return; }
   const x = porMotorista().find(y => y.p.user_id === gMot); if (!x){ go("gestor"); return; }
   $("gmNome").textContent = x.p.nome || "Sem nome";
-  $("gmSub").textContent = x.p.veiculo + (x.p.whatsapp ? " · " + x.p.whatsapp : "") + " · " + gDados.nome;
+  $("gmSub").textContent = normV(x.p.veiculo) + (x.p.trabalho ? " · " + (x.p.trabalho === "Transportadora" && x.p.transportadora ? x.p.transportadora : x.p.trabalho) : "") + (x.p.whatsapp ? " · " + x.p.whatsapp : "") + " · " + gDados.nome;
   const k = $("gmKpis"); k.textContent = "";
   k.append(kpi("Pacotes lidos", x.pacotes.toLocaleString("pt-BR")), kpi("Valor das rotas", brl(x.valor), true));
   const box = $("gmLista"); box.textContent = "";
   const itens = [];
-  x.leituras.forEach(l => itens.push({t:Date.parse(l.criado_em), a:fmtDay(l.dia) + " · Grade " + l.grade, b:"Leitura · " + (l.cidades || []).join(", ") + " · " + l.veiculo, v:plural(l.total_pacotes || 0)}));
+  x.leituras.forEach(l => itens.push({t:Date.parse(l.criado_em), a:fmtDay(l.dia) + " · Grade " + l.grade, b:"Leitura · " + (l.cidades || []).join(", ") + " · " + normV(l.veiculo), v:plural(l.total_pacotes || 0)}));
   x.rotas.forEach(r => itens.push({t:r.createdAt, a:fmtDay(r.day) + " · Rota " + (r.cidades.length > 1 ? r.cidades.join(" → ") : r.cidades[0]), b:[r.grade ? "Grade " + r.grade : "", r.viagem ? "ID " + r.viagem : "", r.veiculo].filter(Boolean).join(" · "), v:brl(calcRota(r).totalGeral)}));
   itens.sort((p, q) => q.t - p.t).forEach(i => {
     const d = document.createElement("div"); d.className = "grow";
@@ -2320,7 +2587,7 @@ function renderGMot(){
 }
 function planilhaMotorista(x){
   const L = [["Bipou · " + (x.p.nome || "")], ["Período", gDados.nome], ["Pacotes lidos", x.pacotes], ["Valor das rotas", brl(x.valor)], [], ["LEITURAS"], ["Data", "Grade", "Cidades", "Veículo", "Pacotes"]];
-  x.leituras.slice().sort((a, b) => a.dia < b.dia ? -1 : 1).forEach(l => L.push([fmtDay(l.dia), l.grade, (l.cidades || []).join(", "), l.veiculo, l.total_pacotes || 0]));
+  x.leituras.slice().sort((a, b) => a.dia < b.dia ? -1 : 1).forEach(l => L.push([fmtDay(l.dia), l.grade, (l.cidades || []).join(", "), normV(l.veiculo), l.total_pacotes || 0]));
   L.push([], ["ROTAS"], ["Data", "Cidades", "Veículo", "Grade", "ID da viagem", "Pacotes", "Valor"]);
   x.rotas.slice().sort((a, b) => a.day < b.day ? -1 : 1).forEach(r => L.push([fmtDay(r.day), r.cidades.join(" → "), r.veiculo, r.grade || "", r.viagem || "", r.pacotes == null ? "" : r.pacotes, brl(calcRota(r).totalGeral)]));
   return L;
@@ -2349,7 +2616,7 @@ async function renderEquipe(){
     data.forEach(p => {
       const d = document.createElement("div"); d.className = "grow";
       const a = document.createElement("span"); a.className = "a"; a.textContent = (p.nome || "Sem nome") + (p.papel === "gestor" ? " · gestor" : "");
-      const b = document.createElement("span"); b.className = "b"; b.textContent = (p.ativo ? "Ativo" : "Desativado") + " · " + p.veiculo + " · desde " + fmtDay(String(p.criado_em).slice(0, 10));
+      const b = document.createElement("span"); b.className = "b"; b.textContent = (p.ativo ? "Ativo" : "Desativado") + " · " + normV(p.veiculo) + " · desde " + fmtDay(String(p.criado_em).slice(0, 10));
       if (!p.ativo) b.style.color = "var(--err)";
       const v = document.createElement("span"); v.className = "v";
       if (p.user_id !== usuario.id){
