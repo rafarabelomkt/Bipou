@@ -118,8 +118,8 @@ input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 
 .hidden-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
 /* Meus códigos */
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{min-height:40px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:0 16px;font:700 .92rem var(--f-body);color:var(--muted);cursor:pointer}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{min-height:40px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:0 10px;white-space:nowrap;font:700 .92rem var(--f-body);color:var(--muted);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 .datepick{display:flex;gap:8px;align-items:center}
 .group{background:var(--surface);border-radius:12px;box-shadow:0 1px 2px rgba(31,34,48,.06);overflow:hidden}
@@ -147,7 +147,8 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 .navbtn svg{width:24px;height:24px;flex:none}
 .navbtn[aria-current="page"]{color:var(--blue);background:#F3F4FA}
 .navbtn[aria-current="page"]::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue)}
-@media (max-width:350px){.navbtn{font-size:.8rem}}
+#navH .navbtn{font-size:.8rem;padding:0 2px}
+@media (max-width:380px){.navbtn{font-size:.8rem}#navH .navbtn{font-size:.72rem}}
 @media (prefers-reduced-motion:reduce){.status.pop{animation:none}}
 </style>
 
@@ -195,20 +196,12 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 .hicon{width:30px;height:30px;border-radius:7px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none;color:var(--yellow);font:900 15px var(--f-body)}
 /* Abertura animada */
 .splash{position:fixed;inset:0;z-index:100;background:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;animation:sp-out .3s ease-in 1.65s forwards;cursor:pointer}
-.sp-logo{width:132px;height:132px;border-radius:30px;background:var(--blue);display:flex;align-items:center;justify-content:center;transform:scale(.6);opacity:0;animation:sp-pop .35s cubic-bezier(.2,1.4,.4,1) .05s forwards, sp-bump .32s ease-out 1.0s}
+.sp-logo{width:132px;height:132px;border-radius:30px;background:var(--blue);display:flex;align-items:center;justify-content:center;transform:scale(.6);opacity:0;animation:sp-pop .35s cubic-bezier(.2,1.4,.4,1) .05s forwards, sp-bump .3s ease-out 1.3s}
 .sp-logo svg{width:104px;height:104px;overflow:visible}
-.sp-line{fill:none;stroke:var(--yellow);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.sp-body{stroke-dasharray:60;stroke-dashoffset:60;animation:sp-draw .4s ease-out .25s forwards}
-.sp-back{stroke-dasharray:20;stroke-dashoffset:20;animation:sp-draw .25s ease-out .45s forwards}
-.sp-flap{transform-box:view-box}
-.sp-fl{transform-origin:7px 11px;transform:rotate(-150deg);opacity:0;animation:sp-show .1s linear .45s forwards, sp-close .45s cubic-bezier(.5,1.6,.5,1) .7s forwards}
-.sp-fr{transform-origin:23px 11px;transform:rotate(150deg);opacity:0;animation:sp-show .1s linear .45s forwards, sp-close .45s cubic-bezier(.5,1.6,.5,1) .7s forwards}
-.sp-name{font-weight:900;font-size:44px;color:var(--blue);letter-spacing:-.01em;opacity:0;transform:translateY(10px);animation:sp-rise .35s ease-out 1.05s forwards}
+.sp-line{fill:none;stroke:var(--yellow);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sp-name{font-weight:900;font-size:44px;color:var(--blue);letter-spacing:-.01em;opacity:0;transform:translateY(10px);animation:sp-rise .35s ease-out 1.15s forwards}
 @keyframes sp-pop{to{transform:scale(1);opacity:1}}
 @keyframes sp-bump{0%{transform:scale(1)}40%{transform:scale(1.08,.94)}100%{transform:scale(1)}}
-@keyframes sp-draw{to{stroke-dashoffset:0}}
-@keyframes sp-show{to{opacity:1}}
-@keyframes sp-close{to{transform:rotate(0deg)}}
 @keyframes sp-rise{to{opacity:1;transform:none}}
 @keyframes sp-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){.splash,.splash *{animation-duration:.01s!important;animation-delay:0s!important}}
@@ -353,6 +346,38 @@ div.pit{cursor:default}
 .seg3 button[aria-pressed="true"],.seg4 button[aria-pressed="true"]{border-color:var(--blue);background:var(--blue);color:#fff}
 .row2s{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
 .mbox p{white-space:pre-line}
+/* Prazo da rota (OR) */
+.mod.w{background:var(--surface);color:var(--blue);border:2px solid var(--blue)}.mod.w .ico{background:var(--blue);color:var(--yellow)}
+.pz-strip{border:0;width:100%;border-radius:12px;padding:12px 14px;font:800 .98rem var(--f-body);display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;text-align:left}
+.pz-strip span{white-space:nowrap}
+.pz-g{background:var(--ok-bg);color:#006b34}.pz-a{background:var(--warn-bg);color:#7a4900}.pz-r{background:var(--err-bg);color:#a3201b}
+.pz-q{font-size:1.2rem;font-weight:900;margin:0;color:var(--ink)}
+.pz-time{width:100%;border:2px solid var(--blue);border-radius:12px;background:var(--surface);color:var(--blue);font:900 2.3rem var(--f-body);font-variant-numeric:tabular-nums;text-align:center;padding:10px;min-height:74px}
+.pz-res{border-radius:16px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.pz-res .l{font-size:.8rem;font-weight:900;letter-spacing:.06em}
+.pz-res .big{font:900 3.2rem var(--f-body);line-height:1.05;font-variant-numeric:tabular-nums}
+.pz-res .f{font-size:1.05rem;font-weight:900}
+.pz-res.g{background:var(--ok);color:#fff}.pz-res.a{background:#F2A900;color:#3a2600}.pz-res.r{background:var(--err);color:#fff}
+.pz-plan{background:var(--surface);border:2px solid var(--blue);border-radius:14px;overflow:hidden}
+.pz-ph{background:var(--blue);color:var(--yellow);font-weight:900;padding:10px 14px}
+.pz-pc{padding:10px 14px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line)}
+.pz-pc b{font-size:1.05rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz-pcr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pz-pcr small{font-size:.82rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.pz-pk{display:inline-flex;align-items:center;gap:4px;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:4px 10px;font-weight:900;white-space:nowrap}
+.pz-pk input{width:3ch;height:1.4em;border:0;background:none;font:900 1rem var(--f-body);color:var(--blue);text-align:right;padding:0;margin:0;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.pz-pk input::-webkit-outer-spin-button,.pz-pk input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pz-time::-webkit-calendar-picker-indicator,.pz-st input::-webkit-calendar-picker-indicator{display:none}
+#v-prazo .hint{text-wrap:balance}
+.pz-st{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-weight:700;font-size:.92rem;min-height:46px}
+.pz-st>span:first-child{white-space:nowrap;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.pz-st b{font:900 1.05rem var(--f-body);color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pz-st.ed{background:#F6F7FC}.pz-st.chg{background:#FFF6B3}
+.pz-st input{border:0;background:none;font:900 1.05rem var(--f-body);color:var(--blue);text-align:right;padding:0;width:4.2em;min-width:0;font-variant-numeric:tabular-nums}
+.pz-st.hl{background:var(--ok-bg)}.pz-st.hl b{color:#006b34;font-size:1.15rem}
+.pz-ov{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pz-ov input{position:absolute;inset:0;width:100%!important;height:100%;opacity:0;border:0;margin:0;padding:0;cursor:pointer;font-size:16px}
+.pz-tag{font-size:.7rem;font-weight:900;color:#7a4900;background:var(--yellow);border-radius:999px;padding:2px 7px}
 /* Painel do gestor */
 .mod.g{background:var(--surface);color:var(--blue);border:2px solid var(--blue)}.mod.g .ico{background:var(--blue);color:var(--yellow)}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -372,10 +397,8 @@ div.pit{cursor:default}
 
 <div class="splash" id="splash" aria-hidden="true">
   <div class="sp-logo"><svg viewBox="0 0 30 30">
-    <path class="sp-line sp-body" d="M7 11v9l8 4 8-4v-9M15 15v9"/>
-    <path class="sp-line sp-back" d="M7 11l8-4 8 4"/>
-    <path class="sp-line sp-flap sp-fl" d="M7 11l8 4"/>
-    <path class="sp-line sp-flap sp-fr" d="M23 11l-8 4"/>
+    <path class="sp-line" id="spP"/>
+    <path class="sp-line" id="spBack" d="M7 11l8-4 8 4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
   </svg></div>
   <div class="sp-name">Bipou</div>
 </div>
@@ -394,6 +417,8 @@ div.pit{cursor:default}
     <p class="hub-tag">O aplicativo auxiliar do motorista</p>
     <button type="button" class="mod y" id="goContagem"><span class="ico"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span><span class="t"><b>Contagem de pacotes</b><span class="s">Ler os códigos de cada pacote</span></span></button>
     <button type="button" class="mod b" id="goRota"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><span class="t"><b>Cálculo de rota</b><span class="s">Quanto você vai receber</span></span></button>
+    <button type="button" class="mod w" id="goPrazo"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></span><span class="t"><b>Prazo da rota (OR)</b><span class="s">Até que horas terminar a rota</span></span></button>
+    <button type="button" class="pz-strip" id="hubPrazo" hidden></button>
     <button type="button" class="mod g" id="goGestor" hidden><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="t"><b>Painel do gestor</b><span class="s">Acompanhar a equipe</span></span></button>
     <div class="sync-banner" id="syncBanner" hidden role="status"></div>
     <div class="card" id="instCard" hidden style="gap:10px;border:2px solid var(--blue)">
@@ -478,6 +503,27 @@ div.pit{cursor:default}
       <button type="button" class="pit red" id="btnSair"><span class="pic" style="background:var(--err-bg)">🚪</span><span class="ptx"><b>Sair da conta</b></span></button>
     </div>
     <p class="hub-credit" style="padding-top:8px">Aplicativo desenvolvido por Rafael Rabelo</p>
+  </section>
+
+  <!-- PRAZO DA ROTA (OR) -->
+  <section class="view" id="v-prazo" hidden>
+    <p class="pz-q">Que horas você iniciou sua rota?</p>
+    <label class="pz-time pz-ov"><span id="pzIniTxt">--:--</span><input type="time" id="pzIni" aria-label="Hora que iniciou a rota"></label>
+    <button type="button" class="btn ghost" id="pzAgora">Usar o horário de agora</button>
+    <div class="pz-res" id="pzRes" hidden><span class="l" id="pzResL">TERMINE ATÉ</span><span class="big" id="pzFim"></span><span class="f" id="pzFalta"></span></div>
+    <p class="hint" style="text-align:center;margin-top:-8px" id="pzRegra" hidden>Prazo de 8h48 depois do início da rota.</p>
+    <div class="pz-plan" id="pzPlan" hidden>
+      <div class="pz-ph">Sua rota de hoje</div>
+      <div class="pz-pc"><b id="pzCid"></b><div class="pz-pcr"><small id="pzOrig"></small><label class="pz-pk"><input type="number" inputmode="numeric" min="1" id="pzPac" aria-label="Quantidade de pacotes"> pacotes ✎</label></div></div>
+      <div class="pz-st"><span>Viagem até lá</span><b id="pzViag"></b></div>
+      <div class="pz-st"><span id="pzFolgaL">Folga (parada, fila...)</span><b id="pzFolga"></b></div>
+      <label class="pz-st ed" id="pzEntRow"><span><span id="pzEntL">Começa a entregar às</span> ✎ <span class="pz-tag" id="pzTag" hidden>você mudou</span></span><span class="pz-ov"><b id="pzEntTxt"></b><input type="time" id="pzEnt" aria-label="Hora que começa a entregar"></span></label>
+      <div class="pz-st hl"><span>Tempo para entregar</span><b id="pzTempo"></b></div>
+      <div class="pz-st hl"><span>Por pacote</span><b id="pzPor"></b></div>
+    </div>
+    <button type="button" class="link-btn" id="pzVoltar" hidden style="align-self:center;margin-top:-8px"></button>
+    <p class="hint" id="pzAviso" style="text-align:center" hidden>Calculado com a cidade e os pacotes que você colocou no Bipou hoje. Se estiver errado, desconsidere este quadro.</p>
+    <p class="hint" id="pzSem" style="text-align:center" hidden>Faça a contagem de pacotes ou o cálculo de rota de hoje para ver também o tempo por pacote.</p>
   </section>
 
   <!-- TABELA DE VALORES -->
@@ -592,7 +638,7 @@ div.pit{cursor:default}
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 21</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 24</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
@@ -657,6 +703,7 @@ div.pit{cursor:default}
     </div>
     <div class="field" id="rErr" hidden><span class="err-text" id="rErrText"></span></div>
     <button class="btn primary" id="rCalc">Calcular valor</button>
+    <button type="button" class="btn ghost" id="rHist">Ver histórico de rotas</button>
   </section>
 
   <!-- CÁLCULO DE ROTA: resultado -->
@@ -733,15 +780,26 @@ div.pit{cursor:default}
     <div class="kpis" id="gKpis"></div>
     <div class="card" style="padding:4px 16px"><div class="rlist" id="gLista"></div></div>
     <p class="hint" id="gInfo"></p>
+    <button type="button" class="btn ghost" id="gEquipeBtn">Ver equipe</button>
   </section>
 
   <!-- PAINEL: UM MOTORISTA -->
   <section class="view" id="v-gmot" hidden>
     <div class="card" style="gap:4px"><h2 id="gmNome"></h2><p class="hint" id="gmSub" style="margin:0"></p></div>
     <div class="kpis" id="gmKpis"></div>
-    <div class="card" style="padding:4px 16px"><div id="gmLista"></div></div>
+    <div class="card" style="padding:4px 16px"><div class="rlist" id="gmLista"></div></div>
+    <p class="hint" style="margin:-6px 0 0;text-align:center">Toque em uma leitura ou rota para ver tudo dela.</p>
     <button class="btn primary" id="gmExcel">Baixar relatório (Excel)</button>
     <button class="btn wa" id="gmWa">Enviar pelo WhatsApp</button>
+  </section>
+
+  <!-- PAINEL: UMA LEITURA OU ROTA -->
+  <section class="view" id="v-gitem" hidden>
+    <div class="card" style="gap:4px"><h2 id="giTit"></h2><p class="hint" id="giSub" style="margin:0"></p></div>
+    <div class="kpis" id="giKpis"></div>
+    <div class="plist" id="giInfo"></div>
+    <div class="card" id="giPacCard" hidden style="gap:8px"><h2 style="font-size:1rem" id="giPacTit">Pacotes lidos</h2><ul class="recent" id="giPac"></ul><p class="hint" id="giPacMsg" hidden></p></div>
+    <button class="btn ghost" id="giExcel">Baixar em Excel (se quiser)</button>
   </section>
 
   <!-- PAINEL: EQUIPE -->
@@ -751,26 +809,29 @@ div.pit{cursor:default}
   </section>
 </main>
 
-<nav class="bottom" id="navH" aria-label="Navegação principal" hidden style="grid-template-columns:repeat(4,1fr)">
+<nav class="bottom" id="navH" aria-label="Navegação principal" hidden style="grid-template-columns:1fr 1.22fr 1fr 1fr 1fr">
   <button class="navbtn" data-v="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Início</button>
-  <button class="navbtn" data-v="inicio"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9"/></svg>Contagem</button>
+  <button class="navbtn" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 -1.5)"><path d="M7 15V9h8v6 M7 9l2-2.5h8L15 9 M15 15l2-2.5v-6"/><path d="M2.5 15h17v6.5h-17z M11 15v6.5 M2.5 15l2-2.5H7 M17 12.5h4.5L19.5 15 M21.5 12.5v6.5l-2 2.5"/></g></svg>Contagem</button>
   <button class="navbtn" data-v="rota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Rota</button>
+  <button class="navbtn" data-v="prazo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>Prazo</button>
   <button class="navbtn" data-v="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4-6.5 8-6.5s7 2.3 8 6.5"/></svg>Perfil</button>
 </nav>
-<nav class="bottom" id="navC" aria-label="Navegação da contagem" hidden>
+<nav class="bottom" id="navC" style="grid-template-columns:repeat(4,1fr)" aria-label="Navegação da contagem" hidden>
   <button class="navbtn" data-v="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Início</button>
   <button class="navbtn" data-v="escanear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M7 9v6M10 9v6M13 9v6M16 9v6"/></svg>Escanear</button>
-  <button class="navbtn" data-v="codigos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Meus códigos</button>
+  <button class="navbtn" data-v="codigos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Histórico</button>
+  <button class="navbtn" data-v="prazo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>Prazo</button>
 </nav>
 <nav class="bottom" id="navG" aria-label="Navegação do painel do gestor" hidden>
   <button class="navbtn" data-v="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Início</button>
   <button class="navbtn" data-v="gestor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button>
   <button class="navbtn" data-v="gequipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>Equipe</button>
 </nav>
-<nav class="bottom" id="navR" aria-label="Navegação do cálculo de rota" hidden>
+<nav class="bottom" id="navR" style="grid-template-columns:repeat(4,1fr)" aria-label="Navegação do cálculo de rota" hidden>
   <button class="navbtn" data-v="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Início</button>
   <button class="navbtn" data-v="rota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Calcular</button>
-  <button class="navbtn" data-v="rotas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Minhas rotas</button>
+  <button class="navbtn" data-v="rotas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Histórico</button>
+  <button class="navbtn" data-v="prazo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>Prazo</button>
 </nav>
 
 <div class="toast" id="toast" hidden></div>
@@ -843,7 +904,7 @@ function confirmar(titulo, msg, onYes, sim){ $("mNo").hidden = false; $("mTitle"
 function aviso(titulo, msg){ confirmar(titulo, msg, null, "Entendi"); $("mNo").hidden = true; }
 $("mYes").addEventListener("click", () => { $("modal").hidden = true; const f = confirmYes; confirmYes = null; if (f) f(); });
 $("mNo").addEventListener("click", () => { $("modal").hidden = true; confirmYes = null; });
-const parentOf = {perfil:"hub", tabela:"perfil", conta:"perfil", gestor:"hub", gmot:"gestor", gequipe:"hub", senha:"conta", bemvindo:"perfil", inicio:"hub", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"codigos", rota:"hub", rext:"rres", rotas:"hub"};
+const parentOf = {prazo:"hub", perfil:"hub", tabela:"perfil", conta:"perfil", gestor:"hub", gmot:"gestor", gitem:"gmot", gequipe:"gestor", senha:"conta", bemvindo:"perfil", inicio:"hub", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"codigos", rota:"hub", rext:"rres", rotas:"rota"};
 function voltar(){
   if (!$("modal").hidden){ $("modal").hidden = true; confirmYes = null; return; }
   const alvo = current === "rres" ? rresFrom : (parentOf[current] || "hub");
@@ -856,11 +917,13 @@ window.addEventListener("popstate", () => {
   histPushed = false;
   if (current !== "hub"){ voltar(); if (current !== "hub"){ try { history.pushState({bipou:"app"}, ""); histPushed = true; } catch(e){} } }
 });
-const views = ["entrar","senha","gestor","gmot","gequipe","hub","perfil","tabela","conta","bemvindo","inicio","nova","escanear","codigos","detalhe","rota","rres","rext","rotas"];
-const navOf = {hub:"hub", perfil:"perfil", tabela:"perfil", conta:"perfil", gestor:"gestor", gmot:"gestor", gequipe:"gequipe", escanear:"escanear", codigos:"codigos", detalhe:"codigos", rota:"rota", rres:"rota", rext:"rota", rotas:"rotas"};
-const modOf = {hub:"H", perfil:"H", tabela:"H", conta:"H", gestor:"G", gmot:"G", gequipe:"G", inicio:"C", nova:"C", escanear:"C", codigos:"C", detalhe:"C", rota:"R", rres:"R", rext:"R", rotas:"R"};
+const views = ["entrar","senha","gestor","gmot","gitem","gequipe","hub","prazo","perfil","tabela","conta","bemvindo","inicio","nova","escanear","codigos","detalhe","rota","rres","rext","rotas"];
+// Um menu só, igual em todas as telas: marca a parte do app em que a pessoa está.
+const navOf = {hub:"hub", gestor:"hub", gmot:"hub", gitem:"hub", gequipe:"hub", prazo:"prazo", perfil:"perfil", tabela:"perfil", conta:"perfil", bemvindo:"perfil", senha:"perfil",
+  inicio:"inicio", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"inicio", rota:"rota", rres:"rota", rext:"rota", rotas:"rota"};
+const modOf = {hub:"H", prazo:"H", perfil:"H", tabela:"H", conta:"H", gestor:"G", gmot:"G", gitem:"G", gequipe:"G", inicio:"C", nova:"C", escanear:"C", codigos:"C", detalhe:"C", rota:"R", rres:"R", rext:"R", rotas:"R"};
 const ICON_BOX = '<svg width="20" height="20" viewBox="0 0 30 30"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9" fill="none" stroke="#FFE600" stroke-width="2.6" stroke-linejoin="round"/></svg>';
-const titleOf = {perfil:"Meu perfil", tabela:"Tabela de valores", conta:"Dados da minha conta", entrar:"Bipou", senha:"Senha nova", gestor:"Painel do gestor", gmot:"Painel do gestor", gequipe:"Equipe", rota:"Cálculo de rota", rres:"Cálculo de rota", rext:"Extrato", rotas:"Minhas rotas"};
+const titleOf = {prazo:"Prazo da rota (OR)", perfil:"Meu perfil", tabela:"Tabela de valores", conta:"Dados da minha conta", entrar:"Bipou", senha:"Senha nova", gestor:"Painel do gestor", gmot:"Painel do gestor", gitem:"Painel do gestor", gequipe:"Equipe", rota:"Cálculo de rota", rres:"Cálculo de rota", rext:"Extrato", rotas:"Minhas rotas"};
 function go(v){
   fecharFaixa();
   if (v === "escanear" && !active()){
@@ -868,7 +931,7 @@ function go(v){
   }
   // Precisa entrar na conta (a não ser que tenha escolhido usar sem conta).
   if (sb && !usuario && !semConta && v !== "entrar" && v !== "senha") v = "entrar";
-  if ((v === "gestor" || v === "gmot" || v === "gequipe") && !ehGestor()) v = "hub";
+  if ((v === "gestor" || v === "gmot" || v === "gitem" || v === "gequipe") && !ehGestor()) v = "hub";
   if (!lastCfg.motorista && v !== "bemvindo" && v !== "entrar" && v !== "senha") v = "bemvindo";
   if (v === "rres" && current !== "rext" && current !== "rres") rresFrom = (current === "rotas") ? "rotas" : "rota";
   current = v;
@@ -877,13 +940,14 @@ function go(v){
   if (v !== "hub" && !histPushed){ try { history.pushState({bipou:"app"}, ""); histPushed = true; } catch(e){} }
   views.forEach(x => $("v-" + x).hidden = x !== v);
   $("hBack").hidden = v === "hub" || v === "entrar" || (v === "bemvindo" && !lastCfg.motorista);
-  $("navH").hidden = modOf[v] !== "H"; $("navC").hidden = modOf[v] !== "C"; $("navR").hidden = modOf[v] !== "R"; $("navG").hidden = modOf[v] !== "G";
+  $("navH").hidden = v === "entrar" || v === "senha" || (v === "bemvindo" && !lastCfg.motorista); $("navC").hidden = $("navR").hidden = $("navG").hidden = true;
   document.querySelectorAll(".navbtn").forEach(b => b.dataset.v === navOf[v] ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   const isR = modOf[v] === "R";
   $("hIcon").innerHTML = isR ? "$" : ICON_BOX;
   $("hTitle").textContent = v === "bemvindo" && lastCfg.motorista ? "Editar perfil" : (titleOf[v] || "Bipou");
   if (v === "hub") renderHub();
   if (v === "perfil") renderPerfil();
+  if (v === "prazo") renderPrazo();
   if (v === "tabela") renderTabela();
   if (v === "conta") renderConta();
   if (v === "rota") fillRota();
@@ -892,6 +956,7 @@ function go(v){
   if (v === "rotas") renderRotas();
   if (v === "gestor"){ if (gDados) renderPainel(); carregarPainel(); }
   if (v === "gmot") renderGMot();
+  if (v === "gitem") renderGItem();
   if (v === "gequipe") renderEquipe();
   window.scrollTo(0,0);
   if (v === "escanear"){ renderScanHead(); startCamera(); } else stopCamera();
@@ -939,6 +1004,7 @@ function renderHub(){
   const h = new Date().getHours();
   $("hubHello").textContent = (h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite") + (lastCfg.motorista ? ", " + lastCfg.motorista.split(" ")[0] : "") + ".";
   $("goGestor").hidden = !ehGestor();
+  renderHubPrazo();
   renderSyncBanner();
 }
 /* Instalar o app pelo próprio botão (Android). No iPhone, mostra o caminho do Compartilhar. */
@@ -1009,6 +1075,10 @@ $("eSave").addEventListener("click", () => {
 });
 $("goContagem").addEventListener("click", () => go("inicio"));
 $("goRota").addEventListener("click", () => go("rota"));
+$("goPrazo").addEventListener("click", () => go("prazo"));
+$("rHist").addEventListener("click", () => go("rotas"));
+$("gEquipeBtn").addEventListener("click", () => go("gequipe"));
+$("hubPrazo").addEventListener("click", () => go("prazo"));
 $("btnEditNome").addEventListener("click", () => go("perfil"));
 $("btnContinuar").addEventListener("click", () => go("escanear"));
 $("btnNova").addEventListener("click", () => go("nova"));
@@ -1169,6 +1239,94 @@ $("cEmailForm").addEventListener("submit", async ev => {
     toast(usuario.email === e ? "E-mail trocado." : "Pronto. Confirme pelo link que chegou no e-mail novo.");
   } catch(err){ msg(msgErro(err)); }
 });
+
+/* ---------- Prazo da rota (OR): início + 8h48 ----------
+   Só uma conta de horário: nada fica rodando em segundo plano. */
+const OR_MIN = 8 * 60 + 48, FOLGA_MIN = 20;
+// Tempo de viagem de Porto Nacional até cada cidade (conferido no Google Maps pelo Rafael).
+const VIAGEM_MIN = {"Porto Nacional":0, "Nova Pinheirópolis (distrito)":15, "Monte do Carmo":40, "Fátima":60, "Oliveira de Fátima":60, "Silvanópolis":60,
+  "Luzimangues (distrito)":65, "Nova Rosalândia":65, "Santa Rita do Tocantins":65, "Santa Rosa do Tocantins":80, "Cristalândia":100, "Chapada da Natividade":120, "Natividade":132};
+const hm2m = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+const m2hm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ":" + pad(m % 60); };
+const dur = m => { m = Math.round(Math.abs(m)); const h = Math.floor(m / 60), r = m % 60; return h ? h + "h" + (r ? pad(r) : "") : r + " min"; };
+const agoraMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+function lerPrazo(){ const p = store.get("xpt-prazo", null); return p && p.day === today() ? p : {day:today(), inicio:"", entrega:"", pac:null}; }
+let prazo = lerPrazo();
+const salvarPrazo = () => store.set("xpt-prazo", prazo);
+// Cidade e pacotes de hoje: da contagem (leitura mais recente) ou do cálculo de rota.
+function rotaDeHoje(){
+  const td = today();
+  const ses = sessions.filter(x => x.day === td && (x.cidades || []).length).sort((a, b) => b.createdAt - a.createdAt)[0];
+  if (ses){ const n = scansOf(ses.id).length; if (n) return {cidade:ses.cidades[0], pac:n, origem:"Da sua contagem de hoje"}; }
+  const r = rotas.filter(x => x.day === td && (x.cidades || []).length).sort((a, b) => b.createdAt - a.createdAt)[0];
+  if (r) return {cidade:r.cidades[0], pac:r.pacotes || null, origem:"Do seu cálculo de rota de hoje"};
+  return null;
+}
+function estadoPrazo(){
+  const ini = hm2m(prazo.inicio); if (ini == null) return null;
+  // O prazo pode passar da meia-noite: conta a partir do início.
+  const fim = ini + OR_MIN; let agora = agoraMin(); if (agora < ini - 60) agora += 1440;
+  const falta = fim - agora;
+  return {ini, fim, falta, cor: falta < 0 ? "r" : falta < 60 ? "a" : "g"};
+}
+function renderHubPrazo(){
+  prazo = lerPrazo(); const e = estadoPrazo(), b = $("hubPrazo");
+  b.hidden = !e; if (!e) return;
+  b.className = "pz-strip pz-" + e.cor; b.textContent = "";
+  const a = document.createElement("span"); a.textContent = (e.falta < 0 ? "Prazo era até " : "Termine até ") + m2hm(e.fim);
+  const c = document.createElement("span"); c.textContent = e.falta < 0 ? "passou " + dur(e.falta) : "faltam " + dur(e.falta);
+  b.append(a, c);
+}
+function renderPrazo(){
+  prazo = lerPrazo();
+  if (document.activeElement !== $("pzIni")) $("pzIni").value = prazo.inicio || "";
+  $("pzIniTxt").textContent = prazo.inicio || "--:--";
+  const e = estadoPrazo();
+  $("pzRes").hidden = $("pzRegra").hidden = !e;
+  if (e){
+    $("pzRes").className = "pz-res " + e.cor;
+    $("pzResL").textContent = e.falta < 0 ? "PRAZO ERA ATÉ" : "TERMINE ATÉ";
+    $("pzFim").textContent = m2hm(e.fim);
+    $("pzFalta").textContent = e.falta < 0 ? "passou " + dur(e.falta) : "faltam " + dur(e.falta);
+  }
+  const rd = rotaDeHoje(), viag = rd ? VIAGEM_MIN[rd.cidade] : undefined;
+  const temPlano = !!(e && rd && viag != null);
+  $("pzPlan").hidden = $("pzAviso").hidden = !temPlano;
+  $("pzSem").hidden = !(e && !temPlano);
+  $("pzVoltar").hidden = true;
+  if (!temPlano) return;
+  const naCidade = viag === 0;
+  const sugerido = e.ini + viag + FOLGA_MIN;
+  const manual = hm2m(prazo.entrega);
+  let ent = manual != null ? manual : sugerido; if (manual != null && ent < e.ini - 60) ent += 1440;
+  const pac = prazo.pac || rd.pac;
+  $("pzCid").textContent = rd.cidade.replace(" (distrito)", "");
+  $("pzOrig").textContent = prazo.pac ? "Você corrigiu" : rd.origem;
+  if (document.activeElement !== $("pzPac")) $("pzPac").value = pac || "";
+  $("pzPac").style.width = Math.max(2, String($("pzPac").value).length) + 0.4 + "ch";
+  $("pzViag").textContent = naCidade ? "já está aqui" : "~" + dur(viag);
+  if (manual != null){
+    const f = ent - e.ini - viag;
+    $("pzFolgaL").textContent = "Folga e imprevistos"; $("pzFolga").textContent = (f < 0 ? "-" : "+") + dur(f);
+  } else { $("pzFolgaL").textContent = naCidade ? "Folga (saída da base)" : "Folga (parada, fila...)"; $("pzFolga").textContent = "+" + FOLGA_MIN + " min"; }
+  $("pzEntL").textContent = manual != null ? "Começou a entregar às" : "Começa a entregar às";
+  $("pzEntRow").className = "pz-st " + (manual != null ? "chg" : "ed"); $("pzTag").hidden = manual == null;
+  if (document.activeElement !== $("pzEnt")) $("pzEnt").value = m2hm(ent);
+  $("pzEntTxt").textContent = m2hm(ent);
+  const tempo = e.fim - ent;
+  $("pzTempo").textContent = tempo > 0 ? dur(tempo) : "sem tempo";
+  $("pzPor").textContent = tempo > 0 && pac ? "~" + (tempo / pac).toLocaleString("pt-BR", {minimumFractionDigits:1, maximumFractionDigits:1}) + " min" : "–";
+  if (manual != null){ $("pzVoltar").textContent = "Voltar para o sugerido (" + m2hm(sugerido) + ")"; $("pzVoltar").hidden = false; }
+}
+$("pzIni").addEventListener("change", () => { prazo.inicio = $("pzIni").value; prazo.entrega = ""; salvarPrazo(); renderPrazo(); });
+$("pzAgora").addEventListener("click", () => { prazo.inicio = m2hm(agoraMin()); prazo.entrega = ""; salvarPrazo(); $("pzIni").value = prazo.inicio; renderPrazo(); });
+$("pzEnt").addEventListener("change", () => { prazo.entrega = $("pzEnt").value; salvarPrazo(); renderPrazo(); });
+$("pzPac").addEventListener("input", () => { $("pzPac").style.width = Math.max(2, String($("pzPac").value).length) + 0.4 + "ch"; });
+$("pzPac").addEventListener("change", () => { const n = Math.round(Number($("pzPac").value)); prazo.pac = n > 0 ? n : null; salvarPrazo(); renderPrazo(); });
+$("pzVoltar").addEventListener("click", () => { prazo.entrega = ""; salvarPrazo(); renderPrazo(); });
+// Atualiza o "faltam" só enquanto a tela está aberta (uma vez por minuto, não gasta bateria).
+setInterval(() => { if (document.hidden) return; if (current === "prazo") renderPrazo(); else if (current === "hub") renderHubPrazo(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden){ if (current === "prazo") renderPrazo(); else if (current === "hub") renderHubPrazo(); } });
 
 /* ---------- Nova leitura ---------- */
 let multi = false;
@@ -2574,17 +2732,80 @@ function renderGMot(){
   k.append(kpi("Pacotes lidos", x.pacotes.toLocaleString("pt-BR")), kpi("Valor das rotas", brl(x.valor), true));
   const box = $("gmLista"); box.textContent = "";
   const itens = [];
-  x.leituras.forEach(l => itens.push({t:Date.parse(l.criado_em), a:fmtDay(l.dia) + " · Grade " + l.grade, b:"Leitura · " + (l.cidades || []).join(", ") + " · " + normV(l.veiculo), v:plural(l.total_pacotes || 0)}));
-  x.rotas.forEach(r => itens.push({t:r.createdAt, a:fmtDay(r.day) + " · Rota " + (r.cidades.length > 1 ? r.cidades.join(" → ") : r.cidades[0]), b:[r.grade ? "Grade " + r.grade : "", r.viagem ? "ID " + r.viagem : "", r.veiculo].filter(Boolean).join(" · "), v:brl(calcRota(r).totalGeral)}));
+  x.leituras.forEach(l => itens.push({t:Date.parse(l.criado_em), tipo:"L", id:l.id, a:fmtDay(l.dia) + " · Grade " + l.grade, b:"Leitura · " + (l.cidades || []).join(", ") + " · " + normV(l.veiculo), v:plural(l.total_pacotes || 0)}));
+  x.rotas.forEach(r => itens.push({t:r.createdAt, tipo:"R", id:r.id, a:fmtDay(r.day) + " · Rota " + (r.cidades.length > 1 ? r.cidades.join(" → ") : r.cidades[0]), b:[r.grade ? "Grade " + r.grade : "", r.viagem ? "ID " + r.viagem : "", normV(r.veiculo)].filter(Boolean).join(" · "), v:brl(calcRota(r).totalGeral)}));
   itens.sort((p, q) => q.t - p.t).forEach(i => {
-    const d = document.createElement("div"); d.className = "grow";
+    const d = document.createElement("button"); d.type = "button";
     const a = document.createElement("span"); a.className = "a"; a.textContent = i.a;
     const b = document.createElement("span"); b.className = "b"; b.textContent = i.b;
-    const v = document.createElement("span"); v.className = "v"; v.textContent = i.v;
-    d.append(a, b, v); box.appendChild(d);
+    const v = document.createElement("span"); v.className = "v"; v.textContent = i.v + " ›"; if (i.tipo === "L") v.style.color = "var(--blue)";
+    d.append(a, b, v); d.addEventListener("click", () => { gItem = {tipo:i.tipo, id:i.id}; go("gitem"); }); box.appendChild(d);
   });
   if (!itens.length){ const p = document.createElement("p"); p.className = "hint"; p.textContent = "Nada neste período."; box.appendChild(p); }
 }
+/* ---------- Painel: abrir uma leitura ou rota ---------- */
+let gItem = null, giLinhas = [];
+function giLinha(rot, val){ const d = document.createElement("div"); d.className = "tb-row"; const a = document.createElement("span"); a.textContent = rot; a.style.color = "var(--muted)"; const b = document.createElement("span"); b.textContent = val; b.style.textAlign = "right"; b.style.overflowWrap = "anywhere"; d.append(a, b); return d; }
+function renderGItem(){
+  if (!gDados || !gItem){ go("gestor"); return; }
+  const x = porMotorista().find(y => y.p.user_id === gMot); if (!x){ go("gestor"); return; }
+  const info = $("giInfo"); info.textContent = ""; const k = $("giKpis"); k.textContent = "";
+  $("giPacCard").hidden = true; giLinhas = [];
+  const add = (r, v) => { if (v === "" || v == null) return; info.appendChild(giLinha(r, String(v))); giLinhas.push([r, v]); };
+  if (gItem.tipo === "R"){
+    const r = x.rotas.find(y => y.id === gItem.id); if (!r){ go("gmot"); return; }
+    const c = calcRota(r);
+    $("giTit").textContent = "Rota de " + fmtDay(r.day); $("giSub").textContent = (x.p.nome || "") + " · calculada às " + fmtTime(r.createdAt);
+    k.append(kpi("Valor total", brl(c.totalGeral), true), kpi("Pacotes", c.pac == null ? "–" : String(c.pac)));
+    add("Motorista", x.p.nome || r.motorista || "");
+    add(r.cidades.length > 1 ? "Roteiro" : "Cidade", r.cidades.join(" → "));
+    if (r.cidades.length > 1) add("Cidade mais longe", c.longe);
+    add("Distância (ida e volta)", fmtKm(c.total));
+    add("Faixa da tabela", FAIXA_NOME[c.fx] + (c.acima ? " (passou de 350 km)" : ""));
+    add("Veículo", normV(r.veiculo));
+    add("Grade", r.grade); add("ID da viagem", r.viagem);
+    add("Valor da rota", brl(c.valorRota));
+    add("Valor dos pacotes", c.pac == null ? "não informado" : c.ep ? brl(c.valorPac) + " (" + c.ep.parts.join(" + ") + ")" : "veículo não paga por pacote");
+    add("Valor total", brl(c.totalGeral));
+  } else {
+    const l = x.leituras.find(y => y.id === gItem.id); if (!l){ go("gmot"); return; }
+    $("giTit").textContent = "Leitura de " + fmtDay(l.dia); $("giSub").textContent = (x.p.nome || "") + " · começou às " + fmtTime(Date.parse(l.criado_em));
+    const est = estimate(l.veiculo, l.total_pacotes || 0);
+    k.append(kpi("Pacotes lidos", String(l.total_pacotes || 0)), kpi("Valor dos pacotes", est ? brl(est.total) : "–", !!est));
+    add("Motorista", x.p.nome || l.motorista || "");
+    add("Grade", l.grade);
+    add((l.cidades || []).length > 1 ? "Cidades" : "Cidade", (l.cidades || []).join(", "));
+    add("Veículo", normV(l.veiculo));
+    add("Situação", l.encerrada ? "Encerrada" : "Em andamento");
+    carregarPacotesGItem(x.p.user_id, l.id);
+  }
+}
+let giCodigos = [];
+async function carregarPacotesGItem(uid, lid){
+  const ul = $("giPac"), msg = $("giPacMsg"); ul.textContent = ""; giCodigos = [];
+  $("giPacCard").hidden = false; $("giPacTit").textContent = "Pacotes lidos"; msg.textContent = "Carregando…"; msg.hidden = false;
+  try {
+    let out = [], i = 0;
+    for (;;){
+      const {data, error} = await sb.from("pacotes").select("codigo,lido_em").eq("user_id", uid).eq("leitura_id", lid).eq("apagado", false).order("lido_em").range(i, i + 999);
+      if (error) throw error; out = out.concat(data || []); if (!data || data.length < 1000) break; i += 1000;
+    }
+    if (!gItem || gItem.id !== lid) return;
+    giCodigos = out; msg.hidden = out.length > 0; msg.textContent = "Nenhum pacote nessa leitura.";
+    $("giPacTit").textContent = "Pacotes lidos (" + out.length + ")";
+    out.forEach((p, n) => { const li = document.createElement("li"); const a = document.createElement("span"); a.textContent = (n + 1) + ". " + p.codigo; const b = document.createElement("span"); b.textContent = fmtTime(Date.parse(p.lido_em)); li.append(a, b); ul.appendChild(li); });
+  } catch(e){ msg.textContent = "Não foi possível carregar os códigos. " + msgErro(e); msg.hidden = false; }
+}
+$("giExcel").addEventListener("click", () => {
+  if (!window.XLSX){ toast("O Excel ainda está carregando. Tente de novo."); return; }
+  const L = [["Bipou · " + $("giTit").textContent]].concat(giLinhas.map(r => [r[0], r[1]]));
+  if (gItem && gItem.tipo === "L" && giCodigos.length){ L.push([], ["Nº", "Código", "Hora"]); giCodigos.forEach((p, n) => L.push([n + 1, p.codigo, fmtTime(Date.parse(p.lido_em))])); }
+  const ws = XLSX.utils.aoa_to_sheet(L); ws["!cols"] = [{wch:24}, {wch:40}, {wch:10}];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, gItem && gItem.tipo === "R" ? "Rota" : "Leitura");
+  const x = porMotorista().find(y => y.p.user_id === gMot);
+  const nome = "Bipou_" + (clean(((x && x.p.nome) || "motorista").split(" ")[0]) || "motorista") + "_" + (gItem.tipo === "R" ? "rota" : "leitura") + "_" + $("giTit").textContent.replace(/\D+/g, "-").replace(/^-|-$/g, "") + ".xlsx";
+  deliver(nome, new Blob([XLSX.write(wb, {bookType:"xlsx", type:"array"})], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}), "download");
+});
 function planilhaMotorista(x){
   const L = [["Bipou · " + (x.p.nome || "")], ["Período", gDados.nome], ["Pacotes lidos", x.pacotes], ["Valor das rotas", brl(x.valor)], [], ["LEITURAS"], ["Data", "Grade", "Cidades", "Veículo", "Pacotes"]];
   x.leituras.slice().sort((a, b) => a.dia < b.dia ? -1 : 1).forEach(l => L.push([fmtDay(l.dia), l.grade, (l.cidades || []).join(", "), normV(l.veiculo), l.total_pacotes || 0]));
@@ -2662,6 +2883,43 @@ if (sb) iniciarConta(); else go("hub");
 (function(){
   const sp = $("splash"); if (!sp) return;
   const fim = () => { if (sp.parentNode) sp.remove(); };
+  // Abertura: um B quadrado em pé tomba, as barrigas do B viram as abas e a tampa fecha: vira a caixa.
+  const P = $("spP"), BK = $("spBack"), N = 24;
+  const lerp = (a, b, t) => a + (b - a) * t, cl = t => t < 0 ? 0 : t > 1 ? 1 : t;
+  const eio = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  const back = t => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  const quad = (p0, c, p1, n) => Array.from({length:n}, (_, i) => { const t = (i+1)/n, u = 1-t; return [u*u*p0[0]+2*u*t*c[0]+t*t*p1[0], u*u*p0[1]+2*u*t*c[1]+t*t*p1[1]]; });
+  const amostra = pts => { // reparte a linha em N pontos iguais
+    const d = [0]; for (let i = 1; i < pts.length; i++) d.push(d[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
+    const L = d[d.length-1], out = []; let j = 1;
+    for (let k = 0; k < N; k++) { const s = L * k / (N-1); while (j < pts.length-1 && d[j] < s) j++; const t = (s - d[j-1]) / ((d[j] - d[j-1]) || 1); out.push([lerp(pts[j-1][0], pts[j][0], t), lerp(pts[j-1][1], pts[j][1], t)]); }
+    return out; };
+  // B em pé (centro 15,15): traço de fora, barriga de cima, barriga de baixo, barra do meio
+  const B = [
+    [[17,7],[9,7],[9,15],[9,23],[18.5,23]],
+    [[17,7],[20,7],[20,15],[17.5,15]],   // parte de cima: quadrada, de canto a canto
+    [[17.5,15],[21.5,15],[21.5,19.5], ...quad([21.5,19.5],[21.5,23],[18,23],5)],   // parte de baixo: só o canto de trás arredondado
+    [[9,15],[17.5,15]]].map(amostra);
+  const deit = B.map(l => l.map(([x,y]) => [y, 30 - x]));       // o mesmo B, deitado
+  const rot = (o, v, g) => { const c = Math.cos(g), s = Math.sin(g); return [o[0] + v[0]*c - v[1]*s, o[1] + v[0]*s + v[1]*c]; };
+  const ABRE = 112 * Math.PI / 180;
+  const aba = (o, fim, ang) => amostra([o, rot(o, [fim[0]-o[0], fim[1]-o[1]], ang)]);
+  const caixa = ang => [amostra([[7,11],[7,20],[15,24],[23,20],[23,11]]), aba([7,11],[15,15],-ang), aba([23,11],[15,15],ang), amostra([[15,24],[15,15]])];
+  const dOf = ls => ls.map(l => "M" + l.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L")).join("");
+  const mix = (A, Bv, t) => A.map((l, i) => l.map((p, k) => [lerp(p[0], Bv[i][k][0], t), lerp(p[1], Bv[i][k][1], t)]));
+  const quadro = ms => {
+    let ls, g = "";
+    if (ms < 520) ls = B;
+    else if (ms < 860) { const t = eio(cl((ms - 520) / 340)); ls = B; g = "rotate(" + (-90 * t) + " 15 15)"; }
+    else if (ms < 1060) ls = mix(deit, caixa(ABRE), eio(cl((ms - 860) / 200)));
+    else ls = caixa(ABRE * (1 - back(cl((ms - 1060) / 330))));
+    P.setAttribute("d", dOf(ls)); P.setAttribute("transform", g);
+    const dr = cl((ms - 200) / 320); P.setAttribute("pathLength", "1"); P.setAttribute("stroke-dasharray", dr < 1 ? "1" : "none"); P.setAttribute("stroke-dashoffset", String(1 - eio(dr)));
+    BK.setAttribute("stroke-dashoffset", String(1 - eio(cl((ms - 1000) / 280))));
+  };
+  window.__spQuadro = quadro;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) quadro(9999);
+  else { const t0 = performance.now(); const loop = now => { const ms = now - t0; quadro(ms); if (ms < 1500 && sp.parentNode) requestAnimationFrame(loop); }; quadro(0); requestAnimationFrame(loop); }
   sp.addEventListener("click", fim);
   setTimeout(fim, 1950);
 })();
