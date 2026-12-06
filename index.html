@@ -370,7 +370,10 @@ div.pit{cursor:default}
 .pz-plan{background:var(--surface);border:2px solid var(--blue);border-radius:14px;overflow:hidden}
 .pz-ph{background:var(--blue);color:var(--yellow);font-weight:900;padding:10px 14px}
 .pz-pc{padding:10px 14px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line)}
-.pz-pc b{font-size:1.05rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz-pc #pzCid b{display:block;font-size:1.05rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz-st.hl.sem b{font:700 .9rem var(--f-body);color:var(--muted)}
+#v-prazo #pzPar{border:2px solid var(--blue);border-radius:12px;background:var(--surface);color:var(--blue);font:900 1.75rem var(--f-body);text-align:center;padding:8px;min-height:60px;width:100%;-moz-appearance:textfield;appearance:textfield}#pzPar::-webkit-outer-spin-button,#pzPar::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}#pzPar::placeholder{color:#B8BBCB}
+.pz-st.ent b{color:var(--err)}
 .pz-pcr{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pz-pcr small{font-size:.82rem;color:var(--muted);font-weight:600;min-width:0}
 .pz-pk{flex:none;display:inline-flex;align-items:center;gap:4px;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:4px 10px;font-weight:900;white-space:nowrap}
@@ -519,20 +522,24 @@ div.pit{cursor:default}
     <p class="pz-q">Que horas você iniciou sua rota?</p>
     <label class="pz-time pz-ov"><span id="pzIniTxt">--:--</span><input type="time" id="pzIni" aria-label="Hora que iniciou a rota"></label>
     <button type="button" class="btn ghost" id="pzAgora">Usar o horário de agora</button>
+    <p class="pz-q" style="margin-top:6px">Quantas paradas tem sua rota hoje?</p>
+    <input type="number" class="pz-time" id="pzPar" inputmode="numeric" min="1" placeholder="–" aria-label="Quantidade de paradas">
+    <p class="hint" style="text-align:center;margin-top:-8px">É o número de paradas do aplicativo de entregas.</p>
     <div class="pz-res" id="pzRes" hidden><span class="l" id="pzResL">TERMINE ATÉ</span><span class="big" id="pzFim"></span><span class="f" id="pzFalta"></span></div>
     <p class="hint" style="text-align:center;margin-top:-8px" id="pzRegra" hidden>Prazo de 8h48 depois do início da rota.</p>
     <div class="pz-plan" id="pzPlan" hidden>
       <div class="pz-ph">Sua rota de hoje</div>
-      <div class="pz-pc"><b id="pzCid"></b><div class="pz-pcr"><small id="pzOrig"></small><label class="pz-pk"><input type="number" inputmode="numeric" min="1" id="pzPac" aria-label="Quantidade de pacotes"> pacotes ✎</label></div></div>
-      <div class="pz-st"><span>Viagem até lá</span><b id="pzViag"></b></div>
+      <div class="pz-pc"><div id="pzCid"></div><div class="pz-pcr"><small id="pzOrig"></small><label class="pz-pk"><input type="number" inputmode="numeric" min="1" id="pzPac" aria-label="Quantidade de pacotes"> pacotes ✎</label></div></div>
+      <div class="pz-st"><span id="pzViagL">Viagem até lá</span><b id="pzViag"></b></div>
       <div class="pz-st"><span id="pzFolgaL">Folga (parada, fila...)</span><b id="pzFolga"></b></div>
       <label class="pz-st ed" id="pzEntRow"><span><span id="pzEntL">Começa a entregar às</span> ✎ <span class="pz-tag" id="pzTag" hidden>você mudou</span></span><span class="pz-ov"><b id="pzEntTxt"></b><input type="time" id="pzEnt" aria-label="Hora que começa a entregar"></span></label>
+      <div id="pzEntre"></div>
       <div class="pz-st hl"><span>Tempo para entregar</span><b id="pzTempo"></b></div>
-      <div class="pz-st hl"><span>Por pacote</span><b id="pzPor"></b></div>
+      <div class="pz-st hl" id="pzPorRow"><span>Por parada</span><b id="pzPor"></b></div>
     </div>
     <button type="button" class="link-btn" id="pzVoltar" hidden style="align-self:center;margin-top:-8px"></button>
-    <p class="hint" id="pzAviso" style="text-align:center" hidden>Calculado com a cidade e os pacotes que você colocou no Bipou hoje. Se estiver errado, desconsidere este quadro.</p>
-    <p class="hint" id="pzSem" style="text-align:center" hidden>Faça a contagem de pacotes ou o cálculo de rota de hoje para ver também o tempo por pacote.</p>
+    <p class="hint" id="pzAviso" style="text-align:center" hidden>Calculado com as cidades e as paradas que você colocou no Bipou hoje. Se estiver errado, desconsidere este quadro.</p>
+    <p class="hint" id="pzSem" style="text-align:center" hidden>Faça a contagem de pacotes ou o cálculo de rota de hoje para ver também o tempo por parada.</p>
     <button type="button" class="btn ghost pz-del" id="pzApagar" hidden>Apagar prazo</button>
   </section>
 
@@ -648,7 +655,7 @@ div.pit{cursor:default}
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 25</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 26</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
@@ -1266,6 +1273,10 @@ $("cEmailForm").addEventListener("submit", async ev => {
 /* ---------- Prazo da rota (OR): início + 8h48 ----------
    Só uma conta de horário: nada fica rodando em segundo plano. */
 const OR_MIN = 8 * 60 + 48, FOLGA_MIN = 20;
+// Tempo entre cidades da mesma rota (minutos). Dupla que não está aqui: diferença dos tempos a partir de Porto.
+const ENTRE_MIN = {"Fátima|Oliveira de Fátima":20, "Santa Rosa do Tocantins|Silvanópolis":25, "Chapada da Natividade|Natividade":10};
+const entreMin = (a, b) => { const k = [a, b].sort().join("|"); return ENTRE_MIN[k] != null ? ENTRE_MIN[k] : Math.max(10, Math.abs((VIAGEM_MIN[a] || 0) - (VIAGEM_MIN[b] || 0))); };
+const nomeCurto = c => c.replace(" (distrito)", "").replace(" do Tocantins", "");
 // Tempo de viagem de Porto Nacional até cada cidade (conferido no Google Maps pelo Rafael).
 const VIAGEM_MIN = {"Porto Nacional":0, "Nova Pinheirópolis (distrito)":15, "Monte do Carmo":40, "Fátima":60, "Oliveira de Fátima":60, "Silvanópolis":60,
   "Luzimangues (distrito)":65, "Nova Rosalândia":65, "Santa Rita do Tocantins":65, "Santa Rosa do Tocantins":80, "Cristalândia":100, "Chapada da Natividade":120, "Natividade":132};
@@ -1273,7 +1284,7 @@ const hm2m = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? Num
 const m2hm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ":" + pad(m % 60); };
 const dur = m => { m = Math.round(Math.abs(m)); const h = Math.floor(m / 60), r = m % 60; return h ? h + "h" + (r ? pad(r) : "") : r + " min"; };
 const agoraMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
-function lerPrazo(){ const p = store.get("xpt-prazo", null); return p && p.day === today() ? p : {day:today(), inicio:"", entrega:"", pac:null}; }
+function lerPrazo(){ const p = store.get("xpt-prazo", null); return p && p.day === today() ? p : {day:today(), inicio:"", entrega:"", pac:null, paradas:null}; }
 let prazo = lerPrazo();
 // Guarda no celular e, com login, manda para a nuvem (o gestor vê o prazo de cada um).
 let prazoTimer = null;
@@ -1289,9 +1300,9 @@ const salvarPrazo = () => {
 function rotaDeHoje(){
   const td = today();
   const ses = sessions.filter(x => x.day === td && (x.cidades || []).length).sort((a, b) => b.createdAt - a.createdAt)[0];
-  if (ses){ const n = scansOf(ses.id).length; if (n) return {cidade:ses.cidades[0], pac:n, origem:"Da contagem de hoje"}; }
+  if (ses){ const n = scansOf(ses.id).length; if (n) return {cidade:ses.cidades[0], cidades:ses.cidades, pac:n, origem:"Da contagem de hoje"}; }
   const r = rotas.filter(x => x.day === td && (x.cidades || []).length).sort((a, b) => b.createdAt - a.createdAt)[0];
-  if (r) return {cidade:r.cidades[0], pac:r.pacotes || null, origem:"Do cálculo de rota"};
+  if (r) return {cidade:r.cidades[0], cidades:r.cidades, pac:r.pacotes || null, origem:"Do cálculo de rota"};
   return null;
 }
 function estadoPrazo(){
@@ -1313,6 +1324,7 @@ function renderPrazo(){
   prazo = lerPrazo();
   if (document.activeElement !== $("pzIni")) $("pzIni").value = prazo.inicio || "";
   $("pzIniTxt").textContent = prazo.inicio || "--:--";
+  if (document.activeElement !== $("pzPar")) $("pzPar").value = prazo.paradas || "";
   const e = estadoPrazo();
   $("pzRes").hidden = $("pzRegra").hidden = !e;
   if (e){
@@ -1333,11 +1345,24 @@ function renderPrazo(){
   const manual = hm2m(prazo.entrega);
   let ent = manual != null ? manual : sugerido; if (manual != null && ent < e.ini - 60) ent += 1440;
   const pac = prazo.pac || rd.pac;
-  $("pzCid").textContent = rd.cidade.replace(" (distrito)", "");
+  const cids = (rd.cidades || [rd.cidade]).filter(c => VIAGEM_MIN[c] != null);
+  const pc = $("pzCid"); pc.textContent = "";
+  cids.forEach((c, i) => { const b = document.createElement("b"); b.textContent = (cids.length > 1 ? (i + 1) + ". " : "") + c.replace(" (distrito)", ""); pc.appendChild(b); });
+  const par = prazo.paradas;
   $("pzOrig").textContent = prazo.pac ? "Você corrigiu" : rd.origem;
   if (document.activeElement !== $("pzPac")) $("pzPac").value = pac || "";
   $("pzPac").style.width = Math.max(2, String($("pzPac").value).length) + 0.4 + "ch";
+  $("pzViagL").textContent = cids.length > 1 ? "Viagem até a 1ª cidade" : "Viagem até lá";
   $("pzViag").textContent = naCidade ? "já está aqui" : "~" + dur(viag);
+  // Viagem entre as cidades da rota: nesse tempo ele dirige, não entrega.
+  const ex = $("pzEntre"); ex.textContent = ""; let entre = 0;
+  for (let i = 1; i < cids.length; i++){
+    const m = entreMin(cids[i-1], cids[i]); entre += m;
+    const r = document.createElement("div"); r.className = "pz-st ent";
+    const a = document.createElement("span"); a.textContent = nomeCurto(cids[i-1]) + " → " + nomeCurto(cids[i]);
+    const b = document.createElement("b"); b.textContent = "−" + dur(m);
+    r.append(a, b); ex.appendChild(r);
+  }
   if (manual != null){
     const f = ent - e.ini - viag;
     $("pzFolgaL").textContent = "Folga e imprevistos"; $("pzFolga").textContent = (f < 0 ? "-" : "+") + dur(f);
@@ -1346,15 +1371,17 @@ function renderPrazo(){
   $("pzEntRow").className = "pz-st " + (manual != null ? "chg" : "ed"); $("pzTag").hidden = manual == null;
   if (document.activeElement !== $("pzEnt")) $("pzEnt").value = m2hm(ent);
   $("pzEntTxt").textContent = m2hm(ent);
-  const tempo = e.fim - ent;
+  const tempo = e.fim - ent - entre;
   $("pzTempo").textContent = tempo > 0 ? dur(tempo) : "sem tempo";
-  $("pzPor").textContent = tempo > 0 && pac ? "~" + (tempo / pac).toLocaleString("pt-BR", {minimumFractionDigits:1, maximumFractionDigits:1}) + " min" : "–";
+  $("pzPor").textContent = tempo > 0 && par ? "~" + (tempo / par).toLocaleString("pt-BR", {minimumFractionDigits:1, maximumFractionDigits:1}) + " min" : "–";
+  $("pzPorRow").classList.toggle("sem", !par); if (!par) $("pzPor").textContent = "informe as paradas";
   if (manual != null){ $("pzVoltar").textContent = "Voltar para o sugerido (" + m2hm(sugerido) + ")"; $("pzVoltar").hidden = false; }
 }
 $("pzIni").addEventListener("change", () => { prazo.inicio = $("pzIni").value; prazo.entrega = ""; salvarPrazo(); renderPrazo(); });
 $("pzAgora").addEventListener("click", () => { prazo.inicio = m2hm(agoraMin()); prazo.entrega = ""; salvarPrazo(); $("pzIni").value = prazo.inicio; renderPrazo(); });
 $("pzEnt").addEventListener("change", () => { prazo.entrega = $("pzEnt").value; salvarPrazo(); renderPrazo(); });
 $("pzPac").addEventListener("input", () => { $("pzPac").style.width = Math.max(2, String($("pzPac").value).length) + 0.4 + "ch"; });
+$("pzPar").addEventListener("change", () => { const n = Math.round(Number($("pzPar").value)); prazo.paradas = n > 0 ? n : null; salvarPrazo(); renderPrazo(); });
 $("pzPac").addEventListener("change", () => { const n = Math.round(Number($("pzPac").value)); prazo.pac = n > 0 ? n : null; salvarPrazo(); renderPrazo(); });
 $("pzApagar").addEventListener("click", () => confirmar("Apagar o prazo de hoje?", "O horário de início e o que você mudou no quadro serão apagados. Você pode marcar de novo depois.", () => {
   prazo = {day:today(), inicio:"", entrega:"", pac:null}; salvarPrazo(); renderPrazo(); renderHubPrazo();
