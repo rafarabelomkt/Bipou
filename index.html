@@ -56,6 +56,14 @@ input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 
 .btn.blue{background:var(--blue);color:#fff}
 .btn.ghost{background:var(--blue-soft);color:var(--blue)}
 .btn.danger{background:var(--err);color:#fff}
+.gz-hoje{margin:0;font-weight:900;font-size:1.25rem}
+.gz-row{padding:14px 0;border-bottom:1px solid var(--line)}.gz-row:last-child{border-bottom:0}
+.gz-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gz-top b{font-size:1.05rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gz-pill{flex:none;font-weight:900;font-size:.95rem;padding:5px 12px;border-radius:999px}
+.gz-pill.g{background:#E3F5EA;color:#00733A}.gz-pill.a{background:#FFF4CC;color:#8A5A00}.gz-pill.r{background:#FDECEC;color:#C62828}.gz-pill.n{color:var(--muted);padding:5px 4px}
+.gz-sub{display:block;margin-top:4px;color:var(--muted);font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn.ghost.pz-del{background:#FDECEC;color:var(--err)}
 .btn:disabled{opacity:.5}
 .btn:focus-visible,.seg button:focus-visible,.navbtn:focus-visible,.chip:focus-visible,.link-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .saved-note{font-size:.88rem;color:var(--ok);font-weight:700;text-align:center;min-height:1.3em}
@@ -308,6 +316,7 @@ input[type=email],input[type=password],input[type=tel]{font:600 1.05rem var(--f-
 input[type=email]:focus,input[type=password]:focus,input[type=tel]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
 /* Aviso de sem internet / sem conta */
 .sync-banner{border-radius:10px;padding:10px 12px;font-size:.9rem;font-weight:800;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sync-banner .link-btn{align-self:center;padding:0;font:inherit}
 .sync-banner.off{background:var(--warn-bg);color:#7a4900}
 .sync-banner.info{background:var(--blue-soft);color:var(--blue)}
 /* Perfil */
@@ -323,7 +332,7 @@ input[type=email]:focus,input[type=password]:focus,input[type=tel]:focus{outline
 .pf-edit{margin-top:6px;border:1.5px solid var(--blue);background:rgba(255,255,255,.6);color:var(--blue);font:800 .9rem var(--f-body);border-radius:999px;padding:7px 18px;cursor:pointer}
 .pf-stats{margin:-48px 10px 0;background:var(--surface);border-radius:16px;box-shadow:0 4px 14px rgba(31,34,48,.1);display:grid;grid-template-columns:repeat(3,1fr)}
 .pf-stats div{padding:12px 4px;text-align:center;display:flex;flex-direction:column;min-width:0}.pf-stats div+div{border-left:1px solid var(--line)}
-.pf-stats b{font:600 1.3rem var(--f-num);color:var(--blue);white-space:nowrap}.pf-stats span{font-size:.76rem;font-weight:700;color:var(--muted)}
+.pf-stats b{font:600 1.3rem var(--f-num);color:var(--blue);white-space:nowrap}.pf-stats b .un{font:800 1.05rem var(--f-body);margin-left:2px}.pf-stats span{font-size:.76rem;font-weight:700;color:var(--muted)}
 .pf-sec{font-size:.75rem;font-weight:900;color:var(--muted);letter-spacing:.07em;margin:6px 4px -8px}
 .pf-ach{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pf-ach div{background:var(--surface);border-radius:12px;padding:10px 6px;text-align:center;font-size:.78rem;font-weight:800;color:var(--ink);box-shadow:0 1px 2px rgba(31,34,48,.06);display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -363,8 +372,8 @@ div.pit{cursor:default}
 .pz-pc{padding:10px 14px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line)}
 .pz-pc b{font-size:1.05rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pz-pcr{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.pz-pcr small{font-size:.82rem;color:var(--muted);font-weight:600;white-space:nowrap}
-.pz-pk{display:inline-flex;align-items:center;gap:4px;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:4px 10px;font-weight:900;white-space:nowrap}
+.pz-pcr small{font-size:.82rem;color:var(--muted);font-weight:600;min-width:0}
+.pz-pk{flex:none;display:inline-flex;align-items:center;gap:4px;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:4px 10px;font-weight:900;white-space:nowrap}
 .pz-pk input{width:3ch;height:1.4em;border:0;background:none;font:900 1rem var(--f-body);color:var(--blue);text-align:right;padding:0;margin:0;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
 .pz-pk input::-webkit-outer-spin-button,.pz-pk input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .pz-time::-webkit-calendar-picker-indicator,.pz-st input::-webkit-calendar-picker-indicator{display:none}
@@ -415,9 +424,9 @@ div.pit{cursor:default}
   <section class="view" id="v-hub" hidden style="min-height:calc(100svh - 150px)">
     <p class="hub-hello"><span id="hubHello">Bom dia.</span><button type="button" class="pen" id="btnEditNome" aria-label="Meu perfil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></p>
     <p class="hub-tag">O aplicativo auxiliar do motorista</p>
-    <button type="button" class="mod y" id="goContagem"><span class="ico"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span><span class="t"><b>Contagem de pacotes</b><span class="s">Ler os códigos de cada pacote</span></span></button>
+    <button type="button" class="mod y" id="goContagem"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g transform="translate(0 -1.5)"><path d="M7 15V9h8v6 M7 9l2-2.5h8L15 9 M15 15l2-2.5v-6"/><path d="M2.5 15h17v6.5h-17z M11 15v6.5 M2.5 15l2-2.5H7 M17 12.5h4.5L19.5 15 M21.5 12.5v6.5l-2 2.5"/></g></svg></span><span class="t"><b>Contagem de pacotes</b><span class="s">Ler os códigos de cada pacote</span></span></button>
     <button type="button" class="mod b" id="goRota"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><span class="t"><b>Cálculo de rota</b><span class="s">Quanto você vai receber</span></span></button>
-    <button type="button" class="mod w" id="goPrazo"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></span><span class="t"><b>Prazo da rota (OR)</b><span class="s">Até que horas terminar a rota</span></span></button>
+    <button type="button" class="mod w" id="goPrazo"><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></span><span class="t"><b>Prazo da rota (OR)</b><span class="s">Acompanhe o prazo da sua rota</span></span></button>
     <button type="button" class="pz-strip" id="hubPrazo" hidden></button>
     <button type="button" class="mod g" id="goGestor" hidden><span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="t"><b>Painel do gestor</b><span class="s">Acompanhar a equipe</span></span></button>
     <div class="sync-banner" id="syncBanner" hidden role="status"></div>
@@ -524,6 +533,7 @@ div.pit{cursor:default}
     <button type="button" class="link-btn" id="pzVoltar" hidden style="align-self:center;margin-top:-8px"></button>
     <p class="hint" id="pzAviso" style="text-align:center" hidden>Calculado com a cidade e os pacotes que você colocou no Bipou hoje. Se estiver errado, desconsidere este quadro.</p>
     <p class="hint" id="pzSem" style="text-align:center" hidden>Faça a contagem de pacotes ou o cálculo de rota de hoje para ver também o tempo por pacote.</p>
+    <button type="button" class="btn ghost pz-del" id="pzApagar" hidden>Apagar prazo</button>
   </section>
 
   <!-- TABELA DE VALORES -->
@@ -638,7 +648,7 @@ div.pit{cursor:default}
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 24</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 25</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
@@ -780,6 +790,7 @@ div.pit{cursor:default}
     <div class="kpis" id="gKpis"></div>
     <div class="card" style="padding:4px 16px"><div class="rlist" id="gLista"></div></div>
     <p class="hint" id="gInfo"></p>
+    <button type="button" class="btn ghost" id="gPrazoBtn">Ver prazo das rotas</button>
     <button type="button" class="btn ghost" id="gEquipeBtn">Ver equipe</button>
   </section>
 
@@ -806,6 +817,13 @@ div.pit{cursor:default}
   <section class="view" id="v-gequipe" hidden>
     <div class="card" style="gap:6px"><h2>Equipe</h2><p class="hint" style="margin:0">Cada motorista aparece aqui depois de entrar no Bipou pela primeira vez. Desative quem saiu da equipe.</p></div>
     <div class="card" style="padding:4px 16px"><div id="geLista"></div></div>
+  </section>
+
+  <!-- PAINEL: PRAZO DAS ROTAS DE HOJE -->
+  <section class="view" id="v-gprazo" hidden>
+    <p class="gz-hoje" id="gzHoje"></p>
+    <div class="card" style="padding:2px 16px"><div id="gzLista"></div></div>
+    <p class="hint" style="text-align:center">Atrasados aparecem primeiro. O horário é o que cada motorista marcou no Prazo.</p>
   </section>
 </main>
 
@@ -904,7 +922,7 @@ function confirmar(titulo, msg, onYes, sim){ $("mNo").hidden = false; $("mTitle"
 function aviso(titulo, msg){ confirmar(titulo, msg, null, "Entendi"); $("mNo").hidden = true; }
 $("mYes").addEventListener("click", () => { $("modal").hidden = true; const f = confirmYes; confirmYes = null; if (f) f(); });
 $("mNo").addEventListener("click", () => { $("modal").hidden = true; confirmYes = null; });
-const parentOf = {prazo:"hub", perfil:"hub", tabela:"perfil", conta:"perfil", gestor:"hub", gmot:"gestor", gitem:"gmot", gequipe:"gestor", senha:"conta", bemvindo:"perfil", inicio:"hub", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"codigos", rota:"hub", rext:"rres", rotas:"rota"};
+const parentOf = {prazo:"hub", perfil:"hub", tabela:"perfil", conta:"perfil", gestor:"hub", gmot:"gestor", gitem:"gmot", gequipe:"gestor", gprazo:"gestor", senha:"conta", bemvindo:"perfil", inicio:"hub", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"codigos", rota:"hub", rext:"rres", rotas:"rota"};
 function voltar(){
   if (!$("modal").hidden){ $("modal").hidden = true; confirmYes = null; return; }
   const alvo = current === "rres" ? rresFrom : (parentOf[current] || "hub");
@@ -917,13 +935,14 @@ window.addEventListener("popstate", () => {
   histPushed = false;
   if (current !== "hub"){ voltar(); if (current !== "hub"){ try { history.pushState({bipou:"app"}, ""); histPushed = true; } catch(e){} } }
 });
-const views = ["entrar","senha","gestor","gmot","gitem","gequipe","hub","prazo","perfil","tabela","conta","bemvindo","inicio","nova","escanear","codigos","detalhe","rota","rres","rext","rotas"];
+const views = ["entrar","senha","gestor","gmot","gitem","gequipe","gprazo","hub","prazo","perfil","tabela","conta","bemvindo","inicio","nova","escanear","codigos","detalhe","rota","rres","rext","rotas"];
 // Um menu só, igual em todas as telas: marca a parte do app em que a pessoa está.
-const navOf = {hub:"hub", gestor:"hub", gmot:"hub", gitem:"hub", gequipe:"hub", prazo:"prazo", perfil:"perfil", tabela:"perfil", conta:"perfil", bemvindo:"perfil", senha:"perfil",
+const navOf = {hub:"hub", gestor:"hub", gmot:"hub", gitem:"hub", gequipe:"hub", gprazo:"hub", prazo:"prazo", perfil:"perfil", tabela:"perfil", conta:"perfil", bemvindo:"perfil", senha:"perfil",
   inicio:"inicio", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"inicio", rota:"rota", rres:"rota", rext:"rota", rotas:"rota"};
-const modOf = {hub:"H", prazo:"H", perfil:"H", tabela:"H", conta:"H", gestor:"G", gmot:"G", gitem:"G", gequipe:"G", inicio:"C", nova:"C", escanear:"C", codigos:"C", detalhe:"C", rota:"R", rres:"R", rext:"R", rotas:"R"};
+const modOf = {hub:"H", prazo:"H", perfil:"H", tabela:"H", conta:"H", gestor:"G", gmot:"G", gitem:"G", gequipe:"G", gprazo:"G", inicio:"C", nova:"C", escanear:"C", codigos:"C", detalhe:"C", rota:"R", rres:"R", rext:"R", rotas:"R"};
+const ICON_CONT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE600" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 -1.5)"><path d="M7 15V9h8v6 M7 9l2-2.5h8L15 9 M15 15l2-2.5v-6"/><path d="M2.5 15h17v6.5h-17z M11 15v6.5 M2.5 15l2-2.5H7 M17 12.5h4.5L19.5 15 M21.5 12.5v6.5l-2 2.5"/></g></svg>';
 const ICON_BOX = '<svg width="20" height="20" viewBox="0 0 30 30"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9" fill="none" stroke="#FFE600" stroke-width="2.6" stroke-linejoin="round"/></svg>';
-const titleOf = {prazo:"Prazo da rota (OR)", perfil:"Meu perfil", tabela:"Tabela de valores", conta:"Dados da minha conta", entrar:"Bipou", senha:"Senha nova", gestor:"Painel do gestor", gmot:"Painel do gestor", gitem:"Painel do gestor", gequipe:"Equipe", rota:"Cálculo de rota", rres:"Cálculo de rota", rext:"Extrato", rotas:"Minhas rotas"};
+const titleOf = {gprazo:"Prazo das rotas", prazo:"Prazo da rota (OR)", perfil:"Meu perfil", tabela:"Tabela de valores", conta:"Dados da minha conta", entrar:"Bipou", senha:"Senha nova", gestor:"Painel do gestor", gmot:"Painel do gestor", gitem:"Painel do gestor", gequipe:"Equipe", rota:"Cálculo de rota", rres:"Cálculo de rota", rext:"Extrato", rotas:"Minhas rotas"};
 function go(v){
   fecharFaixa();
   if (v === "escanear" && !active()){
@@ -931,7 +950,7 @@ function go(v){
   }
   // Precisa entrar na conta (a não ser que tenha escolhido usar sem conta).
   if (sb && !usuario && !semConta && v !== "entrar" && v !== "senha") v = "entrar";
-  if ((v === "gestor" || v === "gmot" || v === "gitem" || v === "gequipe") && !ehGestor()) v = "hub";
+  if ((v === "gestor" || v === "gmot" || v === "gitem" || v === "gequipe" || v === "gprazo") && !ehGestor()) v = "hub";
   if (!lastCfg.motorista && v !== "bemvindo" && v !== "entrar" && v !== "senha") v = "bemvindo";
   if (v === "rres" && current !== "rext" && current !== "rres") rresFrom = (current === "rotas") ? "rotas" : "rota";
   current = v;
@@ -943,7 +962,7 @@ function go(v){
   $("navH").hidden = v === "entrar" || v === "senha" || (v === "bemvindo" && !lastCfg.motorista); $("navC").hidden = $("navR").hidden = $("navG").hidden = true;
   document.querySelectorAll(".navbtn").forEach(b => b.dataset.v === navOf[v] ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   const isR = modOf[v] === "R";
-  $("hIcon").innerHTML = isR ? "$" : ICON_BOX;
+  $("hIcon").innerHTML = isR ? "$" : modOf[v] === "C" ? ICON_CONT : ICON_BOX;
   $("hTitle").textContent = v === "bemvindo" && lastCfg.motorista ? "Editar perfil" : (titleOf[v] || "Bipou");
   if (v === "hub") renderHub();
   if (v === "perfil") renderPerfil();
@@ -958,6 +977,7 @@ function go(v){
   if (v === "gmot") renderGMot();
   if (v === "gitem") renderGItem();
   if (v === "gequipe") renderEquipe();
+  if (v === "gprazo") renderGPrazo();
   window.scrollTo(0,0);
   if (v === "escanear"){ renderScanHead(); startCamera(); } else stopCamera();
   if (v === "inicio") renderHome();
@@ -1078,6 +1098,7 @@ $("goRota").addEventListener("click", () => go("rota"));
 $("goPrazo").addEventListener("click", () => go("prazo"));
 $("rHist").addEventListener("click", () => go("rotas"));
 $("gEquipeBtn").addEventListener("click", () => go("gequipe"));
+$("gPrazoBtn").addEventListener("click", () => go("gprazo"));
 $("hubPrazo").addEventListener("click", () => go("prazo"));
 $("btnEditNome").addEventListener("click", () => go("perfil"));
 $("btnContinuar").addEventListener("click", () => go("escanear"));
@@ -1132,7 +1153,9 @@ function renderPerfil(){
   const v = document.createElement("span"); v.className = "l"; v.textContent = veicMaisUsado(); b.appendChild(v);
   const nR = rotas.length, nP = scans.length, me = mesesDeEntrega();
   $("pRotas").textContent = fmtNum(nR); $("pPac").textContent = fmtNum(nP);
-  $("pTempo").textContent = me == null ? "–" : me < 12 ? me + "m" : Math.floor(me / 12) + "a" + (me % 12 ? " " + (me % 12) + "m" : "");
+  const anos = me == null ? 0 : Math.floor(me / 12);
+  const tp = $("pTempo"); tp.textContent = me == null ? "–" : String(me < 12 ? me : anos);
+  if (me != null){ const u = document.createElement("small"); u.className = "un"; u.textContent = me < 12 ? (me === 1 ? " mês" : " meses") : (anos === 1 ? " ano" : " anos"); tp.appendChild(u); }
   // Conquistas: a maior de cada tipo, ou a próxima (apagadinha)
   const box = $("pAch"); box.textContent = "";
   const conq = (ic, metas, val, nome) => {
@@ -1252,14 +1275,23 @@ const dur = m => { m = Math.round(Math.abs(m)); const h = Math.floor(m / 60), r 
 const agoraMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
 function lerPrazo(){ const p = store.get("xpt-prazo", null); return p && p.day === today() ? p : {day:today(), inicio:"", entrega:"", pac:null}; }
 let prazo = lerPrazo();
-const salvarPrazo = () => store.set("xpt-prazo", prazo);
+// Guarda no celular e, com login, manda para a nuvem (o gestor vê o prazo de cada um).
+let prazoTimer = null;
+const salvarPrazo = () => {
+  store.set("xpt-prazo", prazo);
+  clearTimeout(prazoTimer);
+  prazoTimer = setTimeout(() => {
+    if (!sb || !usuario || !navigator.onLine) return;
+    sb.from("prazos").upsert({user_id:usuario.id, dia:prazo.day, inicio:prazo.inicio || "", entrega:prazo.entrega || "", motorista:lastCfg.motorista || ""}, {onConflict:"user_id,dia"}).then(() => {}, () => {});
+  }, 800);
+};
 // Cidade e pacotes de hoje: da contagem (leitura mais recente) ou do cálculo de rota.
 function rotaDeHoje(){
   const td = today();
   const ses = sessions.filter(x => x.day === td && (x.cidades || []).length).sort((a, b) => b.createdAt - a.createdAt)[0];
-  if (ses){ const n = scansOf(ses.id).length; if (n) return {cidade:ses.cidades[0], pac:n, origem:"Da sua contagem de hoje"}; }
+  if (ses){ const n = scansOf(ses.id).length; if (n) return {cidade:ses.cidades[0], pac:n, origem:"Da contagem de hoje"}; }
   const r = rotas.filter(x => x.day === td && (x.cidades || []).length).sort((a, b) => b.createdAt - a.createdAt)[0];
-  if (r) return {cidade:r.cidades[0], pac:r.pacotes || null, origem:"Do seu cálculo de rota de hoje"};
+  if (r) return {cidade:r.cidades[0], pac:r.pacotes || null, origem:"Do cálculo de rota"};
   return null;
 }
 function estadoPrazo(){
@@ -1294,6 +1326,7 @@ function renderPrazo(){
   $("pzPlan").hidden = $("pzAviso").hidden = !temPlano;
   $("pzSem").hidden = !(e && !temPlano);
   $("pzVoltar").hidden = true;
+  $("pzApagar").hidden = !e;
   if (!temPlano) return;
   const naCidade = viag === 0;
   const sugerido = e.ini + viag + FOLGA_MIN;
@@ -1323,9 +1356,12 @@ $("pzAgora").addEventListener("click", () => { prazo.inicio = m2hm(agoraMin()); 
 $("pzEnt").addEventListener("change", () => { prazo.entrega = $("pzEnt").value; salvarPrazo(); renderPrazo(); });
 $("pzPac").addEventListener("input", () => { $("pzPac").style.width = Math.max(2, String($("pzPac").value).length) + 0.4 + "ch"; });
 $("pzPac").addEventListener("change", () => { const n = Math.round(Number($("pzPac").value)); prazo.pac = n > 0 ? n : null; salvarPrazo(); renderPrazo(); });
+$("pzApagar").addEventListener("click", () => confirmar("Apagar o prazo de hoje?", "O horário de início e o que você mudou no quadro serão apagados. Você pode marcar de novo depois.", () => {
+  prazo = {day:today(), inicio:"", entrega:"", pac:null}; salvarPrazo(); renderPrazo(); renderHubPrazo();
+}, "Sim, apagar"));
 $("pzVoltar").addEventListener("click", () => { prazo.entrega = ""; salvarPrazo(); renderPrazo(); });
 // Atualiza o "faltam" só enquanto a tela está aberta (uma vez por minuto, não gasta bateria).
-setInterval(() => { if (document.hidden) return; if (current === "prazo") renderPrazo(); else if (current === "hub") renderHubPrazo(); }, 60000);
+setInterval(() => { if (document.hidden) return; if (current === "prazo") renderPrazo(); else if (current === "hub") renderHubPrazo(); else if (current === "gprazo") renderGPrazo(); }, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden){ if (current === "prazo") renderPrazo(); else if (current === "hub") renderHubPrazo(); } });
 
 /* ---------- Nova leitura ---------- */
@@ -2432,8 +2468,8 @@ function renderSyncBanner(){
   b.textContent = "";
   if (semConta && !usuario){
     b.className = "sync-banner info"; b.hidden = false;
-    const t = document.createElement("span"); t.textContent = "Você está usando sem conta. Entre para guardar seu histórico na nuvem.";
-    const btn = document.createElement("button"); btn.type = "button"; btn.className = "link-btn"; btn.textContent = "Entrar";
+    const t = document.createElement("span"); t.textContent = "Você está sem login.";
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "link-btn"; btn.textContent = "Fazer login";
     btn.addEventListener("click", () => { semConta = false; try { localStorage.removeItem("xpt-semconta"); } catch(e){} go("entrar"); });
     b.append(t, btn); return;
   }
@@ -2828,6 +2864,42 @@ $("gmWa").addEventListener("click", () => {
   const nome = "Bipou_" + (clean((x.p.nome || "motorista").split(" ")[0]) || "motorista") + "_" + gDados.de + "_a_" + gDados.ate + ".csv";
   deliver(nome, new Blob(["﻿" + csv], {type:"text/csv"}), "share", "Bipou · " + (x.p.nome || "") + " · " + gDados.nome);
 });
+async function renderGPrazo(){
+  const box = $("gzLista");
+  $("gzHoje").textContent = "Hoje · " + m2hm(agoraMin());
+  if (!box.childNodes.length) box.textContent = "Carregando…";
+  try {
+    const [pf, pz] = await Promise.all([
+      sb.from("perfis").select("user_id,nome,papel,ativo").order("nome"),
+      sb.from("prazos").select("user_id,inicio").eq("dia", today())]);
+    if (pf.error) throw pf.error;
+    if (pz.error) throw pz.error;
+    const ini = {}; (pz.data || []).forEach(x => { if (x.inicio) ini[x.user_id] = x.inicio; });
+    const agora = agoraMin();
+    const lista = (pf.data || []).filter(p => p.ativo && (p.papel !== "gestor" || ini[p.user_id])).map(p => {
+      const i = hm2m(ini[p.user_id]); if (i == null) return {p, falta:null};
+      let a = agora; if (a < i - 60) a += 1440;
+      return {p, i, fim:i + OR_MIN, falta:i + OR_MIN - a};
+    });
+    // Atrasados primeiro, depois quem tem menos tempo; quem não marcou fica no fim.
+    lista.sort((x, y) => (x.falta == null) - (y.falta == null) || (x.falta - y.falta) || String(x.p.nome).localeCompare(String(y.p.nome)));
+    box.textContent = "";
+    if (!lista.length){ box.textContent = "Nenhum motorista na equipe ainda."; return; }
+    lista.forEach(x => {
+      const r = document.createElement("div"); r.className = "gz-row";
+      const top = document.createElement("div"); top.className = "gz-top";
+      const n = document.createElement("b"); n.textContent = x.p.nome || "Sem nome";
+      const pl = document.createElement("span"); const sub = document.createElement("span"); sub.className = "gz-sub";
+      if (x.falta == null){ pl.className = "gz-pill n"; pl.textContent = "–"; sub.textContent = "Não marcou o início"; }
+      else {
+        pl.className = "gz-pill " + (x.falta < 0 ? "r" : x.falta < 60 ? "a" : "g");
+        pl.textContent = x.falta < 0 ? "passou " + dur(x.falta) : "faltam " + dur(x.falta);
+        sub.textContent = "Iniciou " + m2hm(x.i) + " · prazo " + m2hm(x.fim);
+      }
+      top.append(n, pl); r.append(top, sub); box.appendChild(r);
+    });
+  } catch(e){ box.textContent = /prazos/.test(String(e && e.message)) ? "Falta rodar o SQL do prazo no Supabase." : msgErro(e); }
+}
 async function renderEquipe(){
   const box = $("geLista"); box.textContent = "Carregando…";
   try {
