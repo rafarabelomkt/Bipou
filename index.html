@@ -655,7 +655,7 @@ div.pit{cursor:default}
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 27</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 28</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
@@ -1279,7 +1279,7 @@ const entreMin = (a, b) => { const k = [a, b].sort().join("|"); return ENTRE_MIN
 const nomeCurto = c => c.replace(" (distrito)", "").replace(" do Tocantins", "");
 // Tempo de viagem de Porto Nacional até cada cidade (conferido no Google Maps pelo Rafael).
 const VIAGEM_MIN = {"Porto Nacional":0, "Nova Pinheirópolis (distrito)":15, "Monte do Carmo":40, "Fátima":60, "Oliveira de Fátima":60, "Silvanópolis":60,
-  "Luzimangues (distrito)":65, "Nova Rosalândia":65, "Santa Rita do Tocantins":65, "Santa Rosa do Tocantins":80, "Cristalândia":100, "Chapada da Natividade":120, "Natividade":132};
+  "Luzimangues (distrito)":65, "Nova Rosalândia":65, "Rosalândia (distrito)":80, "Santa Rita do Tocantins":65, "Santa Rosa do Tocantins":80, "Cristalândia":100, "Chapada da Natividade":120, "Natividade":132};
 const hm2m = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
 const m2hm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ":" + pad(m % 60); };
 const dur = m => { m = Math.round(Math.abs(m)); const h = Math.floor(m / 60), r = m % 60; return h ? h + "h" + (r ? pad(r) : "") : r + " min"; };
@@ -2034,6 +2034,7 @@ const CIDADES = [
   {n:"Nova Rosalândia", c:[-10.5651, -48.9125]},
   {n:"Oliveira de Fátima", c:[-10.7070, -48.9086]},
   {n:"Porto Nacional", km:0},
+  {n:"Rosalândia (distrito)", c:[-10.5770, -49.0145]},
   {n:"Santa Rita do Tocantins", c:[-10.8617, -48.9161]},
   {n:"Santa Rosa do Tocantins", c:[-11.4474, -48.1216]},
   {n:"Silvanópolis", c:[-11.1471, -48.1694]}
