@@ -32,8 +32,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);fo
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--yellow)}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--yellow);padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:10px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .top svg{flex:none}
-.top h1{margin:0;font-size:1.15rem;font-weight:600;color:var(--blue);letter-spacing:-.01em}
-.top .sub{margin-left:auto;font-size:.8rem;font-weight:600;color:var(--blue);background:rgba(255,255,255,.55);padding:4px 10px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50%}
+.top h1{margin:0;white-space:nowrap;min-width:0;font-size:1.15rem;font-weight:600;color:var(--blue);letter-spacing:-.01em}
+@media (max-width:360px){.top{gap:8px}.top h1{font-size:1.04rem}.top .sub{font-size:.74rem;padding:4px 8px}}
+.top .sub{margin-left:auto;font-size:.8rem;font-weight:600;color:var(--blue);background:rgba(255,255,255,.55);padding:4px 10px;border-radius:999px;white-space:nowrap;flex:none}
 main{padding-block:16px calc(var(--nav-h) + 24px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:640px;margin:0 auto}
 .view{display:flex;flex-direction:column;gap:16px}
 .card{background:var(--surface);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:16px;box-shadow:0 1px 2px rgba(31,34,48,.06)}
@@ -494,6 +495,10 @@ body.no-top main{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 12px))
 @keyframes lhLane{to{transform:translateX(-40px)}}
 @keyframes lhBob{to{transform:translateY(-1.2px)}}
 @media (prefers-reduced-motion:reduce){.login-hero .spin,.login-hero #lh-lane,.login-hero #lh-van,.login-hero #lh-blob{animation:none}}
+.pv{gap:8px}.pv h3{margin:0;font-size:1.05rem;font-weight:600;color:var(--blue);letter-spacing:-.015em}
+.pv p,.pv li{margin:0;font-size:.95rem;line-height:1.5;color:var(--ink);text-wrap:pretty}
+.pv ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.row2.col{grid-template-columns:1fr}
 .login-hero{border-radius:22px;background:var(--yellow);overflow:hidden;height:150px;position:relative}
 .login-hero svg{position:absolute;inset:0;width:100%;height:100%}
 
@@ -985,10 +990,21 @@ body.no-top main{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 12px))
     <div class="plist">
       <button type="button" class="pit" data-ajuda="contar"><span class="pic" style="background:var(--blue-soft)">📦</span><span class="ptx"><b>Como contar pacotes</b><span>Passo a passo da leitura</span></span><span class="chev">›</span></button>
       <button type="button" class="pit" data-ajuda="valor"><span class="pic" style="background:#FFF6B3">🧮</span><span class="ptx"><b>Como o valor é calculado</b><span>Distância, veículo e pacotes</span></span><span class="chev">›</span></button>
-      <button type="button" class="pit" data-ajuda="dados"><span class="pic" style="background:var(--ok-bg)">🛡️</span><span class="ptx"><b>Privacidade e seus dados</b><span>Onde ficam e como apagar</span></span><span class="chev">›</span></button>
+      <button type="button" class="pit" id="pPriv"><span class="pic" style="background:var(--ok-bg)">🛡️</span><span class="ptx"><b>Privacidade e seus dados</b><span>Onde ficam e como apagar</span></span><span class="chev">›</span></button>
       <button type="button" class="pit red" id="btnSair"><span class="pic" style="background:var(--err-bg)">🚪</span><span class="ptx"><b>Sair da conta</b></span></button>
+      <button type="button" class="pit red" id="btnApagarConta"><span class="pic" style="background:var(--err-bg)">🗑️</span><span class="ptx"><b>Apagar minha conta</b><span>Apaga do celular e da nuvem</span></span></button>
     </div>
     <p class="hub-credit" style="padding-top:8px">Aplicativo desenvolvido por Rafael Rabelo</p>
+  </section>
+
+  <!-- PRIVACIDADE -->
+  <section class="view" id="v-privacidade" hidden>
+    <div class="phead w"><div class="pt"><h2>Privacidade</h2><p>Seus dados no Bipou</p></div><svg class="ilu" aria-hidden="true"><use href="#ilu-perfil"/></svg></div>
+<div class="card pv"><h3>O que o Bipou guarda</h3><ul><li>Seu nome, veículo, como você trabalha, quando começou e, se quiser, WhatsApp e foto.</li><li>O e-mail da sua conta.</li><li>Os códigos dos pacotes que você lê, com dia e hora.</li><li>Suas leituras, rotas calculadas e o horário de início do prazo.</li></ul></div>
+<div class="card pv"><h3>Onde fica guardado</h3><p>No seu celular e na sua conta do Bipou na nuvem, protegidos pela sua senha. Se você usa sem conta, fica só no celular.</p></div>
+<div class="card pv"><h3>Quem vê</h3><ul><li>Só você vê os seus dados.</li><li>Se você faz parte de uma equipe, o gestor dela vê seu perfil, suas leituras, códigos, rotas e prazo.</li><li>O Bipou não vende seus dados e não usa para propaganda.</li></ul></div>
+<div class="card pv"><h3>Câmera e localização</h3><ul><li>A câmera serve só para ler os códigos. Nenhuma foto ou vídeo é guardado ou enviado.</li><li>O Bipou não usa a sua localização.</li></ul></div>
+<div class="card pv"><h3>Como apagar</h3><p>Em <b>Perfil › Apagar minha conta</b> você apaga sua conta e tudo o que está nela, do celular e da nuvem, na hora. Isso não tem volta.</p><p>Se você usa sem conta, é só apagar os dados do aplicativo no celular ou desinstalar.</p></div>
   </section>
 
   <!-- PRAZO DA ROTA (OR) -->
@@ -1133,7 +1149,7 @@ body.no-top main{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 12px))
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 33</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 34</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
@@ -1410,11 +1426,11 @@ function toast(msg){ const t = $("toast"); t.textContent = msg; t.hidden = false
 /* ---------- Navegação ---------- */
 let current = "hub", detailId = null, rresFrom = "rota";
 let confirmYes = null;
-function confirmar(titulo, msg, onYes, sim){ $("mNo").hidden = false; $("mTitle").textContent = titulo; $("mMsg").textContent = msg; $("mYes").textContent = sim || "Sim, alterar"; $("mYes").className = "btn " + (sim && /apagar/i.test(sim) ? "danger" : "primary"); confirmYes = onYes; $("modal").hidden = false; $("mNo").focus(); }
+function confirmar(titulo, msg, onYes, sim){ $("mNo").hidden = false; $("mTitle").textContent = titulo; $("mMsg").textContent = msg; $("mYes").textContent = sim || "Sim, alterar"; $("mYes").className = "btn " + (sim && /apagar/i.test(sim) ? "danger" : "primary"); $("mYes").parentNode.classList.toggle("col", !!sim && sim.length > 16); confirmYes = onYes; $("modal").hidden = false; $("mNo").focus(); }
 function aviso(titulo, msg){ confirmar(titulo, msg, null, "Entendi"); $("mNo").hidden = true; }
 $("mYes").addEventListener("click", () => { $("modal").hidden = true; const f = confirmYes; confirmYes = null; if (f) f(); });
 $("mNo").addEventListener("click", () => { $("modal").hidden = true; confirmYes = null; });
-const parentOf = {prazo:"hub", perfil:"hub", tabela:"perfil", conta:"perfil", gestor:"hub", gmot:"gestor", gitem:"gmot", gequipe:"gestor", gprazo:"gestor", senha:"conta", bemvindo:"perfil", inicio:"hub", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"codigos", rota:"hub", rext:"rres", rotas:"rota"};
+const parentOf = {privacidade:"perfil", prazo:"hub", perfil:"hub", tabela:"perfil", conta:"perfil", gestor:"hub", gmot:"gestor", gitem:"gmot", gequipe:"gestor", gprazo:"gestor", senha:"conta", bemvindo:"perfil", inicio:"hub", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"codigos", rota:"hub", rext:"rres", rotas:"rota"};
 function voltar(){
   if (!$("modal").hidden){ $("modal").hidden = true; confirmYes = null; return; }
   const alvo = current === "rres" ? rresFrom : (parentOf[current] || "hub");
@@ -1428,14 +1444,14 @@ window.addEventListener("popstate", () => {
   histPushed = false;
   if (current !== "hub"){ voltar(); if (current !== "hub"){ try { history.pushState({bipou:"app"}, ""); histPushed = true; } catch(e){} } }
 });
-const views = ["entrar","senha","gestor","gmot","gitem","gequipe","gprazo","hub","prazo","perfil","tabela","conta","bemvindo","inicio","nova","escanear","codigos","detalhe","rota","rres","rext","rotas"];
+const views = ["privacidade","entrar","senha","gestor","gmot","gitem","gequipe","gprazo","hub","prazo","perfil","tabela","conta","bemvindo","inicio","nova","escanear","codigos","detalhe","rota","rres","rext","rotas"];
 // Um menu só, igual em todas as telas: marca a parte do app em que a pessoa está.
-const navOf = {hub:"hub", gestor:"hub", gmot:"hub", gitem:"hub", gequipe:"hub", gprazo:"hub", prazo:"prazo", perfil:"perfil", tabela:"perfil", conta:"perfil", bemvindo:"perfil", senha:"perfil",
+const navOf = {privacidade:"perfil", hub:"hub", gestor:"hub", gmot:"hub", gitem:"hub", gequipe:"hub", gprazo:"hub", prazo:"prazo", perfil:"perfil", tabela:"perfil", conta:"perfil", bemvindo:"perfil", senha:"perfil",
   inicio:"inicio", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"inicio", rota:"rota", rres:"rota", rext:"rota", rotas:"rota"};
 const modOf = {hub:"H", prazo:"H", perfil:"H", tabela:"H", conta:"H", gestor:"G", gmot:"G", gitem:"G", gequipe:"G", gprazo:"G", inicio:"C", nova:"C", escanear:"C", codigos:"C", detalhe:"C", rota:"R", rres:"R", rext:"R", rotas:"R"};
 const ICON_CONT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE600" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 -1.5)"><path d="M7 15V9h8v6 M7 9l2-2.5h8L15 9 M15 15l2-2.5v-6"/><path d="M2.5 15h17v6.5h-17z M11 15v6.5 M2.5 15l2-2.5H7 M17 12.5h4.5L19.5 15 M21.5 12.5v6.5l-2 2.5"/></g></svg>';
 const ICON_BOX = '<svg width="20" height="20" viewBox="0 0 30 30"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9" fill="none" stroke="#FFE600" stroke-width="2.6" stroke-linejoin="round"/></svg>';
-const titleOf = {gprazo:"Prazo das rotas", prazo:"Prazo da rota (OR)", perfil:"Meu perfil", tabela:"Tabela de valores", conta:"Dados da minha conta", entrar:"Bipou", senha:"Senha nova", gestor:"Painel do gestor", gmot:"Painel do gestor", gitem:"Painel do gestor", gequipe:"Equipe", rota:"Cálculo de rota", rres:"Cálculo de rota", rext:"Extrato", rotas:"Minhas rotas"};
+const titleOf = {privacidade:"Privacidade", inicio:"Contagem", nova:"Nova leitura", escanear:"Contagem", codigos:"Meus códigos", detalhe:"Leitura", gprazo:"Prazo das rotas", prazo:"Prazo da rota (OR)", perfil:"Meu perfil", tabela:"Tabela de valores", conta:"Dados da minha conta", entrar:"Bipou", senha:"Senha nova", gestor:"Painel do gestor", gmot:"Painel do gestor", gitem:"Painel do gestor", gequipe:"Equipe", rota:"Cálculo de rota", rres:"Cálculo de rota", rext:"Extrato", rotas:"Minhas rotas"};
 function go(v){
   fecharFaixa();
   if (v === "escanear" && !active()){
@@ -1668,7 +1684,7 @@ function renderPerfil(){
   conq("🛣️", [10, 50, 100, 250, 500, 1000], nR, m => fmtNum(m) + " rotas");
   conq("⭐", [1, 2, 3, 5, 10, 15, 20], me == null ? 0 : Math.floor(me / 12), m => m + (m === 1 ? " ano" : " anos") + " de entregas");
   $("pContaSub").textContent = usuario ? (usuario.email || "") : "Usando sem conta";
-  $("btnSair").hidden = !usuario;
+  $("btnSair").hidden = !usuario; $("btnApagarConta").hidden = !usuario;
   renderSomPerfil();
 }
 function renderSomPerfil(){ const sw = $("pSomSw"); sw.textContent = somOn ? "Ligado" : "Desligado"; sw.className = "sw" + (somOn ? " on" : ""); }
@@ -1679,7 +1695,7 @@ $("pSom").addEventListener("click", () => { $("btnSom").click(); renderSomPerfil
 const AJUDA = {
   contar: ["Como contar pacotes", "1. Na tela inicial, toque em Contagem de pacotes.\n2. Toque em Nova leitura, escolha a cidade e escreva a grade.\n3. Aponte a câmera para o código do pacote. Verde e vibração curta: contou. Vermelho e vibração longa: esse pacote já foi lido.\n4. Ao terminar, toque em Encerrar e envie a relação pelo WhatsApp."],
   valor: ["Como o valor é calculado", "1. A distância é em linha reta, saindo de Porto Nacional até a cidade mais longe da rota, ida e volta.\n2. Essa distância cai em uma faixa da tabela (até 100 km, até 150 km...) e cada veículo tem seu valor.\n3. Passeio e Utilitário ganham também por pacote: a quantidade total define o preço de todos os pacotes.\nVeja os valores em Perfil > Tabela de valores."],
-  dados: ["Privacidade e seus dados", "Seus pacotes, leituras e rotas ficam no celular e na sua conta do Bipou, protegidos pela sua senha.\nSó você vê os seus dados. Se você fizer parte de uma equipe, o gestor dela vê o resumo do seu trabalho.\nPara apagar tudo, fale com o Rafael Rabelo, que remove a sua conta."]
+  dados: ["Privacidade e seus dados", "Seus pacotes, leituras e rotas ficam no celular e na sua conta do Bipou, protegidos pela sua senha.\nSó você vê os seus dados. Se você fizer parte de uma equipe, o gestor dela vê o resumo do seu trabalho.\nPara apagar tudo, vá em Perfil › Apagar minha conta."]
 };
 document.querySelectorAll("[data-ajuda]").forEach(b => b.addEventListener("click", () => { const a = AJUDA[b.dataset.ajuda]; aviso(a[0], a[1]); }));
 // Foto do perfil: diminui no próprio celular antes de guardar
@@ -3209,6 +3225,22 @@ $("nsForm").addEventListener("submit", async ev => {
     if (error) throw error;
     $("nsSenha").value = ""; toast("Senha nova salva."); go(lastCfg.motorista ? (senhaDoPerfil ? "perfil" : "hub") : "bemvindo");
   } catch(e){ $("nsMsg").textContent = msgErro(e); $("nsMsg").hidden = false; }
+});
+$("pPriv").addEventListener("click", () => go("privacidade"));
+$("btnApagarConta").addEventListener("click", () => {
+  confirmar("Apagar a sua conta?",
+    "Atenção: você não vai sair da sua conta, vai APAGAR a sua conta. Seu perfil, pacotes, leituras e rotas serão apagados para sempre, deste celular e da nuvem. Isso não tem volta.\n\nSe você quer só sair da conta, toque em Não e use a opção Sair da conta.",
+    async () => {
+      toast("Apagando a sua conta…");
+      try {
+        const {error} = await sb.rpc("apagar_minha_conta");
+        if (error) throw error;
+      } catch(e){ aviso("Não foi possível apagar", "Confira a internet e tente de novo. " + msgErro(e)); return; }
+      try { await sb.auth.signOut(); } catch(e){}
+      usuario = null; limparLocal(); store.set("xpt-owner", null);
+      try { localStorage.removeItem("xpt-foto"); } catch(e){}
+      go("entrar"); aviso("Conta apagada", "Sua conta e todos os seus dados foram apagados.");
+    }, "Sim, apagar minha conta");
 });
 $("btnSair").addEventListener("click", () => {
   const n = totalPendente(diferencas());
