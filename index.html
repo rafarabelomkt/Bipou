@@ -207,7 +207,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 .hicon{width:30px;height:30px;border-radius:7px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none;color:var(--yellow);font:900 15px var(--f-body)}
 /* Abertura animada: a Fiorino chega, mostra o nome e vai embora */
 .splash{position:fixed;inset:0;z-index:100;background:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:6vh;box-sizing:border-box;cursor:pointer;overflow:hidden}
-.sp-stage{width:min(100vw,460px);aspect-ratio:360/240}
+.sp-stage{width:min(100vw,460px);aspect-ratio:360/240;visibility:hidden}
 .sp-stage svg{width:100%;height:100%;display:block;overflow:visible}
 .sp-name{font-weight:900;font-size:48px;line-height:1;color:var(--blue);letter-spacing:-.01em;display:flex;margin-top:14px}
 .sp-name span{display:inline-block;opacity:0}
@@ -656,7 +656,7 @@ div.pit{cursor:default}
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 30</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 31</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
@@ -3007,8 +3007,6 @@ async function iniciarConta(){
 }
 
 /* ---------- Abertura ---------- */
-initWorker(); initDetector();
-if (sb) iniciarConta(); else go("hub");
 // Abertura: a Fiorino chega, o nome aparece, ela arranca e o app abre (~3,7 s). Um toque pula.
 (function(){
   const sp = $("splash"); if (!sp) return;
@@ -3021,43 +3019,53 @@ if (sb) iniciarConta(); else go("hub");
   const rodas = [...sp.querySelectorAll("#sp-wheelB .spin, #sp-wheelF .spin")];
   // faixas sobrando dos lados, para telas largas
   const faixa = g("lane"); [-480, 480].forEach(dx => { const c = faixa.cloneNode(true); c.removeAttribute("id"); c.setAttribute("transform", "translate(" + dx + " 0)"); faixa.appendChild(c); });
-  const letras = [...sp.querySelectorAll("#spName span")], nome = $("spName"), frase = $("spTag");
+  const stage = sp.querySelector(".sp-stage"), letras = [...sp.querySelectorAll("#spName span")], nome = $("spName"), frase = $("spTag");
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), pr = (t, a, b) => cl((t - a) / (b - a));
   const back = (x, c = 1.4) => 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
   const out3 = x => 1 - Math.pow(1 - x, 3), in2 = x => x * x, sen = x => -(Math.cos(Math.PI * x) - 1) / 2;
   const ESC = "translate(180 196) scale(.8) translate(-180 -196)";
   const quadro = t => {
     const cena = out3(pr(t, 0, .35));
-    const chega = back(pr(t, 0, .5), 1.1);
+    const chega = back(pr(t, 0, .85), 1.05);
     const anda = sen(pr(t, 2.55, 2.95)) * 10, dispara = in2(pr(t, 2.95, 3.35)) * 420;
-    const x = -150 * (1 - chega) + anda + dispara;
-    const agacha = Math.sin(pr(t, .38, .7) * Math.PI) * 1.6, empina = -Math.sin(pr(t, 2.9, 3.2) * Math.PI) * 2;
-    const respira = t > .7 && t < 2.95 ? Math.sin((t - .7) * 2 * Math.PI * 2.2) * .8 : 0;
+    const x = -400 * (1 - chega) + anda + dispara;
+    const agacha = Math.sin(pr(t, .7, 1.05) * Math.PI) * 1.6, empina = -Math.sin(pr(t, 2.9, 3.2) * Math.PI) * 2;
+    const respira = t > 1.05 && t < 2.95 ? Math.sin((t - 1.05) * 2 * Math.PI * 2.2) * .8 : 0;
     vanMove.setAttribute("transform", "translate(" + x + " 0) " + ESC);
     shadow.setAttribute("transform", "translate(" + x + " 0) " + ESC);
     speed.setAttribute("transform", "translate(" + x + " 0) " + ESC);
     corpo.forEach(el => el.setAttribute("transform", "translate(0 " + (respira + agacha * .5) + ") rotate(" + (agacha + empina) + " 180 196)"));
-    speed.style.opacity = (t < .3 ? 0 : t < 2.95 ? .6 + .4 * Math.abs(Math.sin(t * 7)) : 1) * (1 - pr(t, 3.15, 3.35));
+    speed.style.opacity = (t < .05 ? 0 : t < 2.95 ? .6 + .4 * Math.abs(Math.sin(t * 7)) : 1) * (1 - pr(t, 3.15, 3.35));
     rodas.forEach(r => r.setAttribute("transform", "rotate(" + ((t * 210 + x) / 16 * 57.3) + ")"));
     lane.setAttribute("transform", "translate(" + (-((t * 210) % 40)) + " 0)");
-    const fb = back(pr(t, .15, .6), 1.6);
+    const fb = back(pr(t, .3, .8), 1.6);
     blob.setAttribute("transform", "translate(180 150) scale(" + ((.6 + .4 * fb) * .85) + ") translate(-180 -150)");
-    letras.forEach((l, i) => { const f = pr(t, .55 + i * .07, .8 + i * .07); l.style.opacity = out3(f); l.style.transform = "translateY(" + ((1 - back(f, 2)) * 16) + "px)"; });
+    letras.forEach((l, i) => { const f = pr(t, .85 + i * .07, 1.1 + i * .07); l.style.opacity = out3(f); l.style.transform = "translateY(" + ((1 - back(f, 2)) * 16) + "px)"; });
     const someTxt = out3(pr(t, 2.5, 3.05));
     nome.style.opacity = 1 - someTxt;
-    frase.style.opacity = out3(pr(t, .95, 1.25)) * (1 - someTxt);
+    frase.style.opacity = out3(pr(t, 1.25, 1.55)) * (1 - someTxt);
     const acaba = out3(pr(t, 3.25, 3.65));
     road.style.opacity = lane.style.opacity = cena * (1 - acaba);
     blob.style.opacity = cl(fb) * (1 - acaba);
     sp.style.opacity = 1 - out3(pr(t, 3.45, 3.75));
   };
   window.__spQuadro = quadro;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { quadro(1.6); sp.addEventListener("click", fim); setTimeout(fim, 1400); return; }
-  const t0 = performance.now(); const loop = now => { const t = (now - t0) / 1000; quadro(Math.min(t, 3.8)); if (t < 3.8 && sp.parentNode) requestAnimationFrame(loop); else fim(); };
-  quadro(0); requestAnimationFrame(loop);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { quadro(1.6); stage.style.visibility = "visible"; sp.addEventListener("click", fim); setTimeout(fim, 1400); return; }
+  // Relógio próprio: se o celular engasgar enquanto o app carrega, a animação espera em vez de pular pedaço.
+  let t = 0, antes = 0;
+  const loop = now => {
+    if (antes) t += Math.min((now - antes) / 1000, 1 / 30);
+    antes = now; quadro(Math.min(t, 3.8));
+    if (t < 3.8 && sp.parentNode) requestAnimationFrame(loop); else fim();
+  };
+  quadro(0); stage.style.visibility = "visible";
+  // começa só depois que a tela já apareceu de verdade (2 quadros + um respiro)
+  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => requestAnimationFrame(loop), 120)));
   sp.addEventListener("click", fim);
-  setTimeout(fim, 4200);
+  setTimeout(fim, 9000);
 })();
+initWorker(); initDetector();
+if (sb) iniciarConta(); else go("hub");
 window.__xpt = {handleCode: v => handleCode(v, "manual")};
 if ("serviceWorker" in navigator && location.protocol === "https:" && !window.claude){
   navigator.serviceWorker.register("sw.js").catch(() => {});
