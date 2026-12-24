@@ -49,7 +49,7 @@ input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 
 .cities{display:flex;flex-direction:column;gap:8px}
 .city-row{display:flex;gap:8px}
 .city-row button{flex:none;width:48px;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;font-size:1.3rem;color:var(--muted);cursor:pointer}
-.link-btn{align-self:flex-start;border:0;background:none;color:var(--blue);font:700 .95rem var(--f-body);padding:6px 0;cursor:pointer}
+.link-btn{align-self:flex-start;border:0;background:none;color:var(--blue);font:700 .95rem var(--f-body);padding:6px 0;cursor:pointer;min-height:44px}
 .btn{min-height:52px;border:0;border-radius:8px;font:800 1rem var(--f-body);cursor:pointer;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.primary{background:var(--yellow);color:var(--blue)}
 .btn.primary:active{background:var(--yellow-deep)}
@@ -197,7 +197,10 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 .send-lbl{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .send-hint{font-size:.8rem;color:var(--muted);text-align:center}
 .dl-row{font-size:.9rem;color:var(--muted);font-weight:600;text-align:center;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}
-.dl-row .link-btn{align-self:auto;padding:4px 2px;text-decoration:underline}
+.dl-row .link-btn{align-self:auto;padding:4px 10px;text-decoration:underline;min-width:48px}
+.dl-row .dl-l{flex-basis:100%}
+#modal .btn{white-space:nowrap;padding-left:8px;padding-right:8px}
+.earn .earn-n,.man-ok,#pzSem{text-wrap:balance}
 .credit{margin:12px 0 0;text-align:center;font-size:.72rem;color:var(--muted);opacity:.8;letter-spacing:.01em}
 
 /* Cabeçalho: ícone muda conforme o módulo */
@@ -242,10 +245,12 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 .rv span{font-size:.95rem;font-weight:800;color:#006b34}
 .rv b{font:500 2.4rem var(--f-num);color:var(--ok);font-variant-numeric:tabular-nums;line-height:1.15}
 .kvl{display:flex;flex-direction:column}
+.earn .earn-n{font-size:.9rem;font-weight:700;color:var(--ink);margin-top:6px;line-height:1.3}
+.man-ok{margin:0;padding:10px 12px;border-radius:10px;font-weight:800;font-size:1.05rem;text-align:center}.man-ok.ok{background:#E3F6EA;color:#0B7A3B}.man-ok.bad{background:#FDE8E8;color:var(--err)}
 .kvl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed var(--line);font-size:.98rem}
 .kvl div:first-child{border-top:0}
-.kvl span{color:var(--muted);font-weight:600}
-.kvl b{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.kvl span{color:var(--muted);font-weight:600;white-space:nowrap}
+.kvl b{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:pre-line}
 .rnote{background:var(--warn-bg);color:#7a4900;border-radius:8px;padding:10px 12px;font-weight:800;font-size:.9rem;text-align:center}
 .receipt{background:#fff;border-radius:6px;padding:20px 18px 26px;display:flex;flex-direction:column;gap:2px;box-shadow:0 1px 3px rgba(0,0,0,.08);position:relative}
 .receipt::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:16px;background:radial-gradient(circle at 8px 0,var(--bg) 8px,transparent 8.5px) 0 0/16px 16px repeat-x}
@@ -260,8 +265,9 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 .rlist button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
 .rlist button:first-child{border-top:0}
 .rlist button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
-.rlist .a{font-weight:800;font-size:1.02rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rlist .a{font-weight:800;font-size:1.02rem;overflow-wrap:anywhere;white-space:pre-line}
 .rlist .b{font-size:.85rem;color:var(--muted);grid-column:1}
+@media (max-width:340px){.rlist .a{font-size:.9rem}.rlist .v{font-size:1rem}}
 .rlist .v{grid-row:1/3;grid-column:2;font:600 1.1rem var(--f-num);color:var(--ok);white-space:nowrap}
 
 .hback{width:40px;height:40px;margin-left:-6px;border:0;border-radius:10px;background:rgba(255,255,255,.6);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
@@ -624,12 +630,13 @@ div.pit{cursor:default}
       </div>
     </div>
     <input type="file" id="photoIn" class="hidden-input" accept="image/*" capture="environment">
-    <details class="card manual-card">
+    <details class="card manual-card" id="manualCard">
       <summary>Digitar código manualmente</summary>
       <form class="manual" id="manualForm">
         <input type="text" id="manualIn" inputmode="numeric" placeholder="Se a etiqueta não ler" autocomplete="off">
         <button class="btn blue" type="submit">Registrar</button>
       </form>
+      <p class="man-ok" id="manOk" hidden role="status" aria-live="polite"></p>
       <p class="hint">Segue as mesmas regras da câmera: quantidade certa de números e sem repetição.</p>
       <button type="button" class="link-btn" id="btnPhoto2">Ler por foto</button>
     </details>
@@ -655,7 +662,7 @@ div.pit{cursor:default}
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 28</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 29</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
@@ -667,7 +674,8 @@ div.pit{cursor:default}
       </div>
       <div style="padding:16px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--line)">
         <dl class="hdr-table" id="dHdr"></dl>
-        <div class="earn" id="dEarn" hidden><span class="earn-l">Valor estimado a receber por estes pacotes</span><span class="earn-v" id="dEarnV"></span><span class="earn-d" id="dEarnD"></span></div>
+        <div class="earn" id="dEarn" hidden><span class="earn-l">Adicional pelos pacotes</span><span class="earn-v" id="dEarnV"></span><span class="earn-d" id="dEarnD"></span><span class="earn-n">É só o adicional dos pacotes. Falta somar o valor da rota.</span></div>
+        <button type="button" class="btn ghost" id="dCalcRota">Calcular o valor da rota</button>
         <p class="hint" id="dEarnNone" hidden></p>
       </div>
       <div class="sendbox">
@@ -676,7 +684,7 @@ div.pit{cursor:default}
         <button class="btn primary" id="dXlsx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg>Enviar Excel</button>
         <button class="btn ghost" id="dTxt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12M7 8l5-5 5 5"/></svg>Enviar TXT</button>
         <span class="send-hint">Abre a opção de compartilhar do celular. Escolha o WhatsApp, o e-mail ou o Drive.</span>
-        <span class="dl-row">⬇ Só baixar no celular: <button type="button" class="link-btn" id="dDlXlsx">Excel</button> · <button type="button" class="link-btn" id="dDlTxt">TXT</button> · <button type="button" class="link-btn" id="dDlCsv">CSV</button></span>
+        <span class="dl-row"><span class="dl-l">⬇ Só baixar no celular:</span> <button type="button" class="link-btn" id="dDlXlsx">Excel</button> · <button type="button" class="link-btn" id="dDlTxt">TXT</button> · <button type="button" class="link-btn" id="dDlCsv">CSV</button></span>
       </div>
       <div style="padding:12px 16px 0" id="dContWrap"><button class="btn blue" id="dCont" style="width:100%">Continuar esta leitura</button></div>
       <div style="padding:12px 16px 0"><input type="search" id="dBusca" placeholder="Buscar número nesta leitura" inputmode="numeric"></div>
@@ -738,7 +746,7 @@ div.pit{cursor:default}
     <div class="receipt" id="rxBox"></div>
     <div style="height:6px"></div>
     <button class="btn primary" id="rxShare">Compartilhar extrato (PDF)</button>
-    <span class="dl-row">⬇ Só baixar no celular: <button type="button" class="link-btn" id="rxDl">PDF</button></span>
+    <span class="dl-row"><span class="dl-l">⬇ Só baixar no celular:</span> <button type="button" class="link-btn" id="rxDl">PDF</button></span>
   </section>
 
   <!-- MINHAS ROTAS -->
@@ -761,6 +769,7 @@ div.pit{cursor:default}
     <div class="login-logo"><svg width="46" height="46" viewBox="0 0 30 30" aria-hidden="true"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9" fill="none" stroke="#FFE600" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
     <h2 style="text-align:center;font-size:1.5rem;margin:0">Entrar no Bipou</h2>
     <p class="hint" style="text-align:center;margin-top:-8px;font-size:.95rem">Seu histórico fica salvo na nuvem e não se perde.</p>
+    <button type="button" class="btn ghost" id="eSemConta">Continuar sem entrar</button>
     <button type="button" class="btn g-btn" id="btnGoogle" hidden><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Entrar com o Google</button>
     <div class="ou" id="eOu" hidden>ou</div>
     <form class="card" id="eForm" novalidate>
@@ -772,7 +781,6 @@ div.pit{cursor:default}
       <button type="button" class="link-btn" id="eEsqueci" style="align-self:center">Esqueci a senha</button>
     </form>
     <button type="button" class="btn ghost" id="eTroca">Primeira vez? Criar conta</button>
-    <button type="button" class="link-btn" id="eSemConta" style="align-self:center;color:var(--muted);font-size:.85rem">Continuar sem entrar</button>
   </section>
 
   <!-- SENHA NOVA (link do e-mail "esqueci a senha") -->
@@ -934,6 +942,7 @@ function voltar(){
   if (!$("modal").hidden){ $("modal").hidden = true; confirmYes = null; return; }
   const alvo = current === "rres" ? rresFrom : (parentOf[current] || "hub");
   if (current === "rota") editId = null;
+  if (current === "rres" && alvo === "rota" && rotaById(rotaId)) editId = rotaId;
   go(alvo);
 }
 let histPushed = false;
@@ -1120,6 +1129,9 @@ $("wSalvar").addEventListener("click", () => {
   const transp = $("wTransp").value.trim().replace(/\s+/g, " ");
   if (wTrab === "Transportadora" && !transp){ erro("Escreva o nome da transportadora."); $("wTransp").focus(); return; }
   const mes = $("wMes").value, ano = $("wAno").value;
+  if (mes && !ano){ erro("Escolha também o ano em que começou."); $("wAno").focus(); return; }
+  const zapNum = $("wZap").value.replace(/\D/g, "");
+  if (zapNum && (zapNum.length < 10 || zapNum.length > 13)){ erro("WhatsApp incompleto. Coloque o DDD e o número, ex.: (63) 9 9999-0000."); $("wZap").focus(); return; }
   const primeira = !lastCfg.motorista;
   lastCfg = Object.assign({}, lastCfg, {motorista: nome, whatsapp: $("wZap").value.trim(), trabalho: wTrab, transportadora: wTrab === "Transportadora" ? transp : "", inicio: ano ? ano + "-" + (mes || "01") : ""});
   store.set("xpt-lastcfg", lastCfg);
@@ -1337,6 +1349,10 @@ function renderPrazo(){
   const temPlano = !!(e && rd && viag != null);
   $("pzPlan").hidden = $("pzAviso").hidden = !temPlano;
   $("pzSem").hidden = !(e && !temPlano);
+  if (e && !temPlano){
+    const par0 = prazo.paradas;
+    $("pzSem").textContent = par0 ? "Com " + par0 + " paradas, dá uns " + (OR_MIN / par0).toLocaleString("pt-BR", {minimumFractionDigits:1, maximumFractionDigits:1}) + " min por parada nas 8h48, sem descontar a viagem. Faça a contagem ou o cálculo de rota de hoje para descontar a viagem." : "Faça a contagem de pacotes ou o cálculo de rota de hoje para ver também o tempo por parada.";
+  }
   $("pzVoltar").hidden = true;
   $("pzApagar").hidden = !e;
   if (!temPlano) return;
@@ -1381,6 +1397,7 @@ $("pzIni").addEventListener("change", () => { prazo.inicio = $("pzIni").value; p
 $("pzAgora").addEventListener("click", () => { prazo.inicio = m2hm(agoraMin()); prazo.entrega = ""; salvarPrazo(); $("pzIni").value = prazo.inicio; renderPrazo(); });
 $("pzEnt").addEventListener("change", () => { prazo.entrega = $("pzEnt").value; salvarPrazo(); renderPrazo(); });
 $("pzPac").addEventListener("input", () => { $("pzPac").style.width = Math.max(2, String($("pzPac").value).length) + 0.4 + "ch"; });
+$("pzPar").addEventListener("input", () => { const n = Math.round(Number($("pzPar").value)); prazo.paradas = n > 0 ? n : null; salvarPrazo(); renderPrazo(); });
 $("pzPar").addEventListener("change", () => { const n = Math.round(Number($("pzPar").value)); prazo.paradas = n > 0 ? n : null; salvarPrazo(); renderPrazo(); });
 $("pzPac").addEventListener("change", () => { const n = Math.round(Number($("pzPac").value)); prazo.pac = n > 0 ? n : null; salvarPrazo(); renderPrazo(); });
 $("pzApagar").addEventListener("click", () => confirmar("Apagar o prazo de hoje?", "O horário de início e o que você mudou no quadro serão apagados. Você pode marcar de novo depois.", () => {
@@ -1625,7 +1642,18 @@ function renderScanHead(){
   });
   $("recentCard").hidden = !mine.length;
 }
-$("manualForm").addEventListener("submit", e => { e.preventDefault(); const v = $("manualIn").value; if (!v.trim()) return; if (handleCode(v, "manual") !== false) $("manualIn").value = ""; });
+const manualVisivel = () => setTimeout(() => $("manualForm").scrollIntoView({block:"center", behavior:"auto"}), 60);
+$("manualCard").addEventListener("toggle", () => { if ($("manualCard").open){ $("manOk").hidden = true; manualVisivel(); $("manualIn").focus({preventScroll:true}); } });
+$("manualIn").addEventListener("focus", manualVisivel);
+$("manualForm").addEventListener("submit", e => {
+  e.preventDefault(); const v = $("manualIn").value; if (!v.trim()) return;
+  const ok = handleCode(v, "manual") !== false;
+  const a = active(), n = a ? scansOf(a.id).length : 0, st = $("status");
+  const m = $("manOk"); m.hidden = false;
+  if (ok){ $("manualIn").value = ""; m.className = "man-ok ok"; m.textContent = "✓ Registrado · " + plural(n) + " nesta leitura"; }
+  else { m.className = "man-ok bad"; m.textContent = "✕ " + ((st.querySelector(".txt span") || {}).textContent || "Não registrado"); }
+  manualVisivel(); $("manualIn").focus({preventScroll:true});
+});
 let waTimer = null;
 function fecharFaixa(){ clearTimeout(waTimer); const w = $("waSheet"); if (!w) return; w.classList.remove("show"); w.setAttribute("aria-hidden", "true"); }
 function agendarFaixa(id){
@@ -1943,7 +1971,7 @@ function renderDetail(){
   headerPairs(s, items.length).forEach(([k, v]) => { const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = v; dl.append(dt, dd); });
   // Valor estimado: só aparece na tela, não vai para a exportação.
   const e = estimate(s.veiculo, items.length);
-  $("dEarn").hidden = !e; $("dEarnNone").hidden = !!e;
+  $("dEarn").hidden = !e; $("dEarnNone").hidden = !!e; $("dCalcRota").hidden = !items.length;
   if (e){ $("dEarnV").textContent = brl(e.total); $("dEarnD").textContent = e.parts.join(" + "); }
   else $("dEarnNone").textContent = "O veículo " + s.veiculo + " não tem valor por pacote na tabela.";
   $("dEdit").hidden = true; $("dEditBtn").hidden = false;
@@ -1977,6 +2005,13 @@ function itemRow(x){
   del.addEventListener("click", () => apagarPacote(x));
   li.append(num, hr, del); return li;
 }
+// Leva os dados da contagem (cidades, veículo, grade, pacotes) para o Cálculo de rota.
+let rotaPre = null;
+$("dCalcRota").addEventListener("click", () => {
+  const s = sessById(detailId); if (!s) return;
+  rotaPre = {cidades:(s.cidades || []).slice(), veiculo:s.veiculo, grade:s.grade, day:s.day, pacotes:scansOf(s.id).length};
+  editId = null; go("rota");
+});
 $("dCont").addEventListener("click", () => {
   const s = sessById(detailId); if (!s) return;
   const a = active(); if (a && a.id !== s.id) a.done = true;
@@ -1989,7 +2024,14 @@ function renderDelete(){
   const w = $("dDelWrap"); w.textContent = "";
   if (!delArmed){
     const b = document.createElement("button"); b.className = "btn"; b.style.cssText = "width:100%;background:var(--bg);color:var(--err)"; b.textContent = "Apagar leitura inteira";
-    b.addEventListener("click", () => { delArmed = true; renderDelete(); }); w.appendChild(b); return;
+    b.addEventListener("click", () => {
+      const s = sessById(detailId), n = scansOf(detailId).length;
+      confirmar("Apagar a leitura inteira?", "A leitura da grade " + s.grade + " com " + plural(n) + " será apagada. Isso não pode ser desfeito, e esses números poderão ser lidos de novo.", () => {
+        scans = scans.filter(x => x.sid !== detailId); sessions = sessions.filter(x => x.id !== detailId);
+        if (activeId === detailId) activeId = null;
+        rebuild(); persist(); toast("Leitura apagada."); go("codigos");
+      }, "Sim, apagar");
+    }); w.appendChild(b); return;
   }
   const s = sessById(detailId), n = scansOf(detailId).length;
   const box = document.createElement("div"); box.className = "inline-confirm";
@@ -2106,7 +2148,7 @@ $("rAdd").addEventListener("click", () => { const cur = currentRotaCities(true);
 function showRErr(t){ $("rErr").hidden = !t; $("rErrText").textContent = t || ""; }
 function fillRota(){
   showRErr("");
-  const r = editId ? rotaById(editId) : null;
+  const r = editId ? rotaById(editId) : rotaPre; rotaPre = null;
   $("rMulti").checked = !!(r && r.cidades.length > 1);
   renderCityRows(r ? r.cidades : []);
   $("rVeic").value = r ? (normV(r.veiculo) || "Passeio") : (normV(lastCfg.veiculo) || veicMaisUsado());
@@ -2114,7 +2156,7 @@ function fillRota(){
   $("rData").value = r ? r.day : today();
   $("rViagem").value = r ? r.viagem : "";
   $("rPac").value = r && r.pacotes != null ? r.pacotes : "";
-  $("rCalc").textContent = r ? "Salvar e calcular" : "Calcular valor";
+  $("rCalc").textContent = editId ? "Salvar e calcular" : "Calcular valor";
 }
 $("rCalc").addEventListener("click", () => {
   const cidades = currentRotaCities(false);
@@ -2144,13 +2186,13 @@ function renderRres(){
   const r = rotaById(rotaId); if (!r){ go("rota"); return; }
   const c = calcRota(r);
   $("rrValor").textContent = brl(c.totalGeral);
-  const pairs = [
-    [r.cidades.length > 1 ? "Cidade mais distante" : "Destino", c.longe],
+  const pairs = r.cidades.length > 1 ? [["Cidades", r.cidades.map((n, i) => (i + 1) + ". " + n).join("\n")], ["Mais longe", nomeCurto(c.longe)]] : [["Destino", c.longe]];
+  pairs.push(
     ["Linha reta (ida)", fmtKm(c.ida)],
     ["Ida e volta", fmtKm(c.total)],
     ["Faixa da tabela", FAIXA_NOME[c.fx] + (c.acima ? " (acima de 350 km)" : "")],
     ["Rota (" + r.veiculo + ")", brl(c.valorRota)]
-  ];
+  );
   if (c.pac != null) pairs.push([plural(c.pac), c.ep ? brl(c.valorPac) : "sem valor por pacote"]);
   kvRows($("rrKv"), pairs);
   $("rrHint").textContent = c.pac != null ? (c.ep ? "Pacotes: " + c.ep.parts.join(" + ") : "O veículo " + r.veiculo + " não tem valor por pacote na tabela.") : (r.cidades.length > 1 ? "Roteiro: " + r.cidades.join(" → ") : "");
@@ -2160,7 +2202,7 @@ function renderRres(){
 }
 function renderRDel(){
   const w = $("rrDelWrap"); w.textContent = "";
-  if (!rDelArmed){ const b = document.createElement("button"); b.type = "button"; b.className = "link-btn"; b.style.color = "var(--err)"; b.textContent = "Apagar esta rota"; b.addEventListener("click", () => { rDelArmed = true; renderRDel(); }); w.appendChild(b); return; }
+  if (!rDelArmed){ const b = document.createElement("button"); b.type = "button"; b.className = "link-btn"; b.style.color = "var(--err)"; b.textContent = "Apagar esta rota"; b.addEventListener("click", () => confirmar("Apagar esta rota?", "Ela sai do histórico. Isso não pode ser desfeito.", () => { rotas = rotas.filter(x => x.id !== rotaId); saveRotas(); toast("Rota apagada."); go("rotas"); }, "Sim, apagar")); w.appendChild(b); return; }
   const box = document.createElement("div"); box.className = "inline-confirm"; box.style.width = "100%";
   const t = document.createElement("span"); t.textContent = "Apagar esta rota do histórico? Isso não pode ser desfeito.";
   const row = document.createElement("div"); row.className = "row2";
@@ -2297,7 +2339,7 @@ function renderRotas(){
     }
     const c = calcRota(r);
     const b = document.createElement("button");
-    const a = document.createElement("span"); a.className = "a"; a.textContent = r.cidades.length > 1 ? r.cidades.join(" → ") : r.cidades[0];
+    const a = document.createElement("span"); a.className = "a"; a.textContent = r.cidades.length > 1 ? r.cidades.map((n, i) => (i + 1) + ". " + nomeCurto(n)).join("\n") : r.cidades[0];
     const s2 = document.createElement("span"); s2.className = "b"; s2.textContent = [r.grade ? "Grade " + r.grade : "", r.viagem ? "ID " + r.viagem : "", r.veiculo].filter(Boolean).join(" · ");
     const v = document.createElement("span"); v.className = "v"; v.textContent = brl(c.totalGeral);
     b.append(a, s2, v);
