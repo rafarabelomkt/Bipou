@@ -378,6 +378,65 @@ div.pit{cursor:default}
 .pz-st.hl.sem b{font:600 .9rem var(--f-body);color:var(--muted)}
 #v-prazo #pzPar{border:2px solid var(--blue);border-radius:12px;background:var(--surface);color:var(--blue);font:700 1.75rem var(--f-body);text-align:center;padding:8px;min-height:60px;width:100%;-moz-appearance:textfield;appearance:textfield}#pzPar::-webkit-outer-spin-button,#pzPar::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}#pzPar::placeholder{color:#B8BBCB}
 .pz-st.ent b{color:var(--err)}
+.fin-mes{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fin-mes b{font:700 1.15rem var(--f-body);color:var(--ink);white-space:nowrap}
+.fin-mes button{width:48px;height:48px;border-radius:50%;border:0;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.fin-mes button:disabled{opacity:.35;cursor:default}
+.fin-hero{background:var(--blue);color:#fff;border-radius:20px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:6px}
+.fin-hero small{font:600 .92rem var(--f-body);opacity:.85}
+.fin-hero strong{font:700 2.3rem var(--f-num);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.fin-n{font-size:.88rem;opacity:.85;margin-top:-2px}
+.fin-split{display:flex;gap:3px;height:10px;margin:10px 0 6px}
+.fin-split i{display:block;border-radius:5px;min-width:0}
+#finSpL{background:#fff}#finSpC{background:#FFA64D}
+.fin-kv{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.95rem}
+.fin-kv span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.fin-kv b{font:700 1.05rem var(--f-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+.fin-hero .dot.l{background:#fff}.fin-hero .dot.c{background:#FFA64D}
+.fin-card h3{margin:0;font:700 1.08rem var(--f-body);color:var(--ink)}
+.fin-leg{display:flex;gap:16px;font-size:.85rem;color:var(--muted);margin-top:-8px}
+.fin-leg span{display:inline-flex;align-items:center;gap:6px}
+.fin-card .dot.l{background:#4A52B0}.fin-card .dot.c{background:#E07A10}
+#finChart svg{display:block;width:100%;height:auto;overflow:visible}
+#finChart .bar{cursor:pointer}
+.fin-cat{display:flex;flex-direction:column;gap:6px}
+.fin-cat+.fin-cat{margin-top:12px}
+.fin-cr{display:flex;justify-content:space-between;gap:8px;font-size:.95rem;font-weight:600}
+.fin-cr span{white-space:nowrap}.fin-cr b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.fin-cr small{color:var(--muted);font-weight:600;margin-left:6px}
+.fin-trk{height:10px;border-radius:5px;background:var(--bg);overflow:hidden}
+.fin-trk i{display:block;height:100%;border-radius:5px;background:#E07A10}
+.fin-vazio{color:var(--muted);font-size:.95rem;text-align:center;margin:4px 0}
+.fin-rt{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.fin-rt+.fin-rt{margin-top:10px}
+.fin-rh{width:100%;border:0;background:none;text-align:left;padding:12px 14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;font:inherit;color:inherit}
+.fin-r1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.fin-r1 span{font-weight:700;min-width:0;text-wrap:pretty}
+.fin-r1 b{font:700 1.05rem var(--f-body);color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fin-card .hint{text-wrap:balance}
+@media (max-width:380px){.fin-r1 span{font-size:.94rem;white-space:nowrap}.fin-r1 b{font-size:.98rem}}
+.fin-r2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.86rem;color:var(--muted);font-weight:600}
+.fin-r2 span{white-space:nowrap}
+.fin-r2 .pc{color:#B85E00;white-space:nowrap;font-weight:700;font-size:.95rem}
+.fin-r2 .add{color:var(--blue);text-decoration:underline;white-space:nowrap}
+.fin-ed{border-top:1px solid var(--line);background:#F8F9FC;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.fin-in{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fin-in label{font-weight:600;white-space:nowrap}
+.fin-in div{display:flex;align-items:center;gap:6px;border:2px solid var(--blue);border-radius:10px;background:#fff;padding:0 10px;height:48px;flex:0 1 9.5em;min-width:0}
+.fin-in div span{color:var(--muted);font-weight:600}
+.fin-in input{border:0;background:none;width:100%;min-width:0;font:700 1.1rem var(--f-body);color:var(--blue);text-align:right;padding:0}
+.fin-in input:focus{outline:none}
+.pz-bar{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));z-index:39;background:var(--bg,#F4F4F6);border-top:1px solid #D9DBE3;padding:10px max(16px,env(safe-area-inset-left,0px)) 10px}
+main.pz-pad{padding-bottom:calc(var(--nav-h) + 24px + 86px + env(safe-area-inset-bottom,0px))}
+.pz-slide{position:relative;max-width:608px;margin:0 auto;height:64px;border-radius:999px;background:var(--blue);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;flex:none}
+.pz-sl-fill{position:absolute;left:0;top:0;bottom:0;width:64px;border-radius:999px;background:var(--ok)}
+.pz-sl-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:56px;color:#fff;font:600 1.05rem var(--f-body);letter-spacing:-.01em;white-space:nowrap;pointer-events:none}
+.pz-sl-knob{position:absolute;left:4px;top:4px;width:56px;height:56px;border-radius:50%;background:var(--yellow);color:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.25);touch-action:none;cursor:grab}
+.pz-slide.volta .pz-sl-knob,.pz-slide.volta .pz-sl-fill{transition:transform .25s ease,width .25s ease}
+.pz-done{background:var(--surface);border:2px solid var(--ok);border-radius:14px;overflow:hidden}
+.pz-done .pz-ph{background:var(--ok);color:#fff}
+.pz-done .pz-st b.r{color:var(--err)}.pz-done .pz-st b.g{color:var(--ok)}
 .pz-pcr{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pz-pcr small{font-size:.82rem;color:var(--muted);font-weight:500;min-width:0}
 .pz-pk{flex:none;display:inline-flex;align-items:center;gap:4px;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:4px 10px;font-weight:700;white-space:nowrap}
@@ -967,6 +1026,33 @@ body.no-top main{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 12px))
   </section>
 
   <!-- PERFIL -->
+  <section class="view" id="v-fin" hidden>
+    <div class="fin-mes"><button type="button" id="finPrev" aria-label="Mês anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b id="finMesTxt"></b><button type="button" id="finNext" aria-label="Próximo mês"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="fin-hero">
+      <small id="finFatL">Faturamento do mês</small>
+      <strong id="finFat">R$ 0,00</strong>
+      <span class="fin-n" id="finN"></span>
+      <div class="fin-split" aria-hidden="true"><i id="finSpL"></i><i id="finSpC"></i></div>
+      <div class="fin-kv"><span><i class="dot l"></i>Sobrou pra você</span><b id="finLuc"></b></div>
+      <div class="fin-kv"><span><i class="dot c"></i>Custos</span><b id="finCus"></b></div>
+    </div>
+    <div class="card fin-card">
+      <h3>Últimos 6 meses</h3>
+      <div class="fin-leg"><span><i class="dot l"></i>Sobrou</span><span><i class="dot c"></i>Custos</span><span style="margin-left:auto">em reais</span></div>
+      <div id="finChart"></div>
+      <p class="hint" style="text-align:center;margin:0">Toque numa barra para ver aquele mês.</p>
+    </div>
+    <div class="card fin-card" id="finCatCard">
+      <h3>Para onde foi o dinheiro</h3>
+      <div id="finCat"></div>
+    </div>
+    <div class="card fin-card">
+      <h3>Rotas do mês</h3>
+      <p class="hint" style="margin:-8px 0 0">Toque numa rota para colocar quanto gastou nela. A % é quanto do valor da rota foi gasto.</p>
+      <div id="finRotas"></div>
+    </div>
+  </section>
+
   <section class="view" id="v-perfil" hidden>
     <div class="pf-hero"><svg class="ilu pf-ilu" aria-hidden="true"><use href="#ilu-perfil"/></svg>
       <button type="button" class="av" id="pFoto" aria-label="Trocar foto"><span class="avin"></span><span class="cam-b" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></button>
@@ -1031,6 +1117,20 @@ body.no-top main{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 12px))
     <button type="button" class="link-btn" id="pzVoltar" hidden style="align-self:center;margin-top:-8px"></button>
     <p class="hint" id="pzAviso" style="text-align:center" hidden>Calculado com as cidades e as paradas que você colocou no Bipou hoje. Se estiver errado, desconsidere este quadro.</p>
     <p class="hint" id="pzSem" style="text-align:center" hidden>Faça a contagem de pacotes ou o cálculo de rota de hoje para ver também o tempo por parada.</p>
+    <div class="pz-done" id="pzDone" hidden>
+      <div class="pz-ph">Rota terminada às <span id="pzDoneH"></span></div>
+      <div class="pz-st hl"><span>Tempo total de rota</span><b id="pzDTot"></b></div>
+      <div class="pz-st" id="pzDEstR"><span>Estrada até começar</span><b id="pzDEst"></b></div>
+      <div class="pz-st" id="pzDEntR"><span>Entregando</span><b id="pzDEnt"></b></div>
+      <div class="pz-st hl" id="pzDParR"><span>Por parada</span><b id="pzDPar"></b></div>
+      <div class="pz-st" id="pzDPrzR"><span>Prazo</span><b id="pzDPrz"></b></div>
+    </div>
+    <button type="button" class="link-btn" id="pzDesfazer" hidden style="align-self:center;margin-top:-8px">Desfazer o "terminei"</button>
+    <div class="pz-bar" id="pzBar" hidden><div class="pz-slide" id="pzSlide">
+      <div class="pz-sl-fill" id="pzSlFill"></div>
+      <span class="pz-sl-txt" id="pzSlTxt">Arraste para terminar</span>
+      <div class="pz-sl-knob" id="pzKnob" role="slider" aria-label="Arraste para a direita para marcar que terminou a rota" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></div>
+    </div></div>
     <button type="button" class="btn ghost pz-del" id="pzApagar" hidden>Apagar prazo</button>
   </section>
 
@@ -1149,7 +1249,7 @@ body.no-top main{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 12px))
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 34</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 35</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
@@ -1335,11 +1435,11 @@ body.no-top main{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 12px))
   </section>
 </main>
 
-<nav class="bottom" id="navH" aria-label="Navegação principal" hidden style="grid-template-columns:1fr 1.22fr 1fr 1fr 1fr">
+<nav class="bottom" id="navH" aria-label="Navegação principal" hidden style="grid-template-columns:1fr 1.22fr 1fr 1.12fr 1fr">
   <button class="navbtn" data-v="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Início</button>
   <button class="navbtn" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 -1.5)"><path d="M7 15V9h8v6 M7 9l2-2.5h8L15 9 M15 15l2-2.5v-6"/><path d="M2.5 15h17v6.5h-17z M11 15v6.5 M2.5 15l2-2.5H7 M17 12.5h4.5L19.5 15 M21.5 12.5v6.5l-2 2.5"/></g></svg>Contagem</button>
   <button class="navbtn" data-v="rota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Rota</button>
-  <button class="navbtn" data-v="prazo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>Prazo</button>
+  <button class="navbtn" data-v="fin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-6"/></svg>Finanças</button>
   <button class="navbtn" data-v="perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4-6.5 8-6.5s7 2.3 8 6.5"/></svg>Perfil</button>
 </nav>
 <nav class="bottom" id="navC" style="grid-template-columns:repeat(4,1fr)" aria-label="Navegação da contagem" hidden>
@@ -1430,7 +1530,7 @@ function confirmar(titulo, msg, onYes, sim){ $("mNo").hidden = false; $("mTitle"
 function aviso(titulo, msg){ confirmar(titulo, msg, null, "Entendi"); $("mNo").hidden = true; }
 $("mYes").addEventListener("click", () => { $("modal").hidden = true; const f = confirmYes; confirmYes = null; if (f) f(); });
 $("mNo").addEventListener("click", () => { $("modal").hidden = true; confirmYes = null; });
-const parentOf = {privacidade:"perfil", prazo:"hub", perfil:"hub", tabela:"perfil", conta:"perfil", gestor:"hub", gmot:"gestor", gitem:"gmot", gequipe:"gestor", gprazo:"gestor", senha:"conta", bemvindo:"perfil", inicio:"hub", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"codigos", rota:"hub", rext:"rres", rotas:"rota"};
+const parentOf = {fin:"hub", privacidade:"perfil", prazo:"hub", perfil:"hub", tabela:"perfil", conta:"perfil", gestor:"hub", gmot:"gestor", gitem:"gmot", gequipe:"gestor", gprazo:"gestor", senha:"conta", bemvindo:"perfil", inicio:"hub", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"codigos", rota:"hub", rext:"rres", rotas:"rota"};
 function voltar(){
   if (!$("modal").hidden){ $("modal").hidden = true; confirmYes = null; return; }
   const alvo = current === "rres" ? rresFrom : (parentOf[current] || "hub");
@@ -1444,16 +1544,17 @@ window.addEventListener("popstate", () => {
   histPushed = false;
   if (current !== "hub"){ voltar(); if (current !== "hub"){ try { history.pushState({bipou:"app"}, ""); histPushed = true; } catch(e){} } }
 });
-const views = ["privacidade","entrar","senha","gestor","gmot","gitem","gequipe","gprazo","hub","prazo","perfil","tabela","conta","bemvindo","inicio","nova","escanear","codigos","detalhe","rota","rres","rext","rotas"];
+const views = ["fin","privacidade","entrar","senha","gestor","gmot","gitem","gequipe","gprazo","hub","prazo","perfil","tabela","conta","bemvindo","inicio","nova","escanear","codigos","detalhe","rota","rres","rext","rotas"];
 // Um menu só, igual em todas as telas: marca a parte do app em que a pessoa está.
-const navOf = {privacidade:"perfil", hub:"hub", gestor:"hub", gmot:"hub", gitem:"hub", gequipe:"hub", gprazo:"hub", prazo:"prazo", perfil:"perfil", tabela:"perfil", conta:"perfil", bemvindo:"perfil", senha:"perfil",
+const navOf = {fin:"fin", privacidade:"perfil", hub:"hub", gestor:"hub", gmot:"hub", gitem:"hub", gequipe:"hub", gprazo:"hub", prazo:"hub", perfil:"perfil", tabela:"perfil", conta:"perfil", bemvindo:"perfil", senha:"perfil",
   inicio:"inicio", nova:"inicio", escanear:"inicio", codigos:"inicio", detalhe:"inicio", rota:"rota", rres:"rota", rext:"rota", rotas:"rota"};
-const modOf = {hub:"H", prazo:"H", perfil:"H", tabela:"H", conta:"H", gestor:"G", gmot:"G", gitem:"G", gequipe:"G", gprazo:"G", inicio:"C", nova:"C", escanear:"C", codigos:"C", detalhe:"C", rota:"R", rres:"R", rext:"R", rotas:"R"};
+const modOf = {fin:"H", hub:"H", prazo:"H", perfil:"H", tabela:"H", conta:"H", gestor:"G", gmot:"G", gitem:"G", gequipe:"G", gprazo:"G", inicio:"C", nova:"C", escanear:"C", codigos:"C", detalhe:"C", rota:"R", rres:"R", rext:"R", rotas:"R"};
 const ICON_CONT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFE600" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 -1.5)"><path d="M7 15V9h8v6 M7 9l2-2.5h8L15 9 M15 15l2-2.5v-6"/><path d="M2.5 15h17v6.5h-17z M11 15v6.5 M2.5 15l2-2.5H7 M17 12.5h4.5L19.5 15 M21.5 12.5v6.5l-2 2.5"/></g></svg>';
 const ICON_BOX = '<svg width="20" height="20" viewBox="0 0 30 30"><path d="M7 11l8-4 8 4v9l-8 4-8-4z M7 11l8 4 8-4M15 15v9" fill="none" stroke="#FFE600" stroke-width="2.6" stroke-linejoin="round"/></svg>';
-const titleOf = {privacidade:"Privacidade", inicio:"Contagem", nova:"Nova leitura", escanear:"Contagem", codigos:"Meus códigos", detalhe:"Leitura", gprazo:"Prazo das rotas", prazo:"Prazo da rota (OR)", perfil:"Meu perfil", tabela:"Tabela de valores", conta:"Dados da minha conta", entrar:"Bipou", senha:"Senha nova", gestor:"Painel do gestor", gmot:"Painel do gestor", gitem:"Painel do gestor", gequipe:"Equipe", rota:"Cálculo de rota", rres:"Cálculo de rota", rext:"Extrato", rotas:"Minhas rotas"};
+const titleOf = {fin:"Minhas finanças", privacidade:"Privacidade", inicio:"Contagem", nova:"Nova leitura", escanear:"Contagem", codigos:"Meus códigos", detalhe:"Leitura", gprazo:"Prazo das rotas", prazo:"Prazo da rota (OR)", perfil:"Meu perfil", tabela:"Tabela de valores", conta:"Dados da minha conta", entrar:"Bipou", senha:"Senha nova", gestor:"Painel do gestor", gmot:"Painel do gestor", gitem:"Painel do gestor", gequipe:"Equipe", rota:"Cálculo de rota", rres:"Cálculo de rota", rext:"Extrato", rotas:"Minhas rotas"};
 function go(v){
   fecharFaixa();
+  document.querySelector("main").classList.remove("pz-pad");
   if (v === "escanear" && !active()){
     v = "nova"; setTimeout(() => showFormErr("Para escanear, comece uma nova leitura."), 0);
   }
@@ -1477,6 +1578,7 @@ function go(v){
   if (v === "hub") renderHub();
   if (v === "perfil") renderPerfil();
   if (v === "prazo") renderPrazo();
+  if (v === "fin") renderFin();
   if (v === "tabela") renderTabela();
   if (v === "conta") renderConta();
   if (v === "rota") fillRota();
@@ -1799,7 +1901,10 @@ const salvarPrazo = () => {
   clearTimeout(prazoTimer);
   prazoTimer = setTimeout(() => {
     if (!sb || !usuario || !navigator.onLine) return;
-    sb.from("prazos").upsert({user_id:usuario.id, dia:prazo.day, inicio:prazo.inicio || "", entrega:prazo.entrega || "", motorista:lastCfg.motorista || ""}, {onConflict:"user_id,dia"}).then(() => {}, () => {});
+    const base = {user_id:usuario.id, dia:prazo.day, inicio:prazo.inicio || "", entrega:prazo.entrega || "", motorista:lastCfg.motorista || ""};
+    sb.from("prazos").upsert(Object.assign({fim:prazo.fim || ""}, base), {onConflict:"user_id,dia"}).then(r => {
+      if (r && r.error) sb.from("prazos").upsert(base, {onConflict:"user_id,dia"}).then(() => {}, () => {});
+    }, () => {});
   }, 800);
 };
 // Cidade e pacotes de hoje: da contagem (leitura mais recente) ou do cálculo de rota.
@@ -1818,9 +1923,15 @@ function estadoPrazo(){
   const falta = fim - agora;
   return {ini, fim, falta, cor: falta < 0 ? "r" : falta < 60 ? "a" : "g"};
 }
+// Terminei: hora em que ele marcou o fim da rota (minutos contados a partir do início).
+function fimMarcado(e){ const f = hm2m(prazo.fim); if (f == null || !e) return null; return f < e.ini - 60 ? f + 1440 : f; }
 function renderHubPrazo(){
   prazo = lerPrazo(); const e = estadoPrazo(), b = $("hubPrazo");
   b.hidden = !e; if (!e) return;
+  const fm = fimMarcado(e);
+  if (fm != null){ b.className = "pz-strip pz-" + (fm > e.fim ? "r" : "g"); b.textContent = "";
+    const a = document.createElement("span"); a.textContent = "Terminou às " + m2hm(fm);
+    const c = document.createElement("span"); c.textContent = "rota de " + dur(fm - e.ini); b.append(a, c); return; }
   b.className = "pz-strip pz-" + e.cor; b.textContent = "";
   const a = document.createElement("span"); a.textContent = (e.falta < 0 ? "Prazo era até " : "Termine até ") + m2hm(e.fim);
   const c = document.createElement("span"); c.textContent = e.falta < 0 ? "passou " + dur(e.falta) : "faltam " + dur(e.falta);
@@ -1833,7 +1944,13 @@ function renderPrazo(){
   if (document.activeElement !== $("pzPar")) $("pzPar").value = prazo.paradas || "";
   const e = estadoPrazo();
   $("pzRes").hidden = $("pzRegra").hidden = !e;
-  if (e){
+  const fm = fimMarcado(e);
+  if (e && fm != null){
+    $("pzRes").className = "pz-res " + (fm > e.fim ? "r" : "g");
+    $("pzResL").textContent = "TERMINOU ÀS";
+    $("pzFim").textContent = m2hm(fm);
+    $("pzFalta").textContent = fm > e.fim ? "passou " + dur(fm - e.fim) + " do prazo" : "dentro do prazo, sobrou " + dur(e.fim - fm);
+  } else if (e){
     $("pzRes").className = "pz-res " + e.cor;
     $("pzResL").textContent = e.falta < 0 ? "PRAZO ERA ATÉ" : "TERMINE ATÉ";
     $("pzFim").textContent = m2hm(e.fim);
@@ -1849,7 +1966,7 @@ function renderPrazo(){
   }
   $("pzVoltar").hidden = true;
   $("pzApagar").hidden = !e;
-  if (!temPlano) return;
+  if (!temPlano){ renderTerminei(e, null, prazo.pac || (rd && rd.pac) || null); return; }
   const naCidade = viag === 0;
   const sugerido = e.ini + viag + FOLGA_MIN;
   const manual = hm2m(prazo.entrega);
@@ -1886,21 +2003,164 @@ function renderPrazo(){
   $("pzPor").textContent = tempo > 0 && par ? "~" + (tempo / par).toLocaleString("pt-BR", {minimumFractionDigits:1, maximumFractionDigits:1}) + " min" : "–";
   $("pzPorRow").classList.toggle("sem", !par); if (!par) $("pzPor").textContent = "informe as paradas";
   if (manual != null){ $("pzVoltar").textContent = "Voltar para o sugerido (" + m2hm(sugerido) + ")"; $("pzVoltar").hidden = false; }
+  renderTerminei(e, ent, pac);
 }
-$("pzIni").addEventListener("change", () => { prazo.inicio = $("pzIni").value; prazo.entrega = ""; salvarPrazo(); renderPrazo(); });
-$("pzAgora").addEventListener("click", () => { prazo.inicio = m2hm(agoraMin()); prazo.entrega = ""; salvarPrazo(); $("pzIni").value = prazo.inicio; renderPrazo(); });
+const minFmt = m => (m < 10 ? m.toLocaleString("pt-BR", {minimumFractionDigits:1, maximumFractionDigits:1}) : String(Math.round(m))) + " min";
+function renderTerminei(e, ent, pac){
+  const fm = fimMarcado(e);
+  const bar = !e || fm != null; $("pzBar").hidden = bar; document.querySelector("main").classList.toggle("pz-pad", !bar && current === "prazo");
+  $("pzDone").hidden = $("pzDesfazer").hidden = fm == null;
+  if (fm == null) return;
+  $("pzDoneH").textContent = m2hm(fm);
+  const tot = fm - e.ini; $("pzDTot").textContent = dur(tot);
+  const temEnt = ent != null && ent >= e.ini && ent < fm;
+  $("pzDEstR").hidden = $("pzDEntR").hidden = !temEnt;
+  const entregando = temEnt ? fm - ent : tot;
+  if (temEnt){ $("pzDEst").textContent = dur(ent - e.ini); $("pzDEnt").textContent = dur(entregando); }
+  const par = prazo.paradas; $("pzDParR").hidden = !par; if (par) $("pzDPar").textContent = minFmt(entregando / par);
+  const b = $("pzDPrz"); b.className = fm > e.fim ? "r" : "g";
+  b.textContent = fm > e.fim ? "passou " + dur(fm - e.fim) : "sobrou " + dur(e.fim - fm);
+}
+// Barrinha de arrastar "Terminei".
+(() => {
+  const sl = $("pzSlide"), kn = $("pzKnob"), fill = $("pzSlFill");
+  let x0 = null, max = 0, pos = 0;
+  const pinta = p => { pos = p; kn.style.transform = "translateX(" + p + "px)"; fill.style.width = (64 + p) + "px"; kn.setAttribute("aria-valuenow", Math.round(max ? p / max * 100 : 0)); $("pzSlTxt").style.opacity = String(1 - Math.min(1, max ? p / max * 1.6 : 0)); };
+  const terminar = () => {
+    prazo.fim = m2hm(agoraMin()); salvarPrazo();
+    if (navigator.vibrate) try { navigator.vibrate(40); } catch(e){}
+    renderPrazo(); renderHubPrazo(); pinta(0);
+    setTimeout(() => $("pzDone").scrollIntoView({behavior:"smooth", block:"center"}), 60);
+  };
+  kn.addEventListener("pointerdown", ev => { x0 = ev.clientX - pos; max = sl.clientWidth - 64; sl.classList.remove("volta"); kn.setPointerCapture(ev.pointerId); });
+  kn.addEventListener("pointermove", ev => { if (x0 == null) return; pinta(Math.max(0, Math.min(max, ev.clientX - x0))); });
+  const solta = () => { if (x0 == null) return; x0 = null;
+    if (pos >= max * 0.85){ pinta(max); setTimeout(terminar, 120); } else { sl.classList.add("volta"); pinta(0); } };
+  kn.addEventListener("pointerup", solta); kn.addEventListener("pointercancel", solta);
+  kn.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " " || ev.key === "ArrowRight"){ ev.preventDefault(); terminar(); } });
+})();
+$("pzDesfazer").addEventListener("click", () => { prazo.fim = ""; salvarPrazo(); renderPrazo(); renderHubPrazo(); });
+$("pzIni").addEventListener("change", () => { prazo.inicio = $("pzIni").value; prazo.entrega = ""; prazo.fim = ""; salvarPrazo(); renderPrazo(); });
+$("pzAgora").addEventListener("click", () => { prazo.inicio = m2hm(agoraMin()); prazo.entrega = ""; prazo.fim = ""; salvarPrazo(); $("pzIni").value = prazo.inicio; renderPrazo(); });
 $("pzEnt").addEventListener("change", () => { prazo.entrega = $("pzEnt").value; salvarPrazo(); renderPrazo(); });
 $("pzPac").addEventListener("input", () => { $("pzPac").style.width = Math.max(2, String($("pzPac").value).length) + 0.4 + "ch"; });
 $("pzPar").addEventListener("input", () => { const n = Math.round(Number($("pzPar").value)); prazo.paradas = n > 0 ? n : null; salvarPrazo(); renderPrazo(); });
 $("pzPar").addEventListener("change", () => { const n = Math.round(Number($("pzPar").value)); prazo.paradas = n > 0 ? n : null; salvarPrazo(); renderPrazo(); });
 $("pzPac").addEventListener("change", () => { const n = Math.round(Number($("pzPac").value)); prazo.pac = n > 0 ? n : null; salvarPrazo(); renderPrazo(); });
 $("pzApagar").addEventListener("click", () => confirmar("Apagar o prazo de hoje?", "O horário de início e o que você mudou no quadro serão apagados. Você pode marcar de novo depois.", () => {
-  prazo = {day:today(), inicio:"", entrega:"", pac:null}; salvarPrazo(); renderPrazo(); renderHubPrazo();
+  prazo = {day:today(), inicio:"", entrega:"", pac:null, fim:""}; salvarPrazo(); renderPrazo(); renderHubPrazo();
 }, "Sim, apagar"));
 $("pzVoltar").addEventListener("click", () => { prazo.entrega = ""; salvarPrazo(); renderPrazo(); });
 // Atualiza o "faltam" só enquanto a tela está aberta (uma vez por minuto, não gasta bateria).
 setInterval(() => { if (document.hidden) return; if (current === "prazo") renderPrazo(); else if (current === "hub") renderHubPrazo(); else if (current === "gprazo") renderGPrazo(); }, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden){ if (current === "prazo") renderPrazo(); else if (current === "hub") renderHubPrazo(); } });
+
+/* ---------- Finanças ---------- */
+// Custos de cada rota ficam só no celular: {idDaRota: {comb, comida, outros}}.
+let custos = store.get("xpt-custos", {}); if (!custos || typeof custos !== "object") custos = {};
+const CUSTO_CAT = [["comb", "Combustível"], ["comida", "Comida"], ["outros", "Outros"]];
+const custoDe = id => { const c = custos[id] || {}; return CUSTO_CAT.reduce((t, [k]) => t + (Number(c[k]) || 0), 0); };
+const MES_N = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const mesKey = d => d.slice(0, 7);
+const mesAdd = (mk, n) => { let [y, m] = mk.split("-").map(Number); m += n; while (m < 1){ m += 12; y--; } while (m > 12){ m -= 12; y++; } return y + "-" + pad(m); };
+const brlCurto = v => v >= 1000 ? (v / 1000).toLocaleString("pt-BR", {maximumFractionDigits:1}) + " mil" : String(Math.round(v));
+const pctTxt = (a, b) => b > 0 ? Math.round(a / b * 100) + "%" : "–";
+let finMes = mesKey(today()), finAberta = null;
+function finDoMes(mk){
+  const rs = rotas.filter(r => r.day && mesKey(r.day) === mk && (r.cidades || []).length).sort((a, b) => b.day.localeCompare(a.day) || b.createdAt - a.createdAt);
+  let fat = 0, cus = 0; const cat = {comb:0, comida:0, outros:0};
+  rs.forEach(r => { fat += calcRota(r).totalGeral; const c = custos[r.id] || {}; CUSTO_CAT.forEach(([k]) => { const v = Number(c[k]) || 0; cat[k] += v; cus += v; }); });
+  return {rs, fat, cus, cat};
+}
+function renderFin(){
+  const hoje = mesKey(today()), [y, m] = finMes.split("-").map(Number);
+  $("finMesTxt").textContent = MES_N[m - 1][0].toUpperCase() + MES_N[m - 1].slice(1) + " de " + y;
+  $("finNext").disabled = finMes >= hoje;
+  const d = finDoMes(finMes), sob = d.fat - d.cus;
+  $("finFatL").textContent = "Faturamento de " + MES_N[m - 1];
+  $("finFat").textContent = brl(d.fat);
+  $("finN").textContent = d.rs.length ? d.rs.length + (d.rs.length > 1 ? " rotas" : " rota") : "Nenhuma rota neste mês";
+  const pc = d.fat > 0 ? Math.min(1, d.cus / d.fat) : 0;
+  $("finSpL").style.flex = String(d.fat > 0 ? 1 - pc : 1); $("finSpC").style.flex = String(pc); $("finSpC").hidden = pc === 0;
+  $("finLuc").textContent = brl(sob);
+  $("finCus").textContent = brl(d.cus) + (d.fat > 0 ? " (" + pctTxt(d.cus, d.fat) + ")" : "");
+  // Gráfico de barras: faturamento de cada mês, dividido em "sobrou" (embaixo) e custos (em cima).
+  let fimJ = hoje; if (finMes < mesAdd(hoje, -5)) fimJ = mesAdd(finMes, 5);
+  const meses = [5,4,3,2,1,0].map(i => mesAdd(fimJ, -i)), dados = meses.map(mk => ({mk, ...finDoMes(mk)}));
+  const W = Math.max(280, $("finChart").clientWidth || 320), H = 190, top = 26, base = H - 26, maxV = Math.max(1, ...dados.map(x => x.fat));
+  const slot = W / 6, bw = Math.min(40, slot * 0.56), NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Faturamento dos últimos 6 meses: " + dados.map(x => MES_N[Number(x.mk.slice(5)) - 1] + " " + brl(x.fat)).join(", "));
+  const el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  svg.appendChild(el("line", {x1:0, x2:W, y1:base + .5, y2:base + .5, stroke:"#D9DBE3", "stroke-width":1}));
+  // barra com cantos arredondados só em cima
+  const barra = (x, y0, h, cor, op) => { if (h <= 0) return null; const r = Math.min(4, h / 2), w = bw;
+    return el("path", {d:`M${x},${y0}V${y0 - h + r}Q${x},${y0 - h} ${x + r},${y0 - h}H${x + w - r}Q${x + w},${y0 - h} ${x + w},${y0 - h + r}V${y0}Z`, fill:cor, opacity:op}); };
+  dados.forEach((x, i) => {
+    const cx = slot * i + slot / 2, bx = cx - bw / 2, sel = x.mk === finMes, op = sel ? 1 : .4;
+    const hT = x.fat / maxV * (base - top), hC = x.fat > 0 ? Math.min(hT, x.cus / x.fat * hT) : 0, hL = hT - hC;
+    const g = el("g", {class:"bar"});
+    g.appendChild(el("rect", {x:slot * i, y:0, width:slot, height:H, fill:"transparent"}));
+    if (hC > 0 && hL > 0){ const a = barra(bx, base, hL, "#4A52B0", op); if (a){ a.setAttribute("d", `M${bx},${base}V${base - hL}H${bx + bw}V${base}Z`); g.appendChild(a); } const b = barra(bx, base - hL - 2, Math.max(0, hC - 2), "#E07A10", op); if (b) g.appendChild(b); }
+    else { const a = barra(bx, base, hL > 0 ? hL : hC, hL > 0 ? "#4A52B0" : "#E07A10", op); if (a) g.appendChild(a); }
+    if (x.fat === 0) g.appendChild(el("rect", {x:bx, y:base - 3, width:bw, height:3, rx:1.5, fill:"#D9DBE3"}));
+    if (sel || x.fat > 0){ const t = el("text", {x:cx, y:base - hT - 8, "text-anchor":"middle", "font-size":sel ? 13 : 11, "font-weight":sel ? 700 : 600, fill:sel ? "#1F2230" : "#666B7A", "font-family":"inherit"}); t.textContent = x.fat > 0 ? brlCurto(x.fat) : "0"; g.appendChild(t); }
+    const ml = el("text", {x:cx, y:H - 6, "text-anchor":"middle", "font-size":13, "font-weight":sel ? 700 : 500, fill:sel ? "#2D3277" : "#666B7A", "font-family":"inherit"});
+    ml.textContent = MES_N[Number(x.mk.slice(5)) - 1].slice(0, 3); g.appendChild(ml);
+    g.addEventListener("click", () => { finMes = x.mk; finAberta = null; renderFin(); });
+    svg.appendChild(g);
+  });
+  $("finChart").textContent = ""; $("finChart").appendChild(svg);
+  // Para onde foi o dinheiro
+  const cb = $("finCat"); cb.textContent = "";
+  if (!d.cus){ const p = document.createElement("p"); p.className = "fin-vazio"; p.textContent = d.rs.length ? "Coloque os custos nas rotas aqui embaixo para ver para onde foi o dinheiro." : "Sem custos neste mês."; cb.appendChild(p); }
+  else CUSTO_CAT.forEach(([k, nome]) => {
+    const v = d.cat[k]; const w = document.createElement("div"); w.className = "fin-cat";
+    const r = document.createElement("div"); r.className = "fin-cr";
+    const a = document.createElement("span"); a.textContent = nome;
+    const b = document.createElement("b"); b.textContent = brl(v); const sm = document.createElement("small"); sm.textContent = pctTxt(v, d.fat); b.appendChild(sm);
+    r.append(a, b);
+    const tk = document.createElement("div"); tk.className = "fin-trk"; const f = document.createElement("i"); f.style.width = (d.fat > 0 ? Math.min(100, v / d.fat * 100) : 0) + "%"; tk.appendChild(f);
+    w.append(r, tk); cb.appendChild(w);
+  });
+  // Rotas do mês
+  const lb = $("finRotas"); lb.textContent = "";
+  if (!d.rs.length){ const p = document.createElement("p"); p.className = "fin-vazio"; p.textContent = "Nenhuma rota calculada neste mês. As rotas que você calcula em Rota aparecem aqui."; lb.appendChild(p); return; }
+  d.rs.forEach(r => {
+    const val = calcRota(r).totalGeral, cu = custoDe(r.id);
+    const box = document.createElement("div"); box.className = "fin-rt";
+    const h = document.createElement("button"); h.type = "button"; h.className = "fin-rh"; h.setAttribute("aria-expanded", finAberta === r.id ? "true" : "false");
+    const l1 = document.createElement("div"); l1.className = "fin-r1";
+    const a = document.createElement("span"); a.textContent = r.cidades.map(nomeCurto).join(", "); const dt = r.day.slice(8) + "/" + r.day.slice(5, 7);
+    const b = document.createElement("b"); b.textContent = brl(val); l1.append(a, b);
+    const l2 = document.createElement("div"); l2.className = "fin-r2";
+    if (cu > 0){ const c1 = document.createElement("span"); c1.textContent = dt + " · custos " + brl(cu); const c2 = document.createElement("span"); c2.className = "pc"; c2.textContent = pctTxt(cu, val); l2.append(c1, c2); }
+    else { const c0 = document.createElement("span"); c0.textContent = dt; const c1 = document.createElement("span"); c1.className = "add"; c1.textContent = "Colocar custos"; l2.append(c0, c1); }
+    h.append(l1, l2); box.appendChild(h);
+    h.addEventListener("click", () => { finAberta = finAberta === r.id ? null : r.id; renderFin(); });
+    if (finAberta === r.id){
+      const ed = document.createElement("div"); ed.className = "fin-ed"; const c = custos[r.id] || {}, ins = {};
+      CUSTO_CAT.forEach(([k, nome]) => {
+        const row = document.createElement("div"); row.className = "fin-in";
+        const lab = document.createElement("label"); lab.textContent = nome; lab.htmlFor = "fin-" + k;
+        const wr = document.createElement("div"); const rs = document.createElement("span"); rs.textContent = "R$";
+        const inp = document.createElement("input"); inp.id = "fin-" + k; inp.inputMode = "decimal"; inp.placeholder = "0,00";
+        inp.value = c[k] ? Number(c[k]).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2}) : "";
+        wr.append(rs, inp); row.append(lab, wr); ed.appendChild(row); ins[k] = inp;
+      });
+      const sv = document.createElement("button"); sv.type = "button"; sv.className = "btn blue"; sv.textContent = "Salvar custos";
+      sv.addEventListener("click", () => {
+        const o = {}; CUSTO_CAT.forEach(([k]) => { const v = Number(String(ins[k].value).replace(/[^\d,.-]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); if (v > 0) o[k] = Math.round(v * 100) / 100; });
+        if (Object.keys(o).length) custos[r.id] = o; else delete custos[r.id];
+        store.set("xpt-custos", custos); finAberta = null; renderFin(); toast("Custos salvos.");
+      });
+      ed.appendChild(sv); box.appendChild(ed);
+    }
+    lb.appendChild(box);
+  });
+}
+$("finPrev").addEventListener("click", () => { finMes = mesAdd(finMes, -1); finAberta = null; renderFin(); });
+$("finNext").addEventListener("click", () => { finMes = mesAdd(finMes, 1); finAberta = null; renderFin(); });
 
 /* ---------- Nova leitura ---------- */
 let multi = false;
