@@ -363,6 +363,11 @@ div.pit{cursor:default}
 .mod.w{background:var(--surface);color:var(--blue);border:2px solid var(--blue)}.mod.w .ico{background:var(--blue);color:var(--yellow)}
 .pz-strip{border:0;width:100%;border-radius:12px;padding:12px 14px;font:600 .98rem var(--f-body);display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;text-align:left}
 .pz-strip span{white-space:nowrap}
+.pz-strip{padding:10px 10px 10px 14px;box-shadow:0 3px 10px rgba(31,34,48,.12)}
+.pz-strip .tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.pz-strip .tx b{font-size:1.02rem;font-weight:700}.pz-strip .tx small{font-size:.85rem;font-weight:600;opacity:.85}
+.pz-strip .ci{flex:none;width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center}
+.pz-g .ci{background:var(--ok)}.pz-a .ci{background:#B26B00}.pz-r .ci{background:var(--err)}
 .pz-g{background:var(--ok-bg);color:#006b34}.pz-a{background:var(--warn-bg);color:#7a4900}.pz-r{background:var(--err-bg);color:#a3201b}
 .pz-q{font-size:1.2rem;font-weight:700;margin:0;color:var(--ink)}
 .pz-time{width:100%;border:2px solid var(--blue);border-radius:12px;background:var(--surface);color:var(--blue);font:700 2.3rem var(--f-body);font-variant-numeric:tabular-nums;text-align:center;padding:10px;min-height:74px}
@@ -1249,7 +1254,7 @@ body.no-top main{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 12px))
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 35</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 36</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
@@ -1929,13 +1934,18 @@ function renderHubPrazo(){
   prazo = lerPrazo(); const e = estadoPrazo(), b = $("hubPrazo");
   b.hidden = !e; if (!e) return;
   const fm = fimMarcado(e);
-  if (fm != null){ b.className = "pz-strip pz-" + (fm > e.fim ? "r" : "g"); b.textContent = "";
-    const a = document.createElement("span"); a.textContent = "Terminou às " + m2hm(fm);
-    const c = document.createElement("span"); c.textContent = "rota de " + dur(fm - e.ini); b.append(a, c); return; }
-  b.className = "pz-strip pz-" + e.cor; b.textContent = "";
-  const a = document.createElement("span"); a.textContent = (e.falta < 0 ? "Prazo era até " : "Termine até ") + m2hm(e.fim);
-  const c = document.createElement("span"); c.textContent = e.falta < 0 ? "passou " + dur(e.falta) : "faltam " + dur(e.falta);
-  b.append(a, c);
+  if (fm != null){ b.className = "pz-strip pz-" + (fm > e.fim ? "r" : "g"); stripHub(b, "Terminou às " + m2hm(fm), "rota de " + dur(fm - e.ini) + " · toque para ver"); return; }
+  b.className = "pz-strip pz-" + e.cor;
+  stripHub(b, (e.falta < 0 ? "Prazo era até " : "Termine até ") + m2hm(e.fim), (e.falta < 0 ? "passou " + dur(e.falta) : "faltam " + dur(e.falta)) + " · toque para abrir");
+}
+// Faixa do prazo na tela Início: texto + círculo com seta (mostra que dá para tocar).
+function stripHub(b, t1, t2){
+  b.textContent = "";
+  const tx = document.createElement("span"); tx.className = "tx";
+  const a = document.createElement("b"); a.textContent = t1; const c = document.createElement("small"); c.textContent = t2; tx.append(a, c);
+  const ci = document.createElement("span"); ci.className = "ci"; ci.setAttribute("aria-hidden", "true");
+  ci.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+  b.append(tx, ci); b.setAttribute("aria-label", t1 + ", " + t2.replace(" · toque para abrir", "").replace(" · toque para ver", "") + ". Abrir o prazo");
 }
 function renderPrazo(){
   prazo = lerPrazo();
