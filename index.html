@@ -128,7 +128,7 @@ input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 
 
 /* Meus códigos */
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.chip{min-height:40px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:0 10px;white-space:nowrap;font:600 .92rem var(--f-body);color:var(--muted);cursor:pointer}
+.chip{min-height:44px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:0 10px;white-space:nowrap;font:600 .92rem var(--f-body);color:var(--muted);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 .datepick{display:flex;gap:8px;align-items:center}
 .group{background:var(--surface);border-radius:12px;box-shadow:0 1px 2px rgba(31,34,48,.06);overflow:hidden}
@@ -143,7 +143,7 @@ input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 
 .glist li:first-child{border-top:0}
 .glist .num{font:500 1.05rem var(--f-num);font-variant-numeric:tabular-nums;flex:1;min-width:0;overflow-wrap:anywhere}
 .glist .hr{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.glist .del,.recent .del{border:0;background:var(--err-bg);color:var(--err);width:42px;height:42px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.glist .del,.recent .del{border:0;background:var(--err-bg);color:var(--err);width:44px;height:44px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
 .glist .confirm{display:flex;gap:6px}
 .glist .confirm button{min-height:36px;padding:0 10px;border-radius:6px;border:0;font:600 .82rem var(--f-body);cursor:pointer}
 .empty{text-align:center;color:var(--muted);padding:28px 16px;display:flex;flex-direction:column;gap:12px;align-items:center}
@@ -216,7 +216,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 .sp-tag{font-size:15px;font-weight:600;color:#4A4F80;opacity:0;margin-top:10px;white-space:nowrap}
 /* Tela inicial: dois módulos */
 .hub-hello{font-size:1.6rem;font-weight:600;margin:6px 0 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.pen{border:0;background:none;color:var(--blue);opacity:.45;width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.pen{border:0;background:none;color:var(--blue);opacity:.45;width:44px;height:44px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .pen:focus-visible{outline:3px solid var(--blue);opacity:1}
 .hub-tag{margin:-6px 0 4px;font-size:1rem;font-weight:600;color:var(--blue)}
 .mod{border:0;border-radius:16px;height:118px;padding:0 16px;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;width:100%;font-family:var(--f-body)}
@@ -268,7 +268,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--su
 @media (max-width:340px){.rlist .a{font-size:.9rem}.rlist .v{font-size:1rem}}
 .rlist .v{grid-row:1/3;grid-column:2;font:500 1.1rem var(--f-num);color:var(--ok);white-space:nowrap}
 
-.hback{width:40px;height:40px;margin-left:-6px;border:0;border-radius:10px;background:rgba(255,255,255,.6);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.hback{width:44px;height:44px;margin-left:-6px;border:0;border-radius:10px;background:rgba(255,255,255,.6);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
 .hback:focus-visible{outline:3px solid var(--blue)}
 /* Janela de confirmação */
 .modal{position:fixed;inset:0;z-index:90;background:rgba(20,22,40,.55);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -389,12 +389,13 @@ div.pit{cursor:default}
 .fin-mes button:disabled{opacity:.35;cursor:default}
 .fin-hero{background:var(--blue);color:#fff;border-radius:20px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:6px}
 .fin-hero small{font:600 .92rem var(--f-body);opacity:.85}
-.fin-hero strong{font:700 2.3rem var(--f-num);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.fin-hero strong{font:700 min(2.3rem,10.5vw) var(--f-num);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
 .fin-n{font-size:.88rem;opacity:.85;margin-top:-2px}
 .fin-split{display:flex;gap:3px;height:10px;margin:10px 0 6px}
 .fin-split i{display:block;border-radius:5px;min-width:0}
 #finSpL{background:#fff}#finSpC{background:#FFA64D}
-.fin-kv{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.95rem}
+.fin-kv{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;font-size:.95rem}
+.fin-kv b{margin-left:auto}
 .fin-kv span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .fin-kv b{font:700 1.05rem var(--f-body);font-variant-numeric:tabular-nums;white-space:nowrap}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
@@ -417,20 +418,20 @@ div.pit{cursor:default}
 .fin-rt+.fin-rt{margin-top:10px}
 .fin-rh{width:100%;border:0;background:none;text-align:left;padding:12px 14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;font:inherit;color:inherit}
 .fin-r1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.fin-r1 span{font-weight:700;min-width:0;text-wrap:pretty}
+.fin-r1 span{font-weight:700;min-width:0;flex:1 1 9em;text-wrap:balance}
 .fin-r1 b{font:700 1.05rem var(--f-body);color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums}
 .fin-card .hint{text-wrap:balance}
-@media (max-width:380px){.fin-r1 span{font-size:.94rem;white-space:nowrap}.fin-r1 b{font-size:.98rem}}
-.fin-r2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.86rem;color:var(--muted);font-weight:600}
+@media (max-width:380px){.fin-r1 span{font-size:.94rem}.fin-r1 b{font-size:.98rem}}
+.fin-r2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;font-size:.86rem;color:var(--muted);font-weight:600}
 .fin-r2 span{white-space:nowrap}
 .fin-r2 .pc{color:#B85E00;white-space:nowrap;font-weight:700;font-size:.95rem}
 .fin-r2 .add{color:var(--blue);text-decoration:underline;white-space:nowrap}
 .fin-ed{border-top:1px solid var(--line);background:#F8F9FC;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .fin-in{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .fin-in label{font-weight:600;white-space:nowrap}
-.fin-in div{display:flex;align-items:center;gap:6px;border:2px solid var(--blue);border-radius:10px;background:#fff;padding:0 10px;height:48px;flex:0 1 9.5em;min-width:0}
-.fin-in div span{color:var(--muted);font-weight:600}
-.fin-in input{border:0;background:none;width:100%;min-width:0;font:700 1.1rem var(--f-body);color:var(--blue);text-align:right;padding:0}
+.fin-in .fin-box{cursor:text;display:flex;align-items:center;gap:6px;border:2px solid var(--blue);border-radius:10px;background:#fff;padding:0 10px;height:48px;flex:0 1 9.5em;min-width:0}
+.fin-in .fin-box span{color:var(--muted);font-weight:600}
+.fin-in input{border:0;background:none;width:100%;min-width:0;height:100%;font:700 1.1rem var(--f-body);color:var(--blue);text-align:right;padding:0}
 .fin-in input:focus{outline:none}
 .pz-bar{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));z-index:39;background:var(--bg,#F4F4F6);border-top:1px solid #D9DBE3;padding:10px max(16px,env(safe-area-inset-left,0px)) 10px}
 main.pz-pad{padding-bottom:calc(var(--nav-h) + 24px + 86px + env(safe-area-inset-bottom,0px))}
@@ -566,6 +567,19 @@ body.no-top main{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 12px))
 .login-hero{border-radius:22px;background:var(--yellow);overflow:hidden;height:150px;position:relative}
 .login-hero svg{position:absolute;inset:0;width:100%;height:100%}
 
+
+/* Letra grande (fonte do celular aumentada): nada encavala nem sai da tela */
+.kvl div{flex-wrap:wrap;gap:2px 12px}
+.kvl span{white-space:normal;flex:1 1 7em}
+.kvl b{margin-left:auto}
+.row2b{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr))}
+.seg4{grid-template-columns:repeat(4,minmax(0,1fr))}.seg4 button{font-size:min(.86rem,3.5vw)}
+#navH .navbtn{font-size:min(.9rem,3.6vw)}
+.pz-strip .tx b,.pz-strip .tx small{white-space:normal;text-wrap:balance}
+.pz-sl-txt{font-size:min(1.05rem,4.6vw)}
+.pz-st{flex-wrap:wrap}.pz-st>:last-child{margin-left:auto}
+.fin-in{flex-wrap:wrap}.fin-in .fin-box{flex:1 0 8em;max-width:100%}
+.fin-r1{flex-wrap:wrap}.fin-r1 b{margin-left:auto}
 </style>
 
 <div class="splash" id="splash" aria-hidden="true">
@@ -970,10 +984,10 @@ body.no-top main{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 12px))
   <section class="view" id="v-hub" hidden style="min-height:calc(100svh - 150px)">
     <p class="hub-hello"><span id="hubHello">Bom dia.</span><button type="button" class="pen" id="btnEditNome" aria-label="Meu perfil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></p>
     <p class="hub-tag">O aplicativo auxiliar do motorista</p>
+    <button type="button" class="pz-strip" id="hubPrazo" hidden></button>
     <button type="button" class="mod y" id="goContagem"><span class="ico" hidden><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g transform="translate(0 -1.5)"><path d="M7 15V9h8v6 M7 9l2-2.5h8L15 9 M15 15l2-2.5v-6"/><path d="M2.5 15h17v6.5h-17z M11 15v6.5 M2.5 15l2-2.5H7 M17 12.5h4.5L19.5 15 M21.5 12.5v6.5l-2 2.5"/></g></svg></span><span class="t"><b>Contagem de pacotes</b><span class="s">Ler os códigos de cada pacote</span><span class="go">Começar</span></span><svg class="ilu" aria-hidden="true"><use href="#ilu-contagem"/></svg></button>
     <button type="button" class="mod b" id="goRota"><span class="ico" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><span class="t"><b>Cálculo de rota</b><span class="s">Quanto você vai receber</span><span class="go">Calcular</span></span><svg class="ilu" aria-hidden="true"><use href="#ilu-rota"/></svg></button>
     <button type="button" class="mod w" id="goPrazo"><span class="ico" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></span><span class="t"><b>Prazo da rota (OR)</b><span class="s">Acompanhe o prazo da sua rota</span><span class="go">Ver prazo</span></span><svg class="ilu" aria-hidden="true"><use href="#ilu-prazo"/></svg></button>
-    <button type="button" class="pz-strip" id="hubPrazo" hidden></button>
     <button type="button" class="mod g" id="goGestor" hidden><span class="ico" hidden><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="t"><b>Painel do gestor</b><span class="s">Acompanhar a equipe</span><span class="go">Abrir painel</span></span><svg class="ilu" aria-hidden="true"><use href="#ilu-gestor"/></svg></button>
     <div class="sync-banner" id="syncBanner" hidden role="status"></div>
     <div class="card" id="instCard" hidden style="gap:10px;border:2px solid var(--blue)">
@@ -1065,7 +1079,7 @@ body.no-top main{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 12px))
       <div class="pf-badges" id="pBadges"></div>
       <button type="button" class="pf-edit" id="pEditar">Editar perfil</button>
     </div>
-    <div class="pf-stats"><div><b id="pRotas">0</b><span>rotas feitas</span></div><div><b id="pPac">0</b><span>pacotes</span></div><div><b id="pTempo">–</b><span>de entregas</span></div></div>
+    <div class="pf-stats"><div><b id="pRotas">0</b><span id="pRotasL">rotas feitas</span></div><div><b id="pPac">0</b><span>pacotes</span></div><div><b id="pTempo">–</b><span>de entregas</span></div></div>
     <p class="pf-sec">CONQUISTAS</p>
     <div class="pf-ach" id="pAch"></div>
     <div class="plist">
@@ -1126,6 +1140,7 @@ body.no-top main{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 12px))
       <div class="pz-ph">Rota terminada às <span id="pzDoneH"></span></div>
       <div class="pz-st hl"><span>Tempo total de rota</span><b id="pzDTot"></b></div>
       <div class="pz-st" id="pzDEstR"><span>Estrada até começar</span><b id="pzDEst"></b></div>
+      <div class="pz-st" id="pzDEntrR" hidden><span>Viagem entre as cidades</span><b id="pzDEntr"></b></div>
       <div class="pz-st" id="pzDEntR"><span>Entregando</span><b id="pzDEnt"></b></div>
       <div class="pz-st hl" id="pzDParR"><span>Por parada</span><b id="pzDPar"></b></div>
       <div class="pz-st" id="pzDPrzR"><span>Prazo</span><b id="pzDPrz"></b></div>
@@ -1254,7 +1269,7 @@ body.no-top main{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 12px))
       <input type="search" id="fBusca" placeholder="Buscar número do pacote" inputmode="numeric">
     </div>
     <div id="histList" class="view"></div>
-    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 36</p>
+    <p class="credit">Bipou · Este aplicativo foi criado por Rafael Rabelo<br>versão 37</p>
   </section>
 
   <!-- DETALHE DE UMA LEITURA -->
@@ -1523,7 +1538,7 @@ const fmtTime = ts => { const d = new Date(ts); return pad(d.getHours()) + ":" +
 const today = () => dayKey(new Date());
 const yesterday = () => { const d = new Date(); d.setDate(d.getDate()-1); return dayKey(d); };
 const dayLabel = k => k === today() ? "Hoje" : k === yesterday() ? "Ontem" : fmtDay(k);
-const plural = n => n + (n === 1 ? " pacote" : " pacotes");
+const plural = n => n + (n === 1 ? "\u00a0pacote" : "\u00a0pacotes");
 
 let toastT;
 function toast(msg){ const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
@@ -1568,6 +1583,7 @@ function go(v){
   if ((v === "gestor" || v === "gmot" || v === "gitem" || v === "gequipe" || v === "gprazo") && !ehGestor()) v = "hub";
   if (!lastCfg.motorista && v !== "bemvindo" && v !== "entrar" && v !== "senha") v = "bemvindo";
   if (v === "rres" && current !== "rext" && current !== "rres") rresFrom = (current === "rotas") ? "rotas" : "rota";
+  if (v === "fin" && current !== "fin"){ finMes = mesKey(today()); finAberta = null; }
   current = v;
   if (v === "bemvindo") fillBemvindo();
   if (v === "entrar") renderEntrar();
@@ -1582,7 +1598,7 @@ function go(v){
   $("hTitle").textContent = v === "bemvindo" && lastCfg.motorista ? "Editar perfil" : (titleOf[v] || "Bipou");
   if (v === "hub") renderHub();
   if (v === "perfil") renderPerfil();
-  if (v === "prazo") renderPrazo();
+  if (v === "prazo"){ renderPrazo(); mostrarQuadroPrazo(); }
   if (v === "fin") renderFin();
   if (v === "tabela") renderTabela();
   if (v === "conta") renderConta();
@@ -1772,7 +1788,7 @@ function renderPerfil(){
   if (t){ const x = document.createElement("span"); x.textContent = t; b.appendChild(x); }
   const v = document.createElement("span"); v.className = "l"; v.textContent = veicMaisUsado(); b.appendChild(v);
   const nR = rotas.length, nP = scans.length, me = mesesDeEntrega();
-  $("pRotas").textContent = fmtNum(nR); $("pPac").textContent = fmtNum(nP);
+  $("pRotas").textContent = fmtNum(nR); $("pRotasL").textContent = nR === 1 ? "rota feita" : "rotas feitas"; $("pPac").textContent = fmtNum(nP);
   const anos = me == null ? 0 : Math.floor(me / 12);
   const tp = $("pTempo"); tp.textContent = me == null ? "–" : String(me < 12 ? me : anos);
   if (me != null){ const u = document.createElement("small"); u.className = "un"; u.textContent = me < 12 ? (me === 1 ? " mês" : " meses") : (anos === 1 ? " ano" : " anos"); tp.appendChild(u); }
@@ -2013,10 +2029,18 @@ function renderPrazo(){
   $("pzPor").textContent = tempo > 0 && par ? "~" + (tempo / par).toLocaleString("pt-BR", {minimumFractionDigits:1, maximumFractionDigits:1}) + " min" : "–";
   $("pzPorRow").classList.toggle("sem", !par); if (!par) $("pzPor").textContent = "informe as paradas";
   if (manual != null){ $("pzVoltar").textContent = "Voltar para o sugerido (" + m2hm(sugerido) + ")"; $("pzVoltar").hidden = false; }
-  renderTerminei(e, ent, pac);
+  renderTerminei(e, ent, pac, entre);
 }
 const minFmt = m => (m < 10 ? m.toLocaleString("pt-BR", {minimumFractionDigits:1, maximumFractionDigits:1}) : String(Math.round(m))) + " min";
-function renderTerminei(e, ent, pac){
+function mostrarQuadroPrazo(){
+  setTimeout(() => {
+    if ($("pzBar").hidden || $("pzRes").hidden) return;
+    const r = $("pzRes").getBoundingClientRect(), topo = $("pzBar").getBoundingClientRect().top;
+    if (r.bottom > topo - 12) window.scrollBy({top:r.bottom - topo + 24, behavior:"smooth"});
+  }, 60);
+}
+function renderTerminei(e, ent, pac, entre){
+  entre = entre || 0;
   const fm = fimMarcado(e);
   const bar = !e || fm != null; $("pzBar").hidden = bar; document.querySelector("main").classList.toggle("pz-pad", !bar && current === "prazo");
   $("pzDone").hidden = $("pzDesfazer").hidden = fm == null;
@@ -2025,7 +2049,8 @@ function renderTerminei(e, ent, pac){
   const tot = fm - e.ini; $("pzDTot").textContent = dur(tot);
   const temEnt = ent != null && ent >= e.ini && ent < fm;
   $("pzDEstR").hidden = $("pzDEntR").hidden = !temEnt;
-  const entregando = temEnt ? fm - ent : tot;
+  const entregando = Math.max(1, (temEnt ? fm - ent : tot) - entre);
+  $("pzDEntrR").hidden = !entre; if (entre) $("pzDEntr").textContent = dur(entre);
   if (temEnt){ $("pzDEst").textContent = dur(ent - e.ini); $("pzDEnt").textContent = dur(entregando); }
   const par = prazo.paradas; $("pzDParR").hidden = !par; if (par) $("pzDPar").textContent = minFmt(entregando / par);
   const b = $("pzDPrz"); b.className = fm > e.fim ? "r" : "g";
@@ -2051,7 +2076,7 @@ function renderTerminei(e, ent, pac){
 })();
 $("pzDesfazer").addEventListener("click", () => { prazo.fim = ""; salvarPrazo(); renderPrazo(); renderHubPrazo(); });
 $("pzIni").addEventListener("change", () => { prazo.inicio = $("pzIni").value; prazo.entrega = ""; prazo.fim = ""; salvarPrazo(); renderPrazo(); });
-$("pzAgora").addEventListener("click", () => { prazo.inicio = m2hm(agoraMin()); prazo.entrega = ""; prazo.fim = ""; salvarPrazo(); $("pzIni").value = prazo.inicio; renderPrazo(); });
+$("pzAgora").addEventListener("click", () => { prazo.inicio = m2hm(agoraMin()); prazo.entrega = ""; prazo.fim = ""; salvarPrazo(); $("pzIni").value = prazo.inicio; renderPrazo(); mostrarQuadroPrazo(); });
 $("pzEnt").addEventListener("change", () => { prazo.entrega = $("pzEnt").value; salvarPrazo(); renderPrazo(); });
 $("pzPac").addEventListener("input", () => { $("pzPac").style.width = Math.max(2, String($("pzPac").value).length) + 0.4 + "ch"; });
 $("pzPar").addEventListener("input", () => { const n = Math.round(Number($("pzPar").value)); prazo.paradas = n > 0 ? n : null; salvarPrazo(); renderPrazo(); });
@@ -2147,13 +2172,13 @@ function renderFin(){
     if (cu > 0){ const c1 = document.createElement("span"); c1.textContent = dt + " · custos " + brl(cu); const c2 = document.createElement("span"); c2.className = "pc"; c2.textContent = pctTxt(cu, val); l2.append(c1, c2); }
     else { const c0 = document.createElement("span"); c0.textContent = dt; const c1 = document.createElement("span"); c1.className = "add"; c1.textContent = "Colocar custos"; l2.append(c0, c1); }
     h.append(l1, l2); box.appendChild(h);
-    h.addEventListener("click", () => { finAberta = finAberta === r.id ? null : r.id; renderFin(); });
+    h.addEventListener("click", () => { finAberta = finAberta === r.id ? null : r.id; renderFin(); if (finAberta){ const ed = document.querySelector(".fin-ed"); if (ed) setTimeout(() => ed.scrollIntoView({behavior:"smooth", block:"center"}), 30); } });
     if (finAberta === r.id){
       const ed = document.createElement("div"); ed.className = "fin-ed"; const c = custos[r.id] || {}, ins = {};
       CUSTO_CAT.forEach(([k, nome]) => {
         const row = document.createElement("div"); row.className = "fin-in";
         const lab = document.createElement("label"); lab.textContent = nome; lab.htmlFor = "fin-" + k;
-        const wr = document.createElement("div"); const rs = document.createElement("span"); rs.textContent = "R$";
+        const wr = document.createElement("label"); wr.className = "fin-box"; wr.htmlFor = "fin-" + k; const rs = document.createElement("span"); rs.textContent = "R$";
         const inp = document.createElement("input"); inp.id = "fin-" + k; inp.inputMode = "decimal"; inp.placeholder = "0,00";
         inp.value = c[k] ? Number(c[k]).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2}) : "";
         wr.append(rs, inp); row.append(lab, wr); ed.appendChild(row); ins[k] = inp;
@@ -2214,7 +2239,7 @@ function fillForm(){
   multi = (c.cidades || []).length > 1; renderCities(c.cidades);
   showFormErr("");
   const a = active();
-  $("novaHint").textContent = a ? "A leitura em andamento (grade " + a.grade + ") será encerrada e continuará salva no histórico." : "Motorista, veículo e cidade vêm da última leitura. Confira antes de salvar.";
+  $("novaHint").textContent = a ? "A leitura em andamento (grade " + a.grade + ") será encerrada e continuará salva no histórico." : (sessions.length ? "Motorista, veículo e cidade vêm da última leitura. Confira antes de salvar." : "Confira motorista, veículo e cidade antes de salvar.");
   setTimeout(() => $("fGrade").focus(), 50);
 }
 $("btnSalvar").addEventListener("click", () => {
@@ -2415,7 +2440,7 @@ $("manualForm").addEventListener("submit", e => {
   const a = active(), n = a ? scansOf(a.id).length : 0, st = $("status");
   const m = $("manOk"); m.hidden = false;
   if (ok){ $("manualIn").value = ""; m.className = "man-ok ok"; m.textContent = "✓ Registrado · " + plural(n) + " nesta leitura"; }
-  else { m.className = "man-ok bad"; m.textContent = "✕ " + ((st.querySelector(".txt span") || {}).textContent || "Não registrado"); }
+  else { m.className = "man-ok bad"; const t1 = (st.querySelector(".txt span") || {}).textContent || "Não registrado", t2 = (st.querySelector(".txt small") || {}).textContent || ""; m.textContent = "✕ " + t1 + (t2 ? " · " + t2 : ""); }
   manualVisivel(); $("manualIn").focus({preventScroll:true});
 });
 let waTimer = null;
@@ -2855,7 +2880,7 @@ const TAB_ROTA = {
 };
 const FAIXA_MAX = [100, 150, 200, 300, 350];
 const TABELA_VIGENTE = "novembro de 2026";   // trocar quando sair tabela nova
-const FAIXA_NOME = ["0 a 100 km", "100 a 150 km", "150 a 200 km", "200 a 300 km", "300 a 350 km"];
+const FAIXA_NOME = ["até 100 km", "101 a 150 km", "151 a 200 km", "201 a 300 km", "301 a 350 km"];
 function linhaReta(a, b){
   const R = 6371, r = x => x * Math.PI / 180;
   const dLa = r(b[0] - a[0]), dLo = r(b[1] - a[1]);
@@ -2912,7 +2937,12 @@ $("rAdd").addEventListener("click", () => { const cur = currentRotaCities(true);
 function showRErr(t){ $("rErr").hidden = !t; $("rErrText").textContent = t || ""; }
 function fillRota(){
   showRErr("");
-  const r = editId ? rotaById(editId) : rotaPre; rotaPre = null;
+  let r = editId ? rotaById(editId) : rotaPre; rotaPre = null;
+  if (!r && !editId){
+    // Veio pela aba: se tem contagem de hoje que ainda não virou cálculo, já preenche com ela.
+    const td = today(), ses = sessions.filter(x => x.day === td && (x.cidades || []).length && scansOf(x.id).length).sort((a, b) => b.createdAt - a.createdAt)[0];
+    if (ses && !rotas.some(x => x.day === td && (x.grade || "") === (ses.grade || "").toUpperCase())) r = {cidades:ses.cidades.slice(), veiculo:ses.veiculo, grade:ses.grade, day:td, viagem:"", pacotes:scansOf(ses.id).length};
+  }
   $("rMulti").checked = !!(r && r.cidades.length > 1);
   renderCityRows(r ? r.cidades : []);
   $("rVeic").value = r ? (normV(r.veiculo) || "Passeio") : (normV(lastCfg.veiculo) || veicMaisUsado());
@@ -2941,9 +2971,10 @@ $("rCalc").addEventListener("click", () => {
   const r = Object.assign({id:"R" + now.toString(36), createdAt:now}, base); rotas.push(r); rotaId = r.id;
   editId = null; saveRotas(); go("rres");
 });
+const nb = v => String(v).replace(/R\$ /g, "R$\u00a0").replace(/(\d) (km|min|pacotes?)\b/g, "$1\u00a0$2").replace(/(\d+) a (\d+)/g, "$1\u00a0a\u00a0$2");
 function kvRows(box, pairs){
   box.textContent = "";
-  pairs.forEach(([k, v]) => { const d = document.createElement("div"); const a = document.createElement("span"); a.textContent = k; const b = document.createElement("b"); b.textContent = v; d.append(a, b); box.appendChild(d); });
+  pairs.forEach(([k, v]) => { const d = document.createElement("div"); const a = document.createElement("span"); a.textContent = k; const b = document.createElement("b"); b.textContent = nb(v); d.append(a, b); box.appendChild(d); });
 }
 let rDelArmed = false;
 function renderRres(){
@@ -2998,7 +3029,7 @@ function renderRext(){
   const hs = document.createElement("span"); hs.textContent = (r.viagem ? "ID da viagem " + r.viagem + " · " : "") + fmtDay(r.day);
   h.append(hb, hs); box.appendChild(h);
   const kv = document.createElement("div"); kv.className = "kvl";
-  extratoLinhas(r, c).forEach(([k, v]) => { const d = document.createElement("div"); const a = document.createElement("span"); a.textContent = k; const b = document.createElement("b"); b.style.whiteSpace = "pre-line"; b.textContent = v; d.append(a, b); kv.appendChild(d); });
+  extratoLinhas(r, c).forEach(([k, v]) => { const d = document.createElement("div"); const a = document.createElement("span"); a.textContent = k; const b = document.createElement("b"); b.style.whiteSpace = "pre-line"; b.textContent = nb(v); d.append(a, b); kv.appendChild(d); });
   box.appendChild(kv);
   const t = document.createElement("div"); t.className = "rc-tot";
   const ts = document.createElement("span"); ts.textContent = "TOTAL ESTIMADO"; const tb = document.createElement("b"); tb.textContent = brl(c.totalGeral);
